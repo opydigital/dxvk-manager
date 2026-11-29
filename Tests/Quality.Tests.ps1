@@ -26,12 +26,18 @@ Describe 'Qualidade, PSScriptAnalyzer, BOM UTF-8 e Compatibilidade PS 5.1' {
         }
     }
 
-    It 'todos os arquivos .ps1/.psm1/.psd1 possuem UTF-8 com BOM' {
-        $files = Get-ChildItem -LiteralPath $script:RepoRoot -Recurse -Include '*.ps1', '*.psm1', '*.psd1' -File
+    It 'todos os arquivos .ps1/.psm1/.psd1 possuem UTF-8 com BOM (exceto bootstrap.ps1 sem BOM para irm | iex)' {
+        $files = Get-ChildItem -LiteralPath $script:RepoRoot -Recurse -File | Where-Object { $_.Extension -in @('.ps1', '.psm1', '.psd1') }
         foreach ($f in $files) {
             $bytes = [System.IO.File]::ReadAllBytes($f.FullName)
             $hasBom = ($bytes.Length -ge 3 -and $bytes[0] -eq 0xEF -and $bytes[1] -eq 0xBB -and $bytes[2] -eq 0xBF)
-            $hasBom | Should -Be $true -Because ("Arquivo '{0}' deve estar em UTF-8 com BOM" -f $f.FullName)
+            if ($f.Name -eq 'bootstrap.ps1') {
+                $hasBom | Should -Be $false -Because 'bootstrap.ps1 deve ser UTF-8 sem BOM para funcionar com irm | iex no PS 5.1'
+                { [scriptblock]::Create(([System.IO.File]::ReadAllText($f.FullName))) } | Should -Not -Throw
+            }
+            else {
+                $hasBom | Should -Be $true -Because ("Arquivo '{0}' deve estar em UTF-8 com BOM" -f $f.FullName)
+            }
         }
     }
 }
