@@ -1,6 +1,6 @@
-﻿# DXVKManager (`v0.0.1`)
+﻿# DXVKManager (`v0.0.2`)
 
-> A per-game compatibility stack manager ("Proton-like") for native Windows, written in PowerShell.
+> A per-game compatibility stack manager ("Proton-like") for native Windows with a modern dark-theme WPF GUI and PowerShell CLI.
 
 ---
 
@@ -30,18 +30,22 @@ Many older or poorly optimized DirectX games suffer from compatibility bugs, stu
 
 ## How to Install
 
-### Option 1: One-Line Bootstrap (Recommended, No Admin)
+### Option 1: One-Line Bootstrap (Recommended, Official GUI, No Admin)
 
-Run this command in PowerShell to download the latest `manifest.json`, verify the package SHA256, and install the module into your user `Modules` folder:
+Run this command in PowerShell to download the latest `manifest.json`, verify the package SHA256, install the module into your user `Modules` folder, and automatically launch the **DXVKManager GUI**:
 
 ```powershell
 irm https://raw.githubusercontent.com/opydigital/dxvk-manager/main/bootstrap.ps1 | iex
 ```
 
-After installation, open the interactive menu anytime:
+After installation, you can launch either the **GUI** (official default) or the **interactive console menu** anytime:
 
 ```powershell
+# Launch native dark-theme WPF GUI
 Import-Module DXVKManager
+Show-CompatGui
+
+# Or launch interactive console menu
 Show-CompatMenu
 ```
 
@@ -52,10 +56,10 @@ Show-CompatMenu
    git clone https://github.com/opydigital/dxvk-manager.git
    cd dxvk-manager
    ```
-2. Double-click `Start-DXVKManager.cmd` (opens PowerShell maximized and launches the menu), or run:
+2. Double-click **`Start-DXVKManager-GUI.cmd`** (launches the WPF GUI) or **`Start-DXVKManager.cmd`** (opens PowerShell maximized with the console menu), or run:
    ```powershell
    Import-Module .\DXVKManager.psd1 -Force
-   Show-CompatMenu
+   Show-CompatGui
    ```
 
 ## Quick Start Examples (CLI)

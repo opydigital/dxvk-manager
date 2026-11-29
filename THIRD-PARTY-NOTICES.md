@@ -1,6 +1,6 @@
 ﻿# Third-Party Notices
 
-This file lists the verified licenses and obligations for third-party components managed by **DXVKManager v0.0.1** (verified on `2026-11-29T04:38:00Z`). DXVKManager does **not** redistribute third-party binaries inside this repository; it downloads from official sources or uses local archives supplied by the user via `-LocalPackage`.
+This file lists the verified licenses and obligations for third-party components managed by **DXVKManager v0.0.2** (verified on `2026-11-29T04:38:00Z`). DXVKManager does **not** redistribute third-party binaries inside this repository; it downloads from official sources or uses local archives supplied by the user via `-LocalPackage`.
 
 ## Redistributable Open-Source Components
 

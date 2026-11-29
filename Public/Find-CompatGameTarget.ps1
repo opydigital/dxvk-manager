@@ -42,7 +42,7 @@
     $safeGamePath = Test-SafeGamePath -GamePath $GamePath
     $scoring = Get-CompatDataFile -FileName 'scoring.json'
 
-    $dllInv = Get-GraphicDllInventory -GamePath $safeGamePath -MaxDepth $MaxDepth
+    $dllInv = Get-GraphicDllInventory -GamePath $safeGamePath -MaxDepth $MaxDepth -Deep:$Deep
     $exeInv = Get-GameExecutableInventory -GamePath $safeGamePath -Deep:$Deep -MaxDepth $MaxDepth -FromRunningProcess:$FromRunningProcess -DllInventory $dllInv
 
     $candidates = @($exeInv.Candidates)

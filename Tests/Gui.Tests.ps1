@@ -1,0 +1,100 @@
+﻿BeforeAll {
+    $env:DXVKMANAGER_NO_MAXIMIZE = '1'
+    $script:RepoRoot = Split-Path -Path $PSScriptRoot -Parent
+    Import-Module (Join-Path -Path $script:RepoRoot -ChildPath 'DXVKManager.psd1') -Force
+}
+
+Describe 'WPF GUI (Show-CompatGui) e Console Maximizer Seguro' {
+    It 'UI\MainWindow.xaml e XML valido' {
+        $xamlPath = Join-Path -Path (Join-Path -Path $script:RepoRoot -ChildPath 'UI') -ChildPath 'MainWindow.xaml'
+        Test-Path -LiteralPath $xamlPath -PathType Leaf | Should -Be $true
+        { [xml](Get-Content -LiteralPath $xamlPath -Raw -Encoding UTF8) } | Should -Not -Throw
+    }
+
+    It 'Set-CompatConsoleMaximized respeita DXVKMANAGER_NO_MAXIMIZE sem erro' {
+        InModuleScope DXVKManager {
+            $env:DXVKMANAGER_NO_MAXIMIZE = '1'
+            (Set-CompatConsoleMaximized) | Should -Be $false
+        }
+    }
+
+    It 'Start-DXVKManager.cmd nao usa ponto-e-virgula no wt.exe' {
+        $cmdPath = Join-Path -Path $script:RepoRoot -ChildPath 'Start-DXVKManager.cmd'
+        $rawCmd = Get-Content -LiteralPath $cmdPath -Raw
+        $wtLine = ($rawCmd -split "`r?`n" | Where-Object { $_ -match 'wt\.exe' } | Select-Object -First 1)
+        $wtLine | Should -Not -BeNullOrEmpty
+        $wtLine | Should -Not -Match ';'
+    }
+
+    It 'carrega nova GUI com sidebar, otimizacoes Intel/AMD/NVIDIA e troca de idioma en-us e pt-br' {
+        if ([System.Threading.Thread]::CurrentThread.ApartmentState -ne [System.Threading.ApartmentState]::STA) {
+            Set-ItResult -Skipped -Because 'WPF requer thread STA'
+            return
+        }
+
+        $gui = Show-CompatGui -Language 'en-us' -NoShow
+        try {
+            $gui.Window | Should -Not -BeNullOrEmpty
+            $gui.Controls['txtGamePath'] | Should -Not -BeNullOrEmpty
+            $gui.Controls['cmbLanguage'] | Should -Not -BeNullOrEmpty
+            $gui.Controls['cmbTargetExe'] | Should -Not -BeNullOrEmpty
+            $gui.Controls['dgCandidates'] | Should -Not -BeNullOrEmpty
+            $gui.Controls['dgSlots'] | Should -Not -BeNullOrEmpty
+            $gui.Controls['dgGpus'] | Should -Not -BeNullOrEmpty
+            $gui.Controls['cmbComponent'].Items.Count | Should -BeGreaterThan 1
+            $gui.Controls['cmbPreset'].Items.Count | Should -BeGreaterThan 1
+            $gui.Controls['pbBusy'].Visibility.ToString() | Should -Be 'Collapsed'
+            $gui.Controls['txtLog'].Visibility.ToString() | Should -Be 'Collapsed'
+            $gui.Controls['btnNavHome'].Content | Should -Be 'Quick Setup'
+            $gui.Controls['btnNavOptimize'].Content | Should -Be 'DXVK Optimizations'
+            $gui.Controls['lblStep1Title'].Text | Should -Be '1. Select Your Game'
+            $gui.Controls['txtOptPreview'].Text | Should -Match 'dxvk\.enableGraphicsPipelineLibrary'
+
+            # Alternar idioma para pt-br via ComboBox
+            $gui.Controls['cmbLanguage'].SelectedIndex = 1
+            $gui.Controls['btnNavHome'].Content | Should -Be 'Inicio Rapido'
+            $gui.Controls['btnNavOptimize'].Content | Should -Be 'Otimizacoes DXVK'
+            $gui.Controls['lblStep1Title'].Text | Should -Be '1. Escolha o Jogo'
+
+            # Restaurar para en-us
+            $gui.Controls['cmbLanguage'].SelectedIndex = 0
+            $gui.Controls['btnNavHome'].Content | Should -Be 'Quick Setup'
+        }
+        finally {
+            if ($gui -and $gui.Window) {
+                $gui.Window.Close()
+            }
+        }
+    }
+
+    It 'executa probe assincrono ao abrir (SoftwareOnly, nao-modal), reabilita botoes e oculta pbBusy' {
+        if ([System.Threading.Thread]::CurrentThread.ApartmentState -ne [System.Threading.ApartmentState]::STA) {
+            Set-ItResult -Skipped -Because 'WPF requer thread STA'
+            return
+        }
+
+        $gui = Show-CompatGui -Language 'en-us' -NoShow
+        $w = $gui.Window
+        [System.Windows.Media.RenderOptions]::ProcessRenderMode.ToString() | Should -Be 'SoftwareOnly'
+        $w.Add_Closed({
+            [System.Windows.Threading.Dispatcher]::CurrentDispatcher.InvokeShutdown()
+        })
+        $timer = New-Object System.Windows.Threading.DispatcherTimer
+        $timer.Interval = [TimeSpan]::FromSeconds(4)
+        $timer.Tag = @{ Timer = $timer; Window = $w }
+        $timer.Add_Tick({
+            param($EventSender)
+            $EventSender.Tag.Timer.Stop()
+            $EventSender.Tag.Window.Close()
+        })
+        $timer.Start()
+        $w.Show()
+        [System.Windows.Threading.Dispatcher]::Run()
+
+        $gui.Controls['lblVulkanBadge'].Text | Should -Not -Be 'Probing...'
+        $gui.Controls['pbBusy'].IsIndeterminate | Should -Be $false
+        $gui.Controls['pbBusy'].Visibility.ToString() | Should -Be 'Collapsed'
+        $gui.Controls['btnScanGame'].IsEnabled | Should -Be $true
+        $gui.Controls['txtLog'].Text | Should -Match 'Capability probe complete'
+    }
+}

@@ -1,6 +1,6 @@
 ﻿@{
     RootModule           = 'DXVKManager.psm1'
-    ModuleVersion        = '0.0.1'
+    ModuleVersion        = '0.0.2'
     GUID                 = 'a8c9d4e1-7c32-4d15-9b4a-8824e1f20a01'
     Author               = 'opydigital'
     CompanyName          = 'opydigital'
@@ -26,7 +26,8 @@
         'Set-CompatQuirk',
         'Measure-CompatPerformance',
         'Update-DXVKManager',
-        'Show-CompatMenu'
+        'Show-CompatMenu',
+        'Show-CompatGui'
     )
     CmdletsToExport      = @()
     VariablesToExport    = @()
@@ -39,6 +40,7 @@
         'Test-DXVKRequirement',
         'New-DXVKConfig',
         'Show-DXVKMenu',
+        'Show-DXVKGui',
         'Apply-CompatQuirk'
     )
     PrivateData          = @{

@@ -94,7 +94,10 @@ function Get-GraphicDllInventory {
         [string]$GamePath,
 
         [Parameter()]
-        [int]$MaxDepth = 5
+        [int]$MaxDepth = 5,
+
+        [Parameter()]
+        [switch]$Deep
     )
 
     $fp = Get-CompatDataFile -FileName 'fingerprints.json'
@@ -106,24 +109,67 @@ function Get-GraphicDllInventory {
 
     $ignoredDirs = New-Object 'System.Collections.Generic.HashSet[string]' ([System.StringComparer]::OrdinalIgnoreCase)
     foreach ($ig in $fp.ignoredDirectories) { [void]$ignoredDirs.Add($ig) }
+    foreach ($assetDir in @('StreamingAssets', 'Resources', 'Content', 'Paks', 'Movies', 'Audio', 'Textures', 'Managed', 'Mono', 'MonoBleedingEdge')) {
+        [void]$ignoredDirs.Add($assetDir)
+    }
 
-    $dlls = New-Object System.Collections.Generic.List[object]
-    $allFiles = Get-ChildItem -LiteralPath $GamePath -Filter '*.dll' -Recurse -Depth $MaxDepth -File -ErrorAction SilentlyContinue
+    $candidateFiles = New-Object System.Collections.Generic.List[System.IO.FileInfo]
+    $seenFiles = New-Object 'System.Collections.Generic.HashSet[string]' ([System.StringComparer]::OrdinalIgnoreCase)
 
-    foreach ($file in $allFiles) {
-        if (-not $trackedNames.Contains($file.Name)) { continue }
-
-        $rel = $file.FullName.Substring($GamePath.TrimEnd('\').Length).TrimStart('\')
-        $parts = $rel -split '\\'
-        $skip = $false
-        for ($i = 0; $i -lt ($parts.Count - 1); $i++) {
-            if ($ignoredDirs.Contains($parts[$i])) {
-                $skip = $true
-                break
+    if (-not $Deep) {
+        foreach ($relSub in $fp.fastPathDirectories) {
+            $dirPath = if ($relSub -eq '.') { $GamePath } else { Join-Path -Path $GamePath -ChildPath $relSub }
+            if (Test-Path -LiteralPath $dirPath -PathType Container) {
+                try {
+                    foreach ($fPath in [System.IO.Directory]::EnumerateFiles($dirPath, '*.dll')) {
+                        $leaf = [System.IO.Path]::GetFileName($fPath)
+                        if ($trackedNames.Contains($leaf) -and $seenFiles.Add($fPath)) {
+                            [void]$candidateFiles.Add((Get-Item -LiteralPath $fPath))
+                        }
+                    }
+                }
+                catch {
+                    Write-Verbose ("Failed to enumerate DLLs in '{0}'." -f $dirPath)
+                }
             }
         }
-        if ($skip) { continue }
+    }
+    else {
+        $queue = New-Object 'System.Collections.Generic.Queue[object]'
+        $queue.Enqueue([PSCustomObject]@{ Path = $GamePath; Depth = 0 })
+        while ($queue.Count -gt 0) {
+            $node = $queue.Dequeue()
+            try {
+                foreach ($fPath in [System.IO.Directory]::EnumerateFiles($node.Path, '*.dll')) {
+                    $leaf = [System.IO.Path]::GetFileName($fPath)
+                    if ($trackedNames.Contains($leaf) -and $seenFiles.Add($fPath)) {
+                        [void]$candidateFiles.Add((Get-Item -LiteralPath $fPath))
+                    }
+                }
+            }
+            catch {
+                Write-Verbose ("Failed to enumerate DLLs in '{0}'." -f $node.Path)
+            }
 
+            if ($node.Depth -lt $MaxDepth) {
+                try {
+                    foreach ($subDir in [System.IO.Directory]::EnumerateDirectories($node.Path)) {
+                        $dirName = [System.IO.Path]::GetFileName($subDir)
+                        if (-not $ignoredDirs.Contains($dirName) -and $dirName -notlike '*_Data') {
+                            $queue.Enqueue([PSCustomObject]@{ Path = $subDir; Depth = ($node.Depth + 1) })
+                        }
+                    }
+                }
+                catch {
+                    Write-Verbose ("Failed to enumerate subdirectories in '{0}'." -f $node.Path)
+                }
+            }
+        }
+    }
+
+    $dlls = New-Object System.Collections.Generic.List[object]
+    foreach ($file in $candidateFiles) {
+        $rel = $file.FullName.Substring($GamePath.TrimEnd('\').Length).TrimStart('\')
         $pe = Get-PEArchitecture -Path $file.FullName
         $cls = Get-DllClassification -FilePath $file.FullName -SlotsData $slotsData
         $sha = Get-FileSha256 -Path $file.FullName

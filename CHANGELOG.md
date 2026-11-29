@@ -1,5 +1,16 @@
 ﻿# Changelog
 
+## [0.0.2] - 2026-11-29
+
+### Added
+- Native dark-theme WPF GUI (`Show-CompatGui`, `Start-DXVKManager-GUI.cmd`) with sidebar navigation, guided 3-step Quick Setup, collapsible log panel, and `en-us` / `pt-br` i18n.
+- Dedicated **DXVK Optimizations** page for **Intel**, **AMD**, and **NVIDIA** with GPU auto-detection, live `dxvk.conf` preview, and one-click apply with backup.
+- `bootstrap.ps1` now launches the official GUI automatically (`Show-CompatGui -Detached`) after installing via `irm ... | iex`.
+
+### Fixed
+- Eliminated ConPTY `PseudoConsoleWindow` mouse-capture lock on Windows 11 / Windows Terminal and fixed `wt.exe` semicolon parsing in `Start-DXVKManager.cmd`.
+- Replaced recursive asset-heavy directory scans with pruned `[System.IO.Directory]` enumeration (reducing scan time on Unity titles from ~100s to <1s).
+
 ## [0.0.1] - 2026-11-29
 
 ### Added

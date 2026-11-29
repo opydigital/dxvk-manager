@@ -1,5 +1,5 @@
 ﻿$script:ModuleRoot = $PSScriptRoot
-$script:ModuleVersion = '0.0.1'
+$script:ModuleVersion = '0.0.2'
 $script:ModulePrerelease = $null
 $script:CompatLanguage = 'en-us'
 $script:RepoBaseUrl = 'https://raw.githubusercontent.com/opydigital/dxvk-manager/main'
@@ -24,6 +24,7 @@ Set-Alias -Name 'Find-DXVKGameTarget' -Value 'Find-CompatGameTarget'
 Set-Alias -Name 'Test-DXVKRequirement' -Value 'Test-CompatRequirement'
 Set-Alias -Name 'New-DXVKConfig' -Value 'New-CompatConfig'
 Set-Alias -Name 'Show-DXVKMenu' -Value 'Show-CompatMenu'
+Set-Alias -Name 'Show-DXVKGui' -Value 'Show-CompatGui'
 Set-Alias -Name 'Apply-CompatQuirk' -Value 'Set-CompatQuirk'
 
 $exportedFunctions = @(
@@ -45,7 +46,8 @@ $exportedFunctions = @(
     'Set-CompatQuirk',
     'Measure-CompatPerformance',
     'Update-DXVKManager',
-    'Show-CompatMenu'
+    'Show-CompatMenu',
+    'Show-CompatGui'
 )
 
 $exportedAliases = @(
@@ -57,6 +59,7 @@ $exportedAliases = @(
     'Test-DXVKRequirement',
     'New-DXVKConfig',
     'Show-DXVKMenu',
+    'Show-DXVKGui',
     'Apply-CompatQuirk'
 )
 

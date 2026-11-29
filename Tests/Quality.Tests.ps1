@@ -17,7 +17,7 @@ Describe 'Qualidade, PSScriptAnalyzer, BOM UTF-8 e Compatibilidade PS 5.1' {
     It 'exporta todas as funcoes publicas com verbos aprovados e Comment-Based Help' {
         $approved = (Get-Verb).Verb
         $cmds = Get-Command -Module DXVKManager -CommandType Function
-        $cmds.Count | Should -Be 19
+        $cmds.Count | Should -Be 20
         foreach ($c in $cmds) {
             $verb = $c.Name.Split('-')[0]
             $approved | Should -Contain $verb

@@ -105,24 +105,39 @@ function Get-GameExecutableInventory {
     }
 
     if ($Deep -or $exeList.Count -eq 0) {
-        $allExes = Get-ChildItem -LiteralPath $GamePath -Filter '*.exe' -Recurse -Depth $MaxDepth -File -ErrorAction SilentlyContinue
-        foreach ($f in $allExes) {
-            $rel = $f.FullName.Substring($GamePath.TrimEnd('\').Length).TrimStart('\')
-            $parts = $rel -split '\\'
-            $skip = $false
-            for ($i = 0; $i -lt ($parts.Count - 1); $i++) {
-                if ($ignoredDirs.Contains($parts[$i])) {
-                    $skip = $true
-                    break
+        foreach ($assetDir in @('StreamingAssets', 'Resources', 'Content', 'Paks', 'Movies', 'Audio', 'Textures', 'Managed')) {
+            [void]$ignoredDirs.Add($assetDir)
+        }
+        $queue = New-Object 'System.Collections.Generic.Queue[object]'
+        $queue.Enqueue([PSCustomObject]@{ Path = $GamePath; Depth = 0 })
+        while ($queue.Count -gt 0) {
+            $node = $queue.Dequeue()
+            $dirsChecked++
+            try {
+                foreach ($fPath in [System.IO.Directory]::EnumerateFiles($node.Path, '*.exe')) {
+                    if ($seenPaths.Add($fPath)) {
+                        [void]$exeList.Add((Get-Item -LiteralPath $fPath))
+                    }
                 }
             }
-            if ($skip) { continue }
-            if ($seenPaths.Add($f.FullName)) {
-                [void]$exeList.Add($f)
+            catch {
+                Write-Verbose ("Failed to enumerate EXEs in '{0}'." -f $node.Path)
+            }
+
+            if ($node.Depth -lt $MaxDepth) {
+                try {
+                    foreach ($subDir in [System.IO.Directory]::EnumerateDirectories($node.Path)) {
+                        $dirName = [System.IO.Path]::GetFileName($subDir)
+                        if (-not $ignoredDirs.Contains($dirName) -and $dirName -notlike '*_Data') {
+                            $queue.Enqueue([PSCustomObject]@{ Path = $subDir; Depth = ($node.Depth + 1) })
+                        }
+                    }
+                }
+                catch {
+                    Write-Verbose ("Failed to enumerate subdirectories in '{0}'." -f $node.Path)
+                }
             }
         }
-        $subDirs = Get-ChildItem -LiteralPath $GamePath -Directory -Recurse -Depth $MaxDepth -ErrorAction SilentlyContinue
-        $dirsChecked = [Math]::Max($dirsChecked, 1 + @($subDirs).Count)
     }
 
     if ($exeList.Count -eq 0) {

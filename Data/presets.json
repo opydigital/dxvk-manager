@@ -12,7 +12,8 @@
       "settings": {
         "dxvk.enableGraphicsPipelineLibrary": "Auto",
         "dxvk.numCompilerThreads": "0",
-        "dxvk.maxFrameRate": "0"
+        "dxvk.maxFrameRate": "0",
+        "dxvk.tearFree": "Auto"
       },
       "optionalEnv": {
         "DXVK_HUD": "compiler,fps,frametimes"
@@ -29,7 +30,9 @@
       "validateAgainstReleaseConf": true,
       "settings": {
         "dxvk.enableGraphicsPipelineLibrary": "Auto",
-        "dxvk.numCompilerThreads": "2"
+        "dxvk.numCompilerThreads": "2",
+        "dxvk.enableMemoryDefrag": "Auto",
+        "dxvk.maxFrameRate": "0"
       },
       "optionalEnv": {},
       "notes": "Do not force unsupported features; validate against release dxvk.conf."
@@ -59,7 +62,9 @@
       "validateAgainstReleaseConf": true,
       "settings": {
         "dxvk.enableGraphicsPipelineLibrary": "Auto",
-        "dxvk.numCompilerThreads": "0"
+        "dxvk.numCompilerThreads": "0",
+        "dxvk.enableNvLowLatency2": "Auto",
+        "dxvk.maxFrameRate": "0"
       },
       "optionalEnv": {},
       "notes": "Run A/B benchmark to confirm real performance gain."

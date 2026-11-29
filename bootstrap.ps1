@@ -5,25 +5,45 @@ param(
     [string]$ManifestUrl = 'https://raw.githubusercontent.com/opydigital/dxvk-manager/main/manifest.json',
 
     [Parameter()]
-    [string]$InstallBaseDir
+    [string]$InstallBaseDir,
+
+    [Parameter()]
+    [switch]$NoLaunch
 )
 
 $ErrorActionPreference = 'Stop'
 
-# Maximize PowerShell console window in interactive sessions
+# Maximize PowerShell console window safely (never touch hidden ConPTY PseudoConsoleWindow)
 if (-not $env:CI -and $env:DXVKMANAGER_NO_MAXIMIZE -ne '1' -and [Environment]::UserInteractive -and $env:OS -eq 'Windows_NT') {
-    if (-not ('DXVKManager.Bootstrap.ConsoleWindow' -as [type])) {
+    if (-not ('DXVKManager.Bootstrap.ConsoleWindowV3' -as [type])) {
         try {
             Add-Type -TypeDefinition @'
 using System;
+using System.Text;
 using System.Runtime.InteropServices;
 namespace DXVKManager.Bootstrap {
-    public static class ConsoleWindow {
+    public static class ConsoleWindowV3 {
         [DllImport("kernel32.dll", ExactSpelling = true)]
         public static extern IntPtr GetConsoleWindow();
         [DllImport("user32.dll", ExactSpelling = true)]
+        public static extern IntPtr GetForegroundWindow();
+        [DllImport("user32.dll", ExactSpelling = true)]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        public static extern bool IsWindowVisible(IntPtr hWnd);
+        [DllImport("user32.dll", ExactSpelling = true)]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        public static extern bool IsZoomed(IntPtr hWnd);
+        [DllImport("user32.dll", CharSet = CharSet.Auto)]
+        private static extern int GetClassName(IntPtr hWnd, StringBuilder lpClassName, int nMaxCount);
+        [DllImport("user32.dll", ExactSpelling = true)]
         [return: MarshalAs(UnmanagedType.Bool)]
         public static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);
+        public static string GetWindowClassName(IntPtr hWnd) {
+            if (hWnd == IntPtr.Zero) { return string.Empty; }
+            StringBuilder sb = new StringBuilder(256);
+            int len = GetClassName(hWnd, sb, sb.Capacity);
+            return len > 0 ? sb.ToString() : string.Empty;
+        }
     }
 }
 '@ -ErrorAction SilentlyContinue | Out-Null
@@ -32,10 +52,23 @@ namespace DXVKManager.Bootstrap {
             Write-Verbose 'Could not register console window helper.'
         }
     }
-    if ('DXVKManager.Bootstrap.ConsoleWindow' -as [type]) {
-        $hwnd = [DXVKManager.Bootstrap.ConsoleWindow]::GetConsoleWindow()
-        if ($hwnd -ne [IntPtr]::Zero) {
-            [void][DXVKManager.Bootstrap.ConsoleWindow]::ShowWindow($hwnd, 3)
+    if ('DXVKManager.Bootstrap.ConsoleWindowV3' -as [type]) {
+        $cHwnd = [DXVKManager.Bootstrap.ConsoleWindowV3]::GetConsoleWindow()
+        $cClass = [DXVKManager.Bootstrap.ConsoleWindowV3]::GetWindowClassName($cHwnd)
+        $target = [IntPtr]::Zero
+        if ($cClass -eq 'ConsoleWindowClass') {
+            $target = $cHwnd
+        }
+        else {
+            $fg = [DXVKManager.Bootstrap.ConsoleWindowV3]::GetForegroundWindow()
+            if ([DXVKManager.Bootstrap.ConsoleWindowV3]::GetWindowClassName($fg) -eq 'CASCADIA_HOSTING_WINDOW_CLASS') {
+                $target = $fg
+            }
+        }
+        if ($target -ne [IntPtr]::Zero -and
+            [DXVKManager.Bootstrap.ConsoleWindowV3]::IsWindowVisible($target) -and
+            -not [DXVKManager.Bootstrap.ConsoleWindowV3]::IsZoomed($target)) {
+            [void][DXVKManager.Bootstrap.ConsoleWindowV3]::ShowWindow($target, 3)
         }
     }
 }
@@ -47,7 +80,7 @@ catch {
     Write-Verbose 'TLS 1.2 could not be set explicitly.'
 }
 
-$headers = @{ 'User-Agent' = 'DXVKManager-Bootstrap/0.0.1 (+https://github.com/opydigital/dxvk-manager)' }
+$headers = @{ 'User-Agent' = 'DXVKManager-Bootstrap/0.0.2 (+https://github.com/opydigital/dxvk-manager)' }
 Write-Information '[*] Fetching DXVKManager manifest...' -InformationAction Continue
 $manifest = Invoke-RestMethod -Uri $ManifestUrl -Headers $headers -TimeoutSec 30
 
@@ -84,6 +117,11 @@ try {
     Import-Module -Name (Join-Path -Path $InstallBaseDir -ChildPath 'DXVKManager.psd1') -Force
     $mod = Get-Module -Name 'DXVKManager'
     Write-Information ('[OK] DXVKManager v{0} installed at "{1}".' -f $mod.Version, $InstallBaseDir) -InformationAction Continue
+
+    if (-not $NoLaunch -and -not $env:CI -and [Environment]::UserInteractive -and $env:OS -eq 'Windows_NT') {
+        Write-Information '[*] Launching DXVKManager GUI...' -InformationAction Continue
+        Show-CompatGui -Detached
+    }
 }
 finally {
     if (Test-Path -LiteralPath $tempZip) { Remove-Item -LiteralPath $tempZip -Force -ErrorAction SilentlyContinue }
