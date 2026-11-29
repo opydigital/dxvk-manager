@@ -1,4 +1,4 @@
-﻿# DXVKManager (`v0.0.1` Pre-release)
+﻿# DXVKManager (`v0.0.1`)
 
 > A per-game compatibility stack manager ("Proton-like") for native Windows, written in PowerShell.
 
@@ -47,7 +47,7 @@ Show-CompatMenu
 
 ### Option 2: Manual / Local Clone
 
-1. Download the pre-release `.zip` from [Releases](https://github.com/opydigital/dxvk-manager/releases) or clone the repository:
+1. Download the release `.zip` from [Releases](https://github.com/opydigital/dxvk-manager/releases) or clone the repository:
    ```powershell
    git clone https://github.com/opydigital/dxvk-manager.git
    cd dxvk-manager

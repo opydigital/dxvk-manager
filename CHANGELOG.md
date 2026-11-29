@@ -1,6 +1,6 @@
 ﻿# Changelog
 
-## [0.0.1] - 2026-11-29 (Pre-release)
+## [0.0.1] - 2026-11-29
 
 ### Added
 - Complete per-game Compat Stack Manager ("Proton-like") architecture for native Windows (PowerShell 5.1 and 7+).

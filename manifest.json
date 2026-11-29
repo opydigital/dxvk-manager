@@ -3,10 +3,10 @@
     "name":  "DXVKManager",
     "version":  "0.0.1",
     "tag":  "v0.0.1",
-    "channel":  "prerelease",
+    "channel":  "stable",
     "minPS":  "5.1",
     "url":  "https://github.com/opydigital/dxvk-manager/releases/download/v0.0.1/DXVKManager-0.0.1.zip",
-    "sha256":  "339581d4040d9d5f8573148a45c3eb038965e96110d8e9c71da00cbf394b0859",
+    "sha256":  "d2570a95846c9ec6a36f06eeaf86c536ab150e8d33237c2f64de7410007048f3",
     "releaseDate":  "2026-11-29",
-    "changelog":  "Initial pre-release of DXVKManager v0.0.1."
+    "changelog":  "Initial release of DXVKManager v0.0.1."
 }
