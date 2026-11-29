@@ -6,7 +6,7 @@
     "channel":  "stable",
     "minPS":  "5.1",
     "url":  "https://github.com/opydigital/dxvk-manager/releases/download/v0.0.2/DXVKManager-0.0.2.zip",
-    "sha256":  "4ef6cdbc6cde86de1104376f7d6c91d04a9ffbb11ee7088d4181f4d69b1f950b",
+    "sha256":  "4b7cdabad5510bcfadef9524630ec0f37c41f9e13914dd1c1a7b9ece6dd17d05",
     "releaseDate":  "2026-11-29",
     "changelog":  "DXVKManager v0.0.2: official dark-theme WPF GUI via bootstrap, Intel/AMD/NVIDIA DXVK optimizations, fast pruned scanning, and ConPTY fixes."
 }

@@ -562,12 +562,14 @@
 
                                 <Grid Margin="0,0,0,8">
                                     <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="240"/>
+                                        <ColumnDefinition Width="295"/>
                                         <ColumnDefinition Width="*"/>
                                     </Grid.ColumnDefinitions>
-                                    <TextBlock x:Name="lblOptFpsCap" Grid.Column="0" Text="Max Framerate (dxvk.maxFrameRate):" Foreground="#94A3B8" VerticalAlignment="Center"/>
+                                    <TextBlock x:Name="lblOptFpsCap" Grid.Column="0" Text="Max Framerate (dxvk.maxFrameRate):" Foreground="#94A3B8" VerticalAlignment="Center" Margin="0,0,8,0"/>
                                     <ComboBox x:Name="cmbOptFpsCap" Grid.Column="1" Height="30" VerticalContentAlignment="Center">
                                         <ComboBoxItem Content="0" IsSelected="True"/>
+                                        <ComboBoxItem Content="30"/>
+                                        <ComboBoxItem Content="45"/>
                                         <ComboBoxItem Content="60"/>
                                         <ComboBoxItem Content="90"/>
                                         <ComboBoxItem Content="120"/>
@@ -578,10 +580,10 @@
 
                                 <Grid Margin="0,0,0,8">
                                     <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="240"/>
+                                        <ColumnDefinition Width="295"/>
                                         <ColumnDefinition Width="*"/>
                                     </Grid.ColumnDefinitions>
-                                    <TextBlock x:Name="lblOptThreads" Grid.Column="0" Text="Compiler Threads (dxvk.numCompilerThreads):" Foreground="#94A3B8" VerticalAlignment="Center"/>
+                                    <TextBlock x:Name="lblOptThreads" Grid.Column="0" Text="Compiler Threads (dxvk.numCompilerThreads):" Foreground="#94A3B8" VerticalAlignment="Center" Margin="0,0,8,0"/>
                                     <ComboBox x:Name="cmbOptThreads" Grid.Column="1" Height="30" VerticalContentAlignment="Center">
                                         <ComboBoxItem Content="0" IsSelected="True"/>
                                         <ComboBoxItem Content="2"/>
@@ -592,10 +594,10 @@
 
                                 <Grid Margin="0,0,0,10">
                                     <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="240"/>
+                                        <ColumnDefinition Width="295"/>
                                         <ColumnDefinition Width="*"/>
                                     </Grid.ColumnDefinitions>
-                                    <TextBlock x:Name="lblOptGpl" Grid.Column="0" Text="Graphics Pipeline Library:" Foreground="#94A3B8" VerticalAlignment="Center"/>
+                                    <TextBlock x:Name="lblOptGpl" Grid.Column="0" Text="Graphics Pipeline Library:" Foreground="#94A3B8" VerticalAlignment="Center" Margin="0,0,8,0"/>
                                     <ComboBox x:Name="cmbOptGpl" Grid.Column="1" Height="30" VerticalContentAlignment="Center">
                                         <ComboBoxItem Content="Auto" IsSelected="True"/>
                                         <ComboBoxItem Content="True"/>

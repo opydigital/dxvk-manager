@@ -49,6 +49,8 @@ Describe 'WPF GUI (Show-CompatGui) e Console Maximizer Seguro' {
             $gui.Controls['btnNavOptimize'].Content | Should -Be 'DXVK Optimizations'
             $gui.Controls['lblStep1Title'].Text | Should -Be '1. Select Your Game'
             $gui.Controls['txtOptPreview'].Text | Should -Match 'dxvk\.enableGraphicsPipelineLibrary'
+            $gui.Controls['cmbOptFpsCap'].Items.Content | Should -Contain '30'
+            $gui.Controls['cmbOptFpsCap'].Items.Content | Should -Contain '45'
 
             # Alternar idioma para pt-br via ComboBox
             $gui.Controls['cmbLanguage'].SelectedIndex = 1
