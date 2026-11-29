@@ -47,7 +47,7 @@ catch {
     Write-Verbose 'TLS 1.2 could not be set explicitly.'
 }
 
-$headers = @{ 'User-Agent' = 'DXVKManager-Bootstrap/2.0 (+https://github.com/opydigital/dxvk-manager)' }
+$headers = @{ 'User-Agent' = 'DXVKManager-Bootstrap/0.0.1 (+https://github.com/opydigital/dxvk-manager)' }
 Write-Information '[*] Fetching DXVKManager manifest...' -InformationAction Continue
 $manifest = Invoke-RestMethod -Uri $ManifestUrl -Headers $headers -TimeoutSec 30
 

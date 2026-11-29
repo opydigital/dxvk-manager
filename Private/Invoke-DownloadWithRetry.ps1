@@ -59,7 +59,7 @@
     }
 
     $headers = @{
-        'User-Agent' = 'DXVKManager/2.0 (+https://github.com/opydigital/dxvk-manager)'
+        'User-Agent' = 'DXVKManager/0.0.1 (+https://github.com/opydigital/dxvk-manager)'
         'Accept'     = 'application/vnd.github+json'
     }
 

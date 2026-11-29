@@ -1,13 +1,12 @@
 {
     "schemaVersion":  1,
     "name":  "DXVKManager",
-    "version":  "2.0.0",
-    "prerelease":  "alpha.1",
-    "tag":  "v2.0.0-alpha.1",
+    "version":  "0.0.1",
+    "tag":  "v0.0.1",
     "channel":  "prerelease",
     "minPS":  "5.1",
-    "url":  "https://github.com/opydigital/dxvk-manager/releases/download/v2.0.0-alpha.1/DXVKManager-2.0.0-alpha.1.zip",
-    "sha256":  "7a2fd4f6367a2edbd61db48681c2ae86391f77288f5e0f0f1161daa78930576f",
+    "url":  "https://github.com/opydigital/dxvk-manager/releases/download/v0.0.1/DXVKManager-0.0.1.zip",
+    "sha256":  "339581d4040d9d5f8573148a45c3eb038965e96110d8e9c71da00cbf394b0859",
     "releaseDate":  "2026-11-29",
-    "changelog":  "Initial pre-release of DXVKManager v2.0.0-alpha.1 (en-us default, pt-br support)."
+    "changelog":  "Initial pre-release of DXVKManager v0.0.1."
 }
