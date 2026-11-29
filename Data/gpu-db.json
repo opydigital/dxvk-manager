@@ -1,0 +1,182 @@
+﻿{
+  "schemaVersion": 1,
+  "sources": [
+    { "name": "pci-ids", "url": "https://pci-ids.ucw.cz/", "verifiedAt": "2026-11-29T04:38:00Z" },
+    { "name": "mesa-pci-ids", "url": "https://gitlab.freedesktop.org/mesa/mesa/-/tree/main/include/pci_ids", "verifiedAt": "2026-11-29T04:38:00Z" }
+  ],
+  "vendors": {
+    "8086": "Intel",
+    "1002": "AMD",
+    "10DE": "NVIDIA"
+  },
+  "devices": [
+    {
+      "vendorId": "8086",
+      "deviceId": "0102",
+      "name": "Sandy Bridge Desktop GT1 (HD Graphics 2000)",
+      "generation": "Gen6",
+      "windowsVulkanCeiling": "none",
+      "defaultTrack": "novulkan",
+      "notes": "No official Vulkan driver on Windows; use non-Vulkan track.",
+      "verificationStatus": "verified",
+      "verifiedAt": "2026-11-29T04:38:00Z",
+      "sourceUrl": "https://pci-ids.ucw.cz/read/PC/8086/0102"
+    },
+    {
+      "vendorId": "8086",
+      "deviceId": "0162",
+      "name": "Ivy Bridge Desktop GT2 (HD Graphics 4000)",
+      "generation": "Gen7",
+      "windowsVulkanCeiling": "none",
+      "defaultTrack": "novulkan",
+      "notes": "No official Vulkan driver on Windows; use non-Vulkan track.",
+      "verificationStatus": "verified",
+      "verifiedAt": "2026-11-29T04:38:00Z",
+      "sourceUrl": "https://pci-ids.ucw.cz/read/PC/8086/0162"
+    },
+    {
+      "vendorId": "8086",
+      "deviceId": "0412",
+      "name": "Haswell Desktop GT2 (HD Graphics 4600)",
+      "generation": "Gen7.5",
+      "windowsVulkanCeiling": "none",
+      "defaultTrack": "novulkan",
+      "notes": "No official Vulkan driver on Windows; use non-Vulkan track.",
+      "verificationStatus": "verified",
+      "verifiedAt": "2026-11-29T04:38:00Z",
+      "sourceUrl": "https://pci-ids.ucw.cz/read/PC/8086/0412"
+    },
+    {
+      "vendorId": "8086",
+      "deviceId": "0A16",
+      "name": "Haswell-ULT GT2 (HD Graphics 4400)",
+      "generation": "Gen7.5",
+      "windowsVulkanCeiling": "none",
+      "defaultTrack": "novulkan",
+      "notes": "No official Vulkan driver on Windows; use non-Vulkan track.",
+      "verificationStatus": "verified",
+      "verifiedAt": "2026-11-29T04:38:00Z",
+      "sourceUrl": "https://pci-ids.ucw.cz/read/PC/8086/0a16"
+    },
+    {
+      "vendorId": "8086",
+      "deviceId": "1616",
+      "name": "Broadwell-U GT2 (HD Graphics 5500)",
+      "generation": "Gen8",
+      "windowsVulkanCeiling": "1.1",
+      "defaultTrack": "legacy",
+      "notes": "Limited Vulkan support; verify actual apiVersion at runtime.",
+      "verificationStatus": "verified",
+      "verifiedAt": "2026-11-29T04:38:00Z",
+      "sourceUrl": "https://pci-ids.ucw.cz/read/PC/8086/1616"
+    },
+    {
+      "vendorId": "8086",
+      "deviceId": "1912",
+      "name": "Skylake GT2 (HD Graphics 530)",
+      "generation": "Gen9",
+      "windowsVulkanCeiling": "1.3",
+      "defaultTrack": "modern",
+      "notes": "Depends on driver version; verify actual apiVersion.",
+      "verificationStatus": "verified",
+      "verifiedAt": "2026-11-29T04:38:00Z",
+      "sourceUrl": "https://pci-ids.ucw.cz/read/PC/8086/1912"
+    },
+    {
+      "vendorId": "8086",
+      "deviceId": "3E92",
+      "name": "Coffee Lake-S GT2 (UHD Graphics 630)",
+      "generation": "Gen9.5",
+      "windowsVulkanCeiling": "1.3",
+      "defaultTrack": "modern",
+      "notes": "Depends on driver version; verify actual apiVersion.",
+      "verificationStatus": "verified",
+      "verifiedAt": "2026-11-29T04:38:00Z",
+      "sourceUrl": "https://pci-ids.ucw.cz/read/PC/8086/3e92"
+    },
+    {
+      "vendorId": "8086",
+      "deviceId": "56A0",
+      "name": "Intel Arc A770",
+      "generation": "Xe-HPG",
+      "windowsVulkanCeiling": "1.3",
+      "defaultTrack": "modern",
+      "notes": "Full Vulkan 1.3 support; check required extensions for vkd3d-proton.",
+      "verificationStatus": "verified",
+      "verifiedAt": "2026-11-29T04:38:00Z",
+      "sourceUrl": "https://pci-ids.ucw.cz/read/PC/8086/56a0"
+    },
+    {
+      "vendorId": "1002",
+      "deviceId": "67DF",
+      "name": "Ellesmere (Radeon RX 470/480/570/580)",
+      "generation": "GCN4",
+      "windowsVulkanCeiling": "1.3",
+      "defaultTrack": "modern",
+      "notes": "Recent driver provides Vulkan 1.3.",
+      "verificationStatus": "verified",
+      "verifiedAt": "2026-11-29T04:38:00Z",
+      "sourceUrl": "https://pci-ids.ucw.cz/read/PC/1002/67df"
+    },
+    {
+      "vendorId": "1002",
+      "deviceId": "731F",
+      "name": "Navi 10 (Radeon RX 5700/5700 XT)",
+      "generation": "RDNA1",
+      "windowsVulkanCeiling": "1.3",
+      "defaultTrack": "modern",
+      "notes": "Measure A/B before assuming gains; D3D9 typically responds better than D3D12.",
+      "verificationStatus": "verified",
+      "verifiedAt": "2026-11-29T04:38:00Z",
+      "sourceUrl": "https://pci-ids.ucw.cz/read/PC/1002/731f"
+    },
+    {
+      "vendorId": "1002",
+      "deviceId": "73BF",
+      "name": "Navi 21 (Radeon RX 6800/6900)",
+      "generation": "RDNA2",
+      "windowsVulkanCeiling": "1.3",
+      "defaultTrack": "modern",
+      "notes": "Measure A/B for D3D11/D3D12 titles.",
+      "verificationStatus": "verified",
+      "verifiedAt": "2026-11-29T04:38:00Z",
+      "sourceUrl": "https://pci-ids.ucw.cz/read/PC/1002/73bf"
+    },
+    {
+      "vendorId": "1002",
+      "deviceId": "744C",
+      "name": "Navi 31 (Radeon RX 7900)",
+      "generation": "RDNA3",
+      "windowsVulkanCeiling": "1.3",
+      "defaultTrack": "modern",
+      "notes": "Measure A/B for D3D11/D3D12 titles.",
+      "verificationStatus": "verified",
+      "verifiedAt": "2026-11-29T04:38:00Z",
+      "sourceUrl": "https://pci-ids.ucw.cz/read/PC/1002/744c"
+    },
+    {
+      "vendorId": "10DE",
+      "deviceId": "1B80",
+      "name": "GP104 (GeForce GTX 1080)",
+      "generation": "Pascal",
+      "windowsVulkanCeiling": "1.3",
+      "defaultTrack": "modern",
+      "notes": "Native D3D11 is usually competitive; test D3D9 with A/B benchmark.",
+      "verificationStatus": "verified",
+      "verifiedAt": "2026-11-29T04:38:00Z",
+      "sourceUrl": "https://pci-ids.ucw.cz/read/PC/10de/1b80"
+    },
+    {
+      "vendorId": "10DE",
+      "deviceId": "2206",
+      "name": "GA102 (GeForce RTX 3080)",
+      "generation": "Ampere",
+      "windowsVulkanCeiling": "1.3",
+      "defaultTrack": "modern",
+      "notes": "Native D3D12 driver usually outperforms vkd3d-proton on Windows.",
+      "verificationStatus": "verified",
+      "verifiedAt": "2026-11-29T04:38:00Z",
+      "sourceUrl": "https://pci-ids.ucw.cz/read/PC/10de/2206"
+    }
+  ]
+}

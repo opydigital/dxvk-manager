@@ -1,0 +1,82 @@
+﻿{
+  "schemaVersion": 1,
+  "presets": [
+    {
+      "id": "amd-legacy",
+      "componentId": "dxvk",
+      "vendor": "AMD",
+      "track": "modern",
+      "requiresExtensions": [],
+      "description": "Conservative preset for legacy D3D9/D3D11 titles on AMD GPUs.",
+      "validateAgainstReleaseConf": true,
+      "settings": {
+        "dxvk.enableGraphicsPipelineLibrary": "Auto",
+        "dxvk.numCompilerThreads": "0",
+        "dxvk.maxFrameRate": "0"
+      },
+      "optionalEnv": {
+        "DXVK_HUD": "compiler,fps,frametimes"
+      },
+      "notes": "Options validated against release dxvk.conf (V03). Measure A/B before keeping."
+    },
+    {
+      "id": "intel-conservative",
+      "componentId": "dxvk",
+      "vendor": "Intel",
+      "track": "modern",
+      "requiresExtensions": [],
+      "description": "Conservative preset for Intel Gen9/Xe/Arc with Vulkan 1.3.",
+      "validateAgainstReleaseConf": true,
+      "settings": {
+        "dxvk.enableGraphicsPipelineLibrary": "Auto",
+        "dxvk.numCompilerThreads": "2"
+      },
+      "optionalEnv": {},
+      "notes": "Do not force unsupported features; validate against release dxvk.conf."
+    },
+    {
+      "id": "intel-legacy",
+      "componentId": "dxvk-legacy",
+      "vendor": "Intel",
+      "track": "legacy",
+      "requiresExtensions": [],
+      "description": "Preset for DXVK 1.10.3 on GPUs with Vulkan 1.1/1.2.",
+      "validateAgainstReleaseConf": true,
+      "settings": {
+        "dxvk.numCompilerThreads": "2",
+        "dxvk.hud": "compiler"
+      },
+      "optionalEnv": {},
+      "notes": "Options validated against v1.10.3 dxvk.conf."
+    },
+    {
+      "id": "nvidia-d3d9",
+      "componentId": "dxvk",
+      "vendor": "NVIDIA",
+      "track": "modern",
+      "requiresExtensions": [],
+      "description": "Preset for legacy D3D9 titles on NVIDIA GPUs.",
+      "validateAgainstReleaseConf": true,
+      "settings": {
+        "dxvk.enableGraphicsPipelineLibrary": "Auto",
+        "dxvk.numCompilerThreads": "0"
+      },
+      "optionalEnv": {},
+      "notes": "Run A/B benchmark to confirm real performance gain."
+    },
+    {
+      "id": "default-safe",
+      "componentId": "dxvk",
+      "vendor": "Any",
+      "track": "modern",
+      "requiresExtensions": [],
+      "description": "Minimal safe configuration.",
+      "validateAgainstReleaseConf": true,
+      "settings": {
+        "dxvk.hud": "compiler"
+      },
+      "optionalEnv": {},
+      "notes": "Safe default."
+    }
+  ]
+}

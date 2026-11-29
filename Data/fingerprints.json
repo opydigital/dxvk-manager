@@ -1,0 +1,94 @@
+﻿{
+  "schemaVersion": 1,
+  "fastPathDirectories": [
+    ".",
+    "bin",
+    "Binaries",
+    "Binaries\\Win32",
+    "Binaries\\Win64",
+    "game",
+    "x64",
+    "x86",
+    "system",
+    "Engine\\Binaries"
+  ],
+  "ignoredDirectories": [
+    "_CommonRedist",
+    "redist",
+    "DirectX",
+    "vcredist",
+    "__Installer",
+    "support",
+    "docs",
+    "saves",
+    "shaders",
+    "cache",
+    "logs",
+    ".git",
+    ".compat",
+    "node_modules",
+    "locales",
+    "Legal",
+    "EULA"
+  ],
+  "preservedDirectories": [
+    "MonoBleedingEdge",
+    "*_Data",
+    "Engine",
+    "Binaries",
+    "game",
+    "system"
+  ],
+  "auxiliaryExePatterns": [
+    "^unins",
+    "setup",
+    "install",
+    "redist",
+    "dxsetup",
+    "vcredist",
+    "UnityCrashHandler",
+    "CrashReport",
+    "Editor",
+    "Server",
+    "Bench"
+  ],
+  "engines": [
+    { "id": "unity", "name": "Unity", "files": ["UnityPlayer.dll"], "dirPatterns": ["*_Data"] },
+    { "id": "unreal", "name": "Unreal Engine", "files": ["*-Win64-Shipping.exe", "*-Win32-Shipping.exe"], "dirPatterns": ["Engine\\Binaries"] },
+    { "id": "rpgmaker", "name": "RPG Maker", "files": ["Game.exe", "rgss*.dll"], "dirPatterns": ["www"] },
+    { "id": "gamemaker", "name": "GameMaker", "files": ["data.win"], "dirPatterns": [] },
+    { "id": "godot", "name": "Godot", "files": ["*.pck"], "dirPatterns": [] },
+    { "id": "renpy", "name": "RenPy", "files": [], "dirPatterns": ["renpy"] },
+    { "id": "love", "name": "LOVE", "files": ["game.love"], "dirPatterns": [] }
+  ],
+  "antiCheatIndicators": [
+    { "name": "EasyAntiCheat", "patterns": ["EasyAntiCheat", "EAC_Launcher", "start_protected_game"] },
+    { "name": "BattlEye", "patterns": ["BattlEye", "BEService", "BEClient"] },
+    { "name": "Riot Vanguard", "patterns": ["vgk.sys", "vgc.exe"] },
+    { "name": "FACEIT", "patterns": ["faceitclient", "faceit.sys"] },
+    { "name": "nProtect GameGuard", "patterns": ["GameGuard", "GameMon.des"] },
+    { "name": "XIGNCODE3", "patterns": ["xigncode", "x3.xem"] },
+    { "name": "EA AntiCheat", "patterns": ["EAAntiCheat"] },
+    { "name": "Ricochet", "patterns": ["Randgrid.sys"] }
+  ],
+  "agilitySdkIndicators": {
+    "dllNames": ["D3D12Core.dll"],
+    "subPaths": ["D3D12\\D3D12Core.dll", "D3D12Core.dll"]
+  },
+  "graphicApiDlls": [
+    "d3d8.dll",
+    "d3d9.dll",
+    "d3d10.dll",
+    "d3d10_1.dll",
+    "d3d10core.dll",
+    "d3d11.dll",
+    "d3d12.dll",
+    "d3d12core.dll",
+    "ddraw.dll",
+    "dxgi.dll",
+    "opengl32.dll",
+    "glide.dll",
+    "glide2x.dll",
+    "glide3x.dll"
+  ]
+}

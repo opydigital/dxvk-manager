@@ -1,0 +1,138 @@
+﻿{
+  "schemaVersion": 1,
+  "trackedSlots": [
+    "dxgi.dll",
+    "d3d9.dll",
+    "d3d11.dll",
+    "d3d12.dll",
+    "d3d12core.dll",
+    "ddraw.dll",
+    "dsound.dll",
+    "dinput.dll",
+    "dinput8.dll",
+    "winmm.dll",
+    "opengl32.dll",
+    "version.dll",
+    "wininet.dll",
+    "xinput1_3.dll",
+    "nvngx.dll"
+  ],
+  "signatures": [
+    {
+      "ownerId": "dxvk",
+      "classification": "wrapper",
+      "productPatterns": ["DXVK"],
+      "descriptionPatterns": ["DXVK"],
+      "companyPatterns": ["doitsujin"],
+      "protectedModLoader": false
+    },
+    {
+      "ownerId": "d8vk",
+      "classification": "wrapper",
+      "productPatterns": ["d8vk"],
+      "descriptionPatterns": ["d8vk"],
+      "companyPatterns": ["AlpyneDreams"],
+      "protectedModLoader": false
+    },
+    {
+      "ownerId": "vkd3d-proton",
+      "classification": "wrapper",
+      "productPatterns": ["vkd3d-proton", "vkd3d"],
+      "descriptionPatterns": ["vkd3d-proton"],
+      "companyPatterns": ["HansKristian"],
+      "protectedModLoader": false
+    },
+    {
+      "ownerId": "reshade",
+      "classification": "wrapper",
+      "productPatterns": ["ReShade"],
+      "descriptionPatterns": ["ReShade"],
+      "companyPatterns": ["crosire"],
+      "protectedModLoader": false
+    },
+    {
+      "ownerId": "special-k",
+      "classification": "wrapper",
+      "productPatterns": ["Special K"],
+      "descriptionPatterns": ["Special K"],
+      "companyPatterns": ["Kaldaien"],
+      "protectedModLoader": false
+    },
+    {
+      "ownerId": "dgvoodoo2",
+      "classification": "wrapper",
+      "productPatterns": ["dgVoodoo"],
+      "descriptionPatterns": ["dgVoodoo"],
+      "companyPatterns": ["Dege"],
+      "protectedModLoader": false
+    },
+    {
+      "ownerId": "ddrawcompat",
+      "classification": "wrapper",
+      "productPatterns": ["DDrawCompat"],
+      "descriptionPatterns": ["DDrawCompat"],
+      "companyPatterns": ["narzoul"],
+      "protectedModLoader": false
+    },
+    {
+      "ownerId": "cnc-ddraw",
+      "classification": "wrapper",
+      "productPatterns": ["cnc-ddraw"],
+      "descriptionPatterns": ["cnc-ddraw"],
+      "companyPatterns": ["FunkyFr3sh"],
+      "protectedModLoader": false
+    },
+    {
+      "ownerId": "nglide",
+      "classification": "wrapper",
+      "productPatterns": ["nGlide"],
+      "descriptionPatterns": ["nGlide"],
+      "companyPatterns": ["Zeus Software"],
+      "protectedModLoader": false
+    },
+    {
+      "ownerId": "dsoal",
+      "classification": "wrapper",
+      "productPatterns": ["DSOAL"],
+      "descriptionPatterns": ["DSOAL"],
+      "companyPatterns": ["kcat"],
+      "protectedModLoader": false
+    },
+    {
+      "ownerId": "indirectsound",
+      "classification": "wrapper",
+      "productPatterns": ["IndirectSound"],
+      "descriptionPatterns": ["IndirectSound"],
+      "companyPatterns": ["IndirectSound"],
+      "protectedModLoader": false
+    },
+    {
+      "ownerId": "asi-loader",
+      "classification": "modloader",
+      "productPatterns": ["Ultimate ASI Loader", "ASI Loader"],
+      "descriptionPatterns": ["ASI Loader", "Ultimate-ASI-Loader"],
+      "companyPatterns": ["ThirteenAG"],
+      "protectedModLoader": true
+    },
+    {
+      "ownerId": "modloader",
+      "classification": "modloader",
+      "productPatterns": ["BepInEx", "MelonLoader", "SKSE", "F4SE", "NVSE", "Reloaded"],
+      "descriptionPatterns": ["Mod Loader", "Script Extender"],
+      "companyPatterns": [],
+      "protectedModLoader": true
+    }
+  ],
+  "documentedChains": [
+    {
+      "slot": "dinput8.dll",
+      "outerComponent": "asi-loader",
+      "innerComponent": "dxvk",
+      "mechanism": "asi-loader-loads-plugins",
+      "notes": "Ultimate ASI Loader can load .asi plugins while DXVK occupies d3d9/d3d11/dxgi.",
+      "sourceUrl": "https://github.com/ThirteenAG/Ultimate-ASI-Loader",
+      "verificationStatus": "unverified",
+      "verifiedAt": null
+    }
+  ]
+}

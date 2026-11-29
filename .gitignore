@@ -1,0 +1,9 @@
+﻿.compat/
+*.log
+TestResults/
+*.zip
+*.tar.gz
+*.tar.zst
+*.7z
+.DS_Store
+Thumbs.db

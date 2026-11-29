@@ -1,0 +1,52 @@
+﻿name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        shell: [ powershell, pwsh ]
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install PSScriptAnalyzer and Pester 5+
+        shell: ${{ matrix.shell }}
+        run: |
+          Set-PSRepository -Name PSGallery -InstallationPolicy Trusted
+          if (-not (Get-Module -ListAvailable PSScriptAnalyzer)) {
+            Install-Module -Name PSScriptAnalyzer -Scope CurrentUser -Force
+          }
+          $p5 = Get-Module -ListAvailable Pester | Where-Object { $_.Version -ge [version]'5.0.0' }
+          if (-not $p5) {
+            Install-Module -Name Pester -MinimumVersion 5.0.0 -Scope CurrentUser -Force -SkipPublisherCheck
+          }
+
+      - name: Run PSScriptAnalyzer
+        shell: ${{ matrix.shell }}
+        run: |
+          Import-Module PSScriptAnalyzer
+          $issues = Invoke-ScriptAnalyzer -Path . -Recurse -Severity Error, Warning
+          if ($issues) {
+            $issues | Format-Table ScriptName, Line, RuleName, Message -AutoSize
+            throw "PSScriptAnalyzer found $($issues.Count) issue(s)."
+          }
+
+      - name: Run Pester Suite
+        shell: ${{ matrix.shell }}
+        env:
+          DXVKMANAGER_NO_MAXIMIZE: "1"
+        run: |
+          Import-Module Pester -MinimumVersion 5.0
+          $cfg = New-PesterConfiguration
+          $cfg.Run.Path = '.\Tests'
+          $cfg.Run.Exit = $true
+          $cfg.Output.Verbosity = 'Detailed'
+          Invoke-Pester -Configuration $cfg

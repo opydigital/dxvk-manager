@@ -1,0 +1,24 @@
+﻿{
+  "schemaVersion": 1,
+  "id": "example-game",
+  "match": {
+    "exeSha256": [],
+    "productName": "Example Game",
+    "companyName": "Example Studio",
+    "steamAppId": null
+  },
+  "recommendedComponents": ["dxvk"],
+  "preset": "default-safe",
+  "configOverrides": {
+    "dxvk.hud": "compiler"
+  },
+  "env": {},
+  "compatLayer": [],
+  "affinityMask": null,
+  "warnings": [
+    "Example strictly declarative game quirk."
+  ],
+  "references": [
+    "https://github.com/opydigital/dxvk-manager"
+  ]
+}

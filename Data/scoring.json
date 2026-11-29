@@ -1,0 +1,24 @@
+﻿{
+  "schemaVersion": 1,
+  "weights": {
+    "originalGraphicDllInDir": 50,
+    "exeImportsGraphicApi": 40,
+    "runningProcessMatchesExe": 30,
+    "engineRuntimeAdjacent": 25,
+    "storeMetadataPointsToExe": 20,
+    "wrapperDllInDir": 20,
+    "preferredSubdirName": 15,
+    "largestExeInSet": 10,
+    "productNameMatchesFolder": 10,
+    "auxiliaryOrInstallerExe": -40,
+    "rootLauncherPattern": -30,
+    "dotNetAnyCpuNoGraphicImports": -20,
+    "auxiliaryHint": -15,
+    "tinyRelativeExe": -10
+  },
+  "confidence": {
+    "highMin": 85,
+    "mediumMin": 50
+  },
+  "ambiguityDelta": 20
+}
