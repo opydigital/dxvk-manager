@@ -112,7 +112,9 @@ namespace DXVKManager.Bootstrap {
             Remove-Item -LiteralPath $InstallBaseDir -Recurse -Force
         }
         New-Item -ItemType Directory -Path $InstallBaseDir -Force | Out-Null
-        Copy-Item -LiteralPath (Join-Path -Path $srcDir -ChildPath '*') -Destination $InstallBaseDir -Recurse -Force
+        Get-ChildItem -LiteralPath $srcDir -Force | ForEach-Object {
+            Copy-Item -LiteralPath $_.FullName -Destination $InstallBaseDir -Recurse -Force
+        }
 
         Import-Module -Name (Join-Path -Path $InstallBaseDir -ChildPath 'DXVKManager.psd1') -Force
         $mod = Get-Module -Name 'DXVKManager'

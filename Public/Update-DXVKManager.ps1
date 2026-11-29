@@ -88,7 +88,9 @@
             $sourceRoot = $innerManifest.DirectoryName
         }
 
-        Copy-Item -LiteralPath (Join-Path -Path $sourceRoot -ChildPath '*') -Destination $script:ModuleRoot -Recurse -Force
+        Get-ChildItem -LiteralPath $sourceRoot -Force | ForEach-Object {
+            Copy-Item -LiteralPath $_.FullName -Destination $script:ModuleRoot -Recurse -Force
+        }
         Import-Module -Name (Join-Path -Path $script:ModuleRoot -ChildPath 'DXVKManager.psd1') -Force
 
         return [PSCustomObject]@{
@@ -104,7 +106,9 @@
     catch {
         if (Test-Path -LiteralPath $rollbackDir) {
             Write-Warning ("Falha na atualizacao; restaurando versao anterior de '{0}'." -f $rollbackDir)
-            Copy-Item -LiteralPath (Join-Path -Path $rollbackDir -ChildPath '*') -Destination $script:ModuleRoot -Recurse -Force -ErrorAction SilentlyContinue
+            Get-ChildItem -LiteralPath $rollbackDir -Force -ErrorAction SilentlyContinue | ForEach-Object {
+                Copy-Item -LiteralPath $_.FullName -Destination $script:ModuleRoot -Recurse -Force -ErrorAction SilentlyContinue
+            }
         }
         throw
     }

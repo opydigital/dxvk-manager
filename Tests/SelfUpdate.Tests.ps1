@@ -49,4 +49,24 @@ Describe 'Autoatualizacao via Manifesto SHA256' {
         $err | Should -Not -BeNullOrEmpty
         (Get-CompatErrorExitCode -ErrorRecord $err) | Should -Be 25
     }
+
+    It 'bootstrap.ps1 e Update-DXVKManager.ps1 nao usam Copy-Item -LiteralPath com wildcard e bootstrap nao tem BOM' {
+        $root = Split-Path -Path $PSScriptRoot -Parent
+        $bootstrapPath = Join-Path -Path $root -ChildPath 'bootstrap.ps1'
+        $updatePath = Join-Path -Path $root -ChildPath 'Public\Update-DXVKManager.ps1'
+
+        $bootstrapRaw = Get-Content -LiteralPath $bootstrapPath -Raw -Encoding UTF8
+        $updateRaw = Get-Content -LiteralPath $updatePath -Raw -Encoding UTF8
+
+        $bootstrapRaw | Should -Not -Match 'Copy-Item\s+-LiteralPath.*\*'
+        $updateRaw | Should -Not -Match 'Copy-Item\s+-LiteralPath.*\*'
+
+        $bytes = [System.IO.File]::ReadAllBytes($bootstrapPath)
+        (($bytes.Length -ge 3) -and ($bytes[0] -eq 0xEF) -and ($bytes[1] -eq 0xBB) -and ($bytes[2] -eq 0xBF)) | Should -Be $false
+
+        $tokens = $null
+        $parseErrors = $null
+        [void][System.Management.Automation.Language.Parser]::ParseInput($bootstrapRaw, [ref]$tokens, [ref]$parseErrors)
+        $parseErrors.Count | Should -Be 0
+    }
 }

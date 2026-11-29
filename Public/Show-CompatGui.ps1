@@ -33,12 +33,14 @@
 
     if ($Detached) {
         $manifestPath = Join-Path -Path $script:ModuleRoot -ChildPath 'DXVKManager.psd1'
-        $cmdParts = @("Import-Module '$manifestPath' -Force", "Show-CompatGui -Language '$Language'")
+        $escapedManifest = $manifestPath.Replace("'", "''")
+        $cmdParts = @("Import-Module -Name '$escapedManifest' -Force", "Show-CompatGui -Language '$Language'")
         if (-not [string]::IsNullOrWhiteSpace($GamePath)) {
             $cmdParts[1] += (" -GamePath '{0}'" -f $GamePath.Replace("'", "''"))
         }
+        $encodedCmd = [Convert]::ToBase64String([System.Text.Encoding]::Unicode.GetBytes($cmdParts -join '; '))
         $psExe = (Get-Process -Id $PID).Path
-        Start-Process -FilePath $psExe -ArgumentList @('-STA', '-WindowStyle', 'Hidden', '-NoLogo', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-Command', ($cmdParts -join '; ')) | Out-Null
+        Start-Process -FilePath $psExe -ArgumentList @('-STA', '-WindowStyle', 'Hidden', '-NoLogo', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-EncodedCommand', $encodedCmd) | Out-Null
         return
     }
 
