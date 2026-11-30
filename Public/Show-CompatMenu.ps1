@@ -6,7 +6,7 @@
         Interactive console layer for game discovery, GPU/Vulkan diagnostics,
         layer installation/removal, isolated launcher, A/B benchmarks, and
         self-updates. Prompts for display language at startup (en-us default,
-        pt-br supported).
+        pt-br and es-es supported).
     .EXAMPLE
         Show-CompatMenu
     .EXAMPLE
@@ -18,7 +18,7 @@
         [string]$GamePath,
 
         [Parameter()]
-        [ValidateSet('en-us', 'pt-br')]
+        [ValidateSet('en-us', 'pt-br', 'es-es')]
         [string]$Language
     )
 

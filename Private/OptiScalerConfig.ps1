@@ -548,6 +548,7 @@ function Get-OptiScalerRecommendedPreset {
             Dx12 = 'ffx'; Dx11 = 'fsr22'; Vk = 'ffx'
             DescEn = 'Balanced for classic RX 580: FSR 3.1.5/2.2 upscaling with LatencyFlex and no Frame Gen overhead.'
             DescPt = 'Equilibrado para RX 580 classica: upscaling FSR 3.1.5/2.2 com LatencyFlex e sem peso extra de Frame Gen.'
+            DescEs = 'Equilibrado para RX 580 clasica: reescalado FSR 3.1.5/2.2 con LatencyFlex y sin carga extra de Frame Gen.'
             Extras = @{
                 'FSR.UpscalerIndex' = '1'; 'FSR.FGIndex' = '1'
                 'fakenvapi.UseFakenvapi' = 'true'; 'fakenvapi.LowLatencyOutput' = '2'
@@ -558,6 +559,7 @@ function Get-OptiScalerRecommendedPreset {
             Dx12 = 'ffx'; Dx11 = 'fsr22'; Vk = 'ffx'
             DescEn = 'Classic RX 580 with FSR 3.1.5 + AMD Frame Generation and HUDFix for extra smoothness.'
             DescPt = 'RX 580 classica com FSR 3.1.5 + Frame Generation AMD e HUDFix para maior fluidez.'
+            DescEs = 'RX 580 clasica con FSR 3.1.5 + Frame Generation AMD y HUDFix para mayor fluidez.'
             Extras = @{
                 'FSR.UpscalerIndex' = '1'; 'FSR.FGIndex' = '1'
                 'FrameGen.Enabled' = 'true'; 'FrameGen.FGInput' = 'upscaler'; 'FrameGen.FGOutput' = 'fsrfg'; 'FrameGen.DrawUIOverFG' = 'true'
@@ -570,6 +572,7 @@ function Get-OptiScalerRecommendedPreset {
             Dx12 = 'ffx'; Dx11 = 'ffx_12'; Vk = 'ffx_12'
             DescEn = 'RDNA 2 (RX 6000) with FSR 4 INT8 upscaling + AMD FSR Frame Gen and Anti-Lag 2.'
             DescPt = 'RDNA 2 (RX 6000) com upscaling FSR 4 INT8 + Frame Gen AMD e Anti-Lag 2.'
+            DescEs = 'RDNA 2 (RX 6000) con reescalado FSR 4 INT8 + Frame Gen AMD y Anti-Lag 2.'
             Extras = @{
                 'FSR.UpscalerIndex' = '0'; 'FSR.FGIndex' = '1'; 'FSR.Fsr4GpuSupport' = '3'; 'FSR.Fsr4Model' = '2'
                 'FrameGen.Enabled' = 'true'; 'FrameGen.FGInput' = 'upscaler'; 'FrameGen.FGOutput' = 'fsrfg'; 'FrameGen.DrawUIOverFG' = 'true'
@@ -582,6 +585,7 @@ function Get-OptiScalerRecommendedPreset {
             Dx12 = 'ffx'; Dx11 = 'ffx_12'; Vk = 'ffx_12'
             DescEn = 'RDNA 2 (RX 6000) with FSR 4 INT8 + Intel XeSS Frame Gen (cleaner HUD and less ghosting).'
             DescPt = 'RDNA 2 (RX 6000) com FSR 4 INT8 + Intel XeSS Frame Gen (HUD mais limpo e menos ghosting).'
+            DescEs = 'RDNA 2 (RX 6000) con FSR 4 INT8 + Intel XeSS Frame Gen (HUD mas limpio y menos ghosting).'
             Extras = @{
                 'FSR.UpscalerIndex' = '0'; 'FSR.Fsr4GpuSupport' = '3'; 'FSR.Fsr4Model' = '2'
                 'FrameGen.Enabled' = 'true'; 'FrameGen.FGInput' = 'upscaler'; 'FrameGen.FGOutput' = 'xefg'
@@ -593,6 +597,7 @@ function Get-OptiScalerRecommendedPreset {
             Dx12 = 'ffx'; Dx11 = 'fsr31'; Vk = 'ffx'
             DescEn = 'Maximum compatibility for RDNA 2: FSR 3.1.5 + AMD FSR Frame Gen.'
             DescPt = 'Maxima compatibilidade para RDNA 2: FSR 3.1.5 + Frame Gen AMD.'
+            DescEs = 'Maxima compatibilidad para RDNA 2: FSR 3.1.5 + Frame Gen AMD.'
             Extras = @{
                 'FSR.UpscalerIndex' = '1'; 'FSR.FGIndex' = '1'
                 'FrameGen.Enabled' = 'true'; 'FrameGen.FGInput' = 'upscaler'; 'FrameGen.FGOutput' = 'fsrfg'; 'FrameGen.DrawUIOverFG' = 'true'
@@ -605,6 +610,7 @@ function Get-OptiScalerRecommendedPreset {
             Dx12 = 'ffx'; Dx11 = 'ffx_12'; Vk = 'ffx_12'
             DescEn = 'Best raw FPS on RX 7000: FSR 4 INT8 upscaling + AMD FSR Frame Gen + Anti-Lag 2.'
             DescPt = 'Maior FPS bruto na RX 7000: upscaling FSR 4 INT8 + Frame Gen AMD + Anti-Lag 2.'
+            DescEs = 'Mayor FPS bruto en RX 7000: reescalado FSR 4 INT8 + Frame Gen AMD + Anti-Lag 2.'
             Extras = @{
                 'FSR.UpscalerIndex' = '0'; 'FSR.FGIndex' = '1'; 'FSR.Fsr4GpuSupport' = '2'; 'FSR.Fsr4Model' = '1'
                 'FrameGen.Enabled' = 'true'; 'FrameGen.FGInput' = 'upscaler'; 'FrameGen.FGOutput' = 'fsrfg'; 'FrameGen.DrawUIOverFG' = 'true'
@@ -617,6 +623,7 @@ function Get-OptiScalerRecommendedPreset {
             Dx12 = 'ffx'; Dx11 = 'ffx_12'; Vk = 'ffx_12'
             DescEn = 'Best image quality on RX 7000: FSR 4 INT8 + Intel XeSS Frame Gen (less ghosting, cleaner HUD).'
             DescPt = 'Melhor qualidade de imagem na RX 7000: FSR 4 INT8 + Intel XeSS FG (menos ghosting e HUD limpo).'
+            DescEs = 'Mejor calidad de imagen en RX 7000: FSR 4 INT8 + Intel XeSS FG (menos ghosting y HUD limpio).'
             Extras = @{
                 'FSR.UpscalerIndex' = '0'; 'FSR.Fsr4GpuSupport' = '2'; 'FSR.Fsr4Model' = '1'
                 'FrameGen.Enabled' = 'true'; 'FrameGen.FGInput' = 'upscaler'; 'FrameGen.FGOutput' = 'xefg'
@@ -628,6 +635,7 @@ function Get-OptiScalerRecommendedPreset {
             Dx12 = 'ffx'; Dx11 = 'ffx_12'; Vk = 'ffx_12'
             DescEn = 'Native RDNA 4 (RX 9000): FSR 4.0.2 FP8 upscaling + ML Frame Gen + Anti-Lag 2.'
             DescPt = 'Nativo para RDNA 4 (RX 9000): upscaling FSR 4.0.2 FP8 + Frame Gen ML + Anti-Lag 2.'
+            DescEs = 'Nativo para RDNA 4 (RX 9000): reescalado FSR 4.0.2 FP8 + Frame Gen ML + Anti-Lag 2.'
             Extras = @{
                 'FSR.UpscalerIndex' = '0'; 'FSR.FGIndex' = '0'; 'FSR.Fsr4GpuSupport' = '0'; 'FSR.Fsr4Model' = '0'
                 'FrameGen.Enabled' = 'true'; 'FrameGen.FGInput' = 'upscaler'; 'FrameGen.FGOutput' = 'fsrfg'
@@ -640,6 +648,7 @@ function Get-OptiScalerRecommendedPreset {
             Dx12 = 'xess'; Dx11 = 'xess'; Vk = 'xess'
             DescEn = 'Intel Arc A-Series (Alchemist): native XeSS + XeFG Frame Gen + XeLL low latency.'
             DescPt = 'Intel Arc Serie A (Alchemist): XeSS nativo + XeFG Frame Gen + XeLL baixa latencia.'
+            DescEs = 'Intel Arc Serie A (Alchemist): XeSS nativo + XeFG Frame Gen + XeLL baja latencia.'
             Extras = @{
                 'XeSS.BuildPipelines' = 'true'; 'XeSS.CreateHeaps' = 'true'
                 'FrameGen.Enabled' = 'true'; 'FrameGen.FGInput' = 'upscaler'; 'FrameGen.FGOutput' = 'xefg'
@@ -652,6 +661,7 @@ function Get-OptiScalerRecommendedPreset {
             Dx12 = 'xess'; Dx11 = 'xess'; Vk = 'xess'
             DescEn = 'Intel Arc B-Series (Battlemage): native XeSS 2 + XeFG Frame Gen + XeLL low latency.'
             DescPt = 'Intel Arc Serie B (Battlemage): XeSS 2 nativo + XeFG Frame Gen + XeLL baixa latencia.'
+            DescEs = 'Intel Arc Serie B (Battlemage): XeSS 2 nativo + XeFG Frame Gen + XeLL baja latencia.'
             Extras = @{
                 'XeSS.BuildPipelines' = 'true'; 'XeSS.CreateHeaps' = 'true'
                 'FrameGen.Enabled' = 'true'; 'FrameGen.FGInput' = 'upscaler'; 'FrameGen.FGOutput' = 'xefg'
@@ -664,6 +674,7 @@ function Get-OptiScalerRecommendedPreset {
             Dx12 = 'xess'; Dx11 = 'xess'; Vk = 'xess'
             DescEn = 'Intel Arc 3rd Gen (Celestial / Xe3): native XeSS + XeFG Frame Gen + XeLL low latency.'
             DescPt = 'Intel Arc 3a Geracao (Celestial / Xe3): XeSS nativo + XeFG Frame Gen + XeLL baixa latencia.'
+            DescEs = 'Intel Arc 3a Generacion (Celestial / Xe3): XeSS nativo + XeFG Frame Gen + XeLL baja latencia.'
             Extras = @{
                 'XeSS.BuildPipelines' = 'true'; 'XeSS.CreateHeaps' = 'true'
                 'FrameGen.Enabled' = 'true'; 'FrameGen.FGInput' = 'upscaler'; 'FrameGen.FGOutput' = 'xefg'
@@ -676,6 +687,7 @@ function Get-OptiScalerRecommendedPreset {
             Dx12 = 'dlss'; Dx11 = 'dlss'; Vk = 'dlss'
             DescEn = 'Native NVIDIA DLSS across DX12/DX11/Vulkan with DXGI spoofing disabled.'
             DescPt = 'NVIDIA DLSS nativo em DX12/DX11/Vulkan sem spoofing DXGI.'
+            DescEs = 'NVIDIA DLSS nativo en DX12/DX11/Vulkan sin spoofing DXGI.'
             Extras = @{
                 'DLSS.Enabled' = 'true'
                 'Spoofing.Dxgi' = 'false'
@@ -686,6 +698,7 @@ function Get-OptiScalerRecommendedPreset {
             Dx12 = 'ffx'; Dx11 = 'fsr31'; Vk = 'ffx'
             DescEn = 'Combined DXVK + OptiScaler for 64-bit DX11 games: uses winmm.dll proxy, native DX11 FSR 3.1, and disables Frame Gen for stability.'
             DescPt = 'Modo combinado DXVK + OptiScaler para jogos DX11 64-bit: usa winmm.dll, FSR 3.1 nativo em DX11 e desativa Frame Gen para estabilidade.'
+            DescEs = 'Modo combinado DXVK + OptiScaler para juegos DX11 64-bit: usa winmm.dll, FSR 3.1 nativo en DX11 y desactiva Frame Gen para estabilidad.'
             Extras = @{
                 'FSR.UpscalerIndex' = '1'
                 'FrameGen.Enabled' = 'false'
@@ -737,6 +750,7 @@ function Get-OptiScalerRecommendedPreset {
             FrameGenMode    = $d.FgMode
             DescriptionEn   = $d.DescEn
             DescriptionPt   = $d.DescPt
+            DescriptionEs   = $d.DescEs
             MonitorTarget   = $mon
             Sections        = $secs
             FlatSettings    = $flat

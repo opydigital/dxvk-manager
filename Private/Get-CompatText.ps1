@@ -14,7 +14,7 @@ function Set-CompatLanguage {
     [CmdletBinding(SupportsShouldProcess = $true)]
     param(
         [Parameter(Mandatory = $true)]
-        [ValidateSet('en-us', 'pt-br')]
+        [ValidateSet('en-us', 'pt-br', 'es-es')]
         [string]$Language
     )
 
@@ -102,11 +102,16 @@ function Select-CompatLanguagePrompt {
     Write-Information $en['lang_prompt_header'] -InformationAction Continue
     Write-Information $en['lang_prompt_opt1'] -InformationAction Continue
     Write-Information $en['lang_prompt_opt2'] -InformationAction Continue
+    Write-Information $en['lang_prompt_opt3'] -InformationAction Continue
 
     $choice = Read-Host $en['lang_prompt_read']
     $selected = 'en-us'
-    if ($choice -eq '2' -or ($choice -and $choice.Trim().ToLowerInvariant() -eq 'pt-br')) {
+    $normChoice = if ($choice) { $choice.Trim().ToLowerInvariant() } else { '' }
+    if ($normChoice -eq '2' -or $normChoice -eq 'pt-br') {
         $selected = 'pt-br'
+    }
+    elseif ($normChoice -eq '3' -or $normChoice -eq 'es-es') {
+        $selected = 'es-es'
     }
 
     [void](Set-CompatLanguage -Language $selected)

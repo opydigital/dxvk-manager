@@ -110,6 +110,15 @@ Describe 'WPF GUI (Show-CompatGui) e Console Maximizer Seguro' {
             $gui.Controls['txtOsQuickSummary'].Text | Should -Match 'Pronto para salvar:'
             $gui.Controls['lblStep1Title'].Text | Should -Be '1. Escolha o Jogo'
 
+            # Alternar idioma para es-es via ComboBox
+            $gui.Controls['cmbLanguage'].SelectedIndex = 2
+            $gui.Controls['btnNavHome'].Content | Should -Be 'Inicio Rapido'
+            $gui.Controls['btnNavOptimize'].Content | Should -Be 'Optimizaciones DXVK'
+            $gui.Controls['btnOsTabLatency'].Content | Should -Be 'Latencia'
+            $gui.Controls['btnOsTabMenu'].Content | Should -Be 'Menu y Teclas'
+            $gui.Controls['txtOsQuickSummary'].Text | Should -Match 'Listo para guardar:'
+            $gui.Controls['lblStep1Title'].Text | Should -Be '1. Selecciona Tu Juego'
+
             # Restaurar para en-us
             $gui.Controls['cmbLanguage'].SelectedIndex = 0
             $gui.Controls['btnNavHome'].Content | Should -Be 'Quick Setup'

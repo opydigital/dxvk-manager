@@ -4,7 +4,7 @@
         Launches the native WPF graphical user interface for DXVKManager.
     .DESCRIPTION
         Loads UI\MainWindow.xaml in dark theme with sidebar navigation, guided
-        3-step Quick Setup, en-us (default) and pt-br display languages, and
+        3-step Quick Setup, en-us (default), pt-br, and es-es display languages, and
         asynchronous background tasks without freezing the UI.
     .EXAMPLE
         Show-CompatGui
@@ -17,7 +17,7 @@
         [string]$GamePath,
 
         [Parameter()]
-        [ValidateSet('en-us', 'pt-br')]
+        [ValidateSet('en-us', 'pt-br', 'es-es')]
         [string]$Language = 'en-us',
 
         [Parameter()]
@@ -585,6 +585,9 @@ namespace DXVKManager.Native {
     if ($Language -eq 'pt-br') {
         $controls['cmbLanguage'].SelectedIndex = 1
     }
+    elseif ($Language -eq 'es-es') {
+        $controls['cmbLanguage'].SelectedIndex = 2
+    }
 
     # Sidebar navigation
     $controls['btnNavHome'].Tag = $ctx
@@ -954,7 +957,11 @@ namespace DXVKManager.Native {
         if ($presetId) {
             try {
                 $pObj = Get-OptiScalerRecommendedPreset -PresetId $presetId
-                $c['txtOsPresetHint'].Text = if ($lang -eq 'pt-br') { $pObj.DescriptionPt } else { $pObj.DescriptionEn }
+                $c['txtOsPresetHint'].Text = switch ($lang) {
+                    'pt-br' { $pObj.DescriptionPt }
+                    'es-es' { $pObj.DescriptionEs }
+                    default { $pObj.DescriptionEn }
+                }
             }
             catch {
                 $c['txtOsPresetHint'].Text = ''

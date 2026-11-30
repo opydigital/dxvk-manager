@@ -33,7 +33,7 @@ Inspired by how Steam Proton bundles translation layers (`DXVK`, `VKD3D-Proton`,
 - **Isolated per-game launcher**: generates `.compat\launch.cmd` and `.compat\launch.ps1` using `System.Diagnostics.ProcessStartInfo` so environment variables like `VKD3D_CONFIG` or `DXVK_HUD` apply only to the game process.
 - **A/B Performance Benchmarking**: integrates with **Intel PresentMon** to compare baseline vs. layered frametimes (FPS average, 1% low, 0.1% low, and statistical verdict).
 - **Atomic backup & byte-for-byte restore**: every overwritten file is backed up with SHA256 verification and automatic rollback on failure.
-- **Bilingual UI (`en-us` / `pt-br`)**: available in both the dark-theme WPF GUI and maximized PowerShell console menu.
+- **Multilingual UI (`en-us` / `pt-br` / `es-es`)**: available in both the dark-theme WPF GUI and maximized PowerShell console menu.
 
 ## Requirements
 

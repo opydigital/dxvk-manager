@@ -6,7 +6,8 @@
 - Full **OptiScaler** (`OptiScaler/OptiScaler` v0.9.5+) integration with official `OptiScaler.ini` parser/writer preserving existing comments and unrelated sections.
 - Guided 3-step **OptiScaler** UX in the WPF GUI: curated GPU presets (**RX 580**, **RDNA2** FSR4+AMD FG / FSR4+XeSS FG / FSR3.1+AMD FG, **RDNA3** with FSR4, **RDNA4**, **Intel Arc 1st/2nd/3rd Gen**, Intel UHD/Xe, NVIDIA DLSS), monitor refresh targets (`60Hz`–`165Hz`), and collapsible advanced controls.
 - Combined **DXVK + OptiScaler** mode for 64-bit DX11 games: proxy DLL coexistence (`winmm.dll` / `version.dll`), `dxvk-optiscaler-combo` preset, automatic DX11 config sanitization (`ConvertTo-OptiScalerDxvkConfig`), `x32` architecture guard (exit `23`), and GUI controls/notices.
-- Expanded Pester test suite to 53 tests across 13 suites (`OptiScaler.Tests.ps1`, `Gui.Tests.ps1`, and `Quality.Tests.ps1`) and updated `README.md` and project metadata.
+- Expanded Pester test suite to 54 tests across 13 suites (`OptiScaler.Tests.ps1`, `Gui.Tests.ps1`, `MenuAndI18n.Tests.ps1`, and `Quality.Tests.ps1`) and updated `README.md` and project metadata.
+- Full Spanish (`es-es`) localization across the WPF GUI, interactive console menu, and OptiScaler preset descriptions (`Data/i18n/es-es.json`).
 
 ## [0.0.2] - 2026-11-29
 
