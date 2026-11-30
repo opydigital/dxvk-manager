@@ -109,7 +109,7 @@
     "gui_comp_help_input": "Camada de compatibilidade de controles (DirectInput / XInput).",
     "gui_comp_help_optiscaler": "Ponte de upscalers (FSR / XeSS / DLSS) configurada via OptiScaler.ini. Use Home/End para abrir o menu em notebooks.",
     "gui_comp_help_dxvk_optiscaler": "Modo Combinado (x64 DX11): instala DXVK (dxgi.dll + d3d11.dll) junto com OptiScaler via DLL proxy (winmm.dll / version.dll) sem conflito de slots.",
-    "gui_comp_help_vkd3d_optiscaler": "Modo Combinado (x64 DX12 -> Vulkan): instala VKD3D-Proton (d3d12.dll + d3d12core.dll) junto com OptiScaler via DLL proxy (winmm.dll / version.dll). Requer Vulkan 1.3+.",
+    "gui_comp_help_vkd3d_optiscaler": "Modo Combinado (x64 DX12 -> Vulkan): instala VKD3D-Proton (d3d12.dll + d3d12core.dll) junto com OptiScaler via dxgi.dll. Requer Vulkan 1.3+.",
     "gui_comp_help_default": "Camada de compatibilidade gerenciada com backup e rollback automatico.",
     "gui_nav_optimize": "Otimizacoes DXVK",
     "gui_nav_optiscaler": "OptiScaler",

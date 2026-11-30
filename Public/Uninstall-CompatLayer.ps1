@@ -123,6 +123,13 @@
                 [void]$restoredFiles.Add($restored)
             }
         }
+
+        if ($manifest.slots) {
+            $slotPropsToRemove = @($manifest.slots.PSObject.Properties | Where-Object { $_.Value -and $_.Value.owner -eq $layer.componentId } | Select-Object -ExpandProperty Name)
+            foreach ($spName in $slotPropsToRemove) {
+                $manifest.slots.PSObject.Properties.Remove($spName)
+            }
+        }
     }
 
     $remainingLayers = @($layers | Where-Object { $targetLayers.componentId -notcontains $_.componentId })

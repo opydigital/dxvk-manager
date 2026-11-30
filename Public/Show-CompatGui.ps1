@@ -519,9 +519,10 @@ namespace DXVKManager.Native {
 
                     $st.Controls['dgSlots'].ItemsSource = @($data.Slots)
 
-                    # Combined DXVK + OptiScaler detection notice
+                    # Combined DXVK + OptiScaler or VKD3D-Proton + OptiScaler detection notice
                     $topArch = if ($rows.Count -gt 0) { $rows[0].Architecture } else { '' }
                     $hasDxvk = ($stackObj.Installed -and ($stackObj.Layers | Where-Object { $_.componentId -in @('dxvk', 'dxvk-legacy') }).Count -gt 0)
+                    $hasVkd3d = ($stackObj.Installed -and ($stackObj.Layers | Where-Object { $_.componentId -eq 'vkd3d-proton' }).Count -gt 0)
                     if ($topArch -eq 'x32') {
                         $st.Controls['txtOsComboNotice'].Text = Get-CompatText -Key 'gui_os_notice_x32'
                         $st.Controls['txtOsComboNotice'].Visibility = [System.Windows.Visibility]::Visible
@@ -537,6 +538,18 @@ namespace DXVKManager.Native {
                         }
                         $st.Controls['txtOsComboNotice'].Text = Get-CompatText -Key 'gui_os_notice_dxvk_x64'
                         $st.Controls['txtOsComboNotice'].Visibility = [System.Windows.Visibility]::Visible
+                        & $st.OsHelpers.Refresh $st
+                    }
+                    elseif ($topArch -eq 'x64' -and $hasVkd3d) {
+                        $st.IsUpdatingOsUi = $true
+                        try {
+                            $st.Controls['chkOsDxvkCombo'].IsChecked = $false
+                            & $st.OsHelpers.SelectItem $st.Controls['cmbOsProxyDll'] 'dxgi.dll'
+                        }
+                        finally {
+                            $st.IsUpdatingOsUi = $false
+                        }
+                        $st.Controls['txtOsComboNotice'].Visibility = [System.Windows.Visibility]::Collapsed
                         & $st.OsHelpers.Refresh $st
                     }
                     else {
@@ -904,6 +917,8 @@ namespace DXVKManager.Native {
             if ($CtxObj.ActiveOsPresetId -eq 'vkd3d-optiscaler-combo') {
                 & $h.SetOpt $secs $flat 'FSR' 'UpscalerIndex' '1'
                 & $h.SetOpt $secs $flat 'FSR' 'FsrAgilitySDKUpgrade' 'false'
+                & $h.SetOpt $secs $flat 'Inputs' 'UseFsr2Dx11Inputs' 'false'
+                & $h.SetOpt $secs $flat 'NvApi' 'OverrideNvapiDll' 'false'
                 foreach ($rmKey in @('FGIndex', 'Fsr4Update', 'Fsr4ForceEnableInt8')) {
                     if ($secs.Contains('FSR') -and $secs['FSR'].Contains($rmKey)) {
                         $secs['FSR'].Remove($rmKey)
@@ -1084,7 +1099,7 @@ namespace DXVKManager.Native {
             }
             elseif ($presetId -eq 'vkd3d-optiscaler-combo') {
                 $ctrl['chkOsDxvkCombo'].IsChecked = $false
-                & $h.SelectItem $ctrl['cmbOsProxyDll'] 'winmm.dll'
+                & $h.SelectItem $ctrl['cmbOsProxyDll'] 'dxgi.dll'
             }
         }
         finally {
@@ -1642,10 +1657,15 @@ namespace DXVKManager.Native {
             IAcceptBanRisk = $banRisk
         }
         if ($exeArg) { $installParams['ExePath'] = $exeArg }
-        if ($compSel -in @('dxvk+optiscaler', 'vkd3d-proton+optiscaler')) {
-            $installParams['Component'] = @($compSel)
+        if ($compSel -eq 'dxvk+optiscaler') {
+            $installParams['Component'] = @('dxvk+optiscaler')
             $osProxy = if ($ctrl['cmbOsProxyDll'].SelectedItem) { [string]$ctrl['cmbOsProxyDll'].SelectedItem.Content } else { '' }
             $installParams['OptiScalerProxyDll'] = if ($osProxy -and $osProxy -ne 'dxgi.dll') { $osProxy } else { 'auto' }
+        }
+        elseif ($compSel -eq 'vkd3d-proton+optiscaler') {
+            $installParams['Component'] = @('vkd3d-proton+optiscaler')
+            $osProxy = if ($ctrl['cmbOsProxyDll'].SelectedItem) { [string]$ctrl['cmbOsProxyDll'].SelectedItem.Content } else { '' }
+            $installParams['OptiScalerProxyDll'] = if ([string]::IsNullOrWhiteSpace($osProxy) -or $osProxy -eq 'dxgi.dll') { 'auto' } else { $osProxy }
         }
         elseif ($compSel -and $compSel -ne '(auto)') {
             $installParams['Component'] = @($compSel)

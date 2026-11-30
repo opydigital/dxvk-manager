@@ -284,7 +284,8 @@ Describe 'OptiScaler Parser, Perfis por Marca e Configuracao (OptiScaler.ini)' {
             $vkdCombo.Sections['Upscalers']['Dx12Upscaler'] | Should -Be 'fsr31'
             $vkdCombo.Sections['FSR']['FsrAgilitySDKUpgrade'] | Should -Be 'false'
             $vkdCombo.Sections['FrameGen']['Enabled'] | Should -Be 'false'
-            $vkdCombo.Sections['NvApi']['OverrideNvapiDll'] | Should -Be 'true'
+            $vkdCombo.Sections['Inputs']['UseFsr2Dx11Inputs'] | Should -Be 'false'
+            $vkdCombo.Sections['NvApi']['OverrideNvapiDll'] | Should -Be 'false'
         }
     }
 

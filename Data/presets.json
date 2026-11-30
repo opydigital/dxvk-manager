@@ -458,7 +458,7 @@
       "vendor": "Any",
       "track": "modern",
       "requiresExtensions": [],
-      "description": "Combined VKD3D-Proton + OptiScaler DX12 x64 preset (DX12->Vulkan via winmm.dll, Agility SDK override disabled).",
+      "description": "Combined VKD3D-Proton + OptiScaler DX12 x64 preset (DX12->Vulkan via dxgi.dll, Agility SDK & NvApi overrides disabled).",
       "validateAgainstReleaseConf": false,
       "settings": {
         "Upscalers.Dx12Upscaler": "fsr31",
@@ -467,12 +467,13 @@
         "FSR.UpscalerIndex": "1",
         "FSR.FsrAgilitySDKUpgrade": "false",
         "FrameGen.Enabled": "false",
-        "NvApi.OverrideNvapiDll": "true",
+        "Inputs.UseFsr2Dx11Inputs": "false",
+        "NvApi.OverrideNvapiDll": "false",
         "Menu.OverlayMenu": "true",
         "Menu.ShortcutKey": "0x24"
       },
       "optionalEnv": {},
-      "notes": "Safe for DX12 x64 games running over VKD3D-Proton (winmm.dll proxy, preserves VKD3D-Proton d3d12core.dll)."
+      "notes": "Safe for DX12 x64 games running over VKD3D-Proton (dxgi.dll proxy, preserves VKD3D-Proton d3d12core.dll)."
     }
   ]
 }

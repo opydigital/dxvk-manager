@@ -330,10 +330,12 @@ function Install-CompatLayer {
                     }
 
                     $chosenProxy = $OptiScalerProxyDll.ToLowerInvariant()
+                    $vkd3dCoInstalled = ($selectedComponents -contains 'vkd3d-proton') -or
+                        ($manifest.layers | Where-Object { $_.componentId -eq 'vkd3d-proton' }).Count -gt 0
                     if ($chosenProxy -eq 'auto') {
                         $dxgiPath = Join-Path -Path $target.TargetDir -ChildPath 'dxgi.dll'
-                        $dxvkCoInstalled = ($selectedComponents | Where-Object { $_ -in @('dxvk', 'dxvk-legacy', 'd8vk', 'vkd3d-proton') }).Count -gt 0 -or
-                            ($manifest.layers | Where-Object { $_.componentId -in @('dxvk', 'dxvk-legacy', 'd8vk', 'vkd3d-proton') }).Count -gt 0 -or
+                        $dxvkCoInstalled = ($selectedComponents | Where-Object { $_ -in @('dxvk', 'dxvk-legacy', 'd8vk') }).Count -gt 0 -or
+                            ($manifest.layers | Where-Object { $_.componentId -in @('dxvk', 'dxvk-legacy', 'd8vk') }).Count -gt 0 -or
                             (Test-Path -LiteralPath $dxgiPath -PathType Leaf)
                         if ($dxvkCoInstalled) {
                             $winmmPath = Join-Path -Path $target.TargetDir -ChildPath 'winmm.dll'
@@ -363,6 +365,9 @@ function Install-CompatLayer {
                     foreach ($of in $allOptiFiles) {
                         $relPath = $of.FullName.Substring($optiRootDir.Length).TrimStart('\', '/')
                         if ([string]::IsNullOrWhiteSpace($relPath) -or ($relPath -match '^(?i)Licenses[\\/]')) {
+                            continue
+                        }
+                        if ($vkd3dCoInstalled -and ($relPath -match '^(?i)D3D12_Optiscaler[\\/]')) {
                             continue
                         }
                         $isCompanionDll = ($of.Extension -ieq '.dll' -and $of.Name -ine 'OptiScaler.dll')
