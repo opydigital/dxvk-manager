@@ -100,6 +100,17 @@
                 }
                 Remove-Item -LiteralPath $f.path -Force
                 [void]$removedFiles.Add($f.path)
+                if ($manifest.targetDir) {
+                    $parentDir = Split-Path -Path $f.path -Parent
+                    $normTarget = $manifest.targetDir.TrimEnd('\', '/')
+                    $normParent = $parentDir.TrimEnd('\', '/')
+                    if ($normParent -and ($normParent -ine $normTarget) -and $normParent.StartsWith($normTarget + '\', [System.StringComparison]::OrdinalIgnoreCase)) {
+                        $remaining = Get-ChildItem -LiteralPath $parentDir -Force -ErrorAction SilentlyContinue | Select-Object -First 1
+                        if (-not $remaining) {
+                            Remove-Item -LiteralPath $parentDir -Force -ErrorAction SilentlyContinue
+                        }
+                    }
+                }
             }
         }
 

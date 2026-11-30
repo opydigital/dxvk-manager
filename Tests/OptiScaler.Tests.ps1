@@ -10,21 +10,25 @@ Describe 'OptiScaler Parser, Perfis por Marca e Configuracao (OptiScaler.ini)' {
         InModuleScope DXVKManager {
             $rdna4 = Get-OptiScalerVendorProfile -Vendor AMD -GpuName 'AMD Radeon RX 9070 XT' -Generation 'RDNA4'
             $rdna4.Tier | Should -Be 'RDNA4'
-            $rdna4.Sections['Upscalers']['Dx12Upscaler'] | Should -Be 'ffx'
-            $rdna4.Sections['Upscalers']['Dx11Upscaler'] | Should -Be 'ffx_12'
+            $rdna4.Sections['Upscalers']['Dx12Upscaler'] | Should -Be 'fsr31'
+            $rdna4.Sections['Upscalers']['Dx11Upscaler'] | Should -Be 'fsr31_12'
             $rdna4.Sections['FSR']['UpscalerIndex'] | Should -Be '0'
             $rdna4.Sections['FSR']['FGIndex'] | Should -Be '0'
+            $rdna4.Sections['FSR']['Fsr4Update'] | Should -Be 'true'
+            $rdna4.Sections['FSR']['Fsr4ForceEnableInt8'] | Should -Be '0'
+            $rdna4.Sections['FSR']['FsrAgilitySDKUpgrade'] | Should -Be 'true'
             $rdna4.Sections['Menu']['ShortcutKey'] | Should -Be '0x24'
 
             $rdna3 = Get-OptiScalerVendorProfile -Vendor AMD -GpuName 'AMD Radeon RX 7900 XTX' -Generation 'RDNA3'
             $rdna3.Tier | Should -Be 'RDNA3'
-            $rdna3.Sections['Upscalers']['Dx12Upscaler'] | Should -Be 'ffx'
-            $rdna3.Sections['Upscalers']['Dx11Upscaler'] | Should -Be 'ffx_12'
-            $rdna3.Sections['Upscalers']['VulkanUpscaler'] | Should -Be 'ffx_12'
+            $rdna3.Sections['Upscalers']['Dx12Upscaler'] | Should -Be 'fsr31'
+            $rdna3.Sections['Upscalers']['Dx11Upscaler'] | Should -Be 'fsr31_12'
+            $rdna3.Sections['Upscalers']['VulkanUpscaler'] | Should -Be 'fsr31_12'
             $rdna3.Sections['FSR']['UpscalerIndex'] | Should -Be '0'
             $rdna3.Sections['FSR']['FGIndex'] | Should -Be '0'
-            $rdna3.Sections['FSR']['Fsr4GpuSupport'] | Should -Be '2'
-            $rdna3.Sections['FSR']['Fsr4Model'] | Should -Be '1'
+            $rdna3.Sections['FSR']['Fsr4Update'] | Should -Be 'true'
+            $rdna3.Sections['FSR']['Fsr4ForceEnableInt8'] | Should -Be '1'
+            $rdna3.Sections['FSR']['FsrAgilitySDKUpgrade'] | Should -Be 'true'
 
             $rdna2 = Get-OptiScalerVendorProfile -Vendor AMD -GpuName 'AMD Radeon RX 6800 XT' -Generation 'RDNA2'
             $rdna2.Tier | Should -Be 'RDNA2'
@@ -33,7 +37,7 @@ Describe 'OptiScaler Parser, Perfis por Marca e Configuracao (OptiScaler.ini)' {
 
             $gcn = Get-OptiScalerVendorProfile -Vendor AMD -GpuName 'Radeon RX 580 Series' -Generation 'GCN4'
             $gcn.Tier | Should -Be 'GCN'
-            $gcn.Sections['Upscalers']['Dx12Upscaler'] | Should -Be 'ffx'
+            $gcn.Sections['Upscalers']['Dx12Upscaler'] | Should -Be 'fsr31'
             $gcn.Sections['Upscalers']['Dx11Upscaler'] | Should -Be 'fsr22'
             $gcn.Sections['FSR']['UpscalerIndex'] | Should -Be '1'
         }
@@ -124,8 +128,21 @@ Describe 'OptiScaler Parser, Perfis por Marca e Configuracao (OptiScaler.ini)' {
         $optiStage = Join-Path -Path $TestDrive -ChildPath 'opti_pkg'
         New-Item -ItemType Directory -Path $optiStage -Force | Out-Null
         New-MockPEFile -Path (Join-Path -Path $optiStage -ChildPath 'OptiScaler.dll') -Architecture x64
+        New-MockPEFile -Path (Join-Path -Path $optiStage -ChildPath 'libxess.dll') -Architecture x64
+        New-MockPEFile -Path (Join-Path -Path $optiStage -ChildPath 'amd_fidelityfx_dx12.dll') -Architecture x64
+        New-MockPEFile -Path (Join-Path -Path $optiStage -ChildPath 'amd_fidelityfx_upscaler_dx12.dll') -Architecture x64
+        New-MockPEFile -Path (Join-Path -Path $optiStage -ChildPath 'fakenvapi.dll') -Architecture x64
+        Set-Content -LiteralPath (Join-Path -Path $optiStage -ChildPath 'fakenvapi.ini') -Value '[fakenvapi]' -Encoding ASCII
+        $optiAgilityDir = Join-Path -Path $optiStage -ChildPath 'D3D12_Optiscaler'
+        New-Item -ItemType Directory -Path $optiAgilityDir -Force | Out-Null
+        New-MockPEFile -Path (Join-Path -Path $optiAgilityDir -ChildPath 'D3D12Core.dll') -Architecture x64
         $optiZip = Join-Path -Path $TestDrive -ChildPath 'opti64.zip'
         Compress-Archive -Path (Join-Path $optiStage '*') -DestinationPath $optiZip -Force
+
+        $origFfxPath = Join-Path -Path $game64 -ChildPath 'amd_fidelityfx_dx12.dll'
+        $origFfxBytes = [byte[]]@(0x4D, 0x5A, 0x90, 0x00, 0x01, 0x02, 0x03, 0x04)
+        [System.IO.File]::WriteAllBytes($origFfxPath, $origFfxBytes)
+        $origFfxSha = (Get-FileHash -LiteralPath $origFfxPath -Algorithm SHA256).Hash.ToLowerInvariant()
 
         Mock -ModuleName DXVKManager Get-CompatCapability {
             return [PSCustomObject]@{
@@ -144,6 +161,11 @@ Describe 'OptiScaler Parser, Perfis por Marca e Configuracao (OptiScaler.ini)' {
         Test-Path -LiteralPath (Join-Path $game64 'dxgi.dll') | Should -Be $true
         Test-Path -LiteralPath (Join-Path $game64 'd3d11.dll') | Should -Be $true
         Test-Path -LiteralPath (Join-Path $game64 'winmm.dll') | Should -Be $true
+        Test-Path -LiteralPath (Join-Path $game64 'libxess.dll') | Should -Be $true
+        Test-Path -LiteralPath (Join-Path $game64 'amd_fidelityfx_upscaler_dx12.dll') | Should -Be $true
+        Test-Path -LiteralPath (Join-Path $game64 'fakenvapi.dll') | Should -Be $true
+        Test-Path -LiteralPath (Join-Path $game64 'fakenvapi.ini') | Should -Be $true
+        Test-Path -LiteralPath (Join-Path $game64 'D3D12_Optiscaler\D3D12Core.dll') | Should -Be $true
         $resOpti.Components | Should -Contain 'optiscaler'
 
         $stack = Get-CompatStack -GamePath $game64
@@ -155,6 +177,10 @@ Describe 'OptiScaler Parser, Perfis por Marca e Configuracao (OptiScaler.ini)' {
         [void](Uninstall-CompatLayer -GamePath $game64 -Force -Confirm:$false)
         Test-Path -LiteralPath (Join-Path $game64 'winmm.dll') | Should -Be $false
         Test-Path -LiteralPath (Join-Path $game64 'dxgi.dll') | Should -Be $false
+        Test-Path -LiteralPath (Join-Path $game64 'libxess.dll') | Should -Be $false
+        Test-Path -LiteralPath (Join-Path $game64 'D3D12_Optiscaler') | Should -Be $false
+        Test-Path -LiteralPath $origFfxPath | Should -Be $true
+        (Get-FileHash -LiteralPath $origFfxPath -Algorithm SHA256).Hash.ToLowerInvariant() | Should -Be $origFfxSha
 
         # Bloqueio x32 para OptiScaler (exit 23)
         $game32 = Join-Path -Path $TestDrive -ChildPath 'ComboGame32'
@@ -196,12 +222,14 @@ Describe 'OptiScaler Parser, Perfis por Marca e Configuracao (OptiScaler.ini)' {
             $rx580.Sections['fakenvapi']['LowLatencyOutput'] | Should -Be '2'
 
             $r2Amd = Get-OptiScalerRecommendedPreset -PresetId 'rdna2-fsr4-fg-amd'
-            $r2Amd.Sections['FSR']['Fsr4GpuSupport'] | Should -Be '3'
-            $r2Amd.Sections['FSR']['Fsr4Model'] | Should -Be '2'
+            $r2Amd.Sections['FSR']['Fsr4Update'] | Should -Be 'true'
+            $r2Amd.Sections['FSR']['Fsr4ForceEnableInt8'] | Should -Be '2'
+            $r2Amd.Sections['FSR']['FsrAgilitySDKUpgrade'] | Should -Be 'true'
             $r2Amd.Sections['FrameGen']['FGOutput'] | Should -Be 'fsrfg'
 
             $r2Xess = Get-OptiScalerRecommendedPreset -PresetId 'rdna2-fsr4-fg-xess'
-            $r2Xess.Sections['FSR']['Fsr4GpuSupport'] | Should -Be '3'
+            $r2Xess.Sections['FSR']['Fsr4Update'] | Should -Be 'true'
+            $r2Xess.Sections['FSR']['Fsr4ForceEnableInt8'] | Should -Be '2'
             $r2Xess.Sections['FrameGen']['FGOutput'] | Should -Be 'xefg'
 
             $r2Fsr31 = Get-OptiScalerRecommendedPreset -PresetId 'rdna2-fsr31-fg-amd'
@@ -209,12 +237,16 @@ Describe 'OptiScaler Parser, Perfis por Marca e Configuracao (OptiScaler.ini)' {
             $r2Fsr31.Sections['FrameGen']['FGOutput'] | Should -Be 'fsrfg'
 
             $r3Amd = Get-OptiScalerRecommendedPreset -PresetId 'rdna3-fsr4-fg-amd'
+            $r3Amd.Sections['FSR']['Fsr4ForceEnableInt8'] | Should -Be '1'
             $r3Amd.Sections['FrameGen']['FGOutput'] | Should -Be 'fsrfg'
             $r3Xess = Get-OptiScalerRecommendedPreset -PresetId 'rdna3-fsr4-fg-xess'
+            $r3Xess.Sections['FSR']['Fsr4ForceEnableInt8'] | Should -Be '1'
             $r3Xess.Sections['FrameGen']['FGOutput'] | Should -Be 'xefg'
 
             $r4 = Get-OptiScalerRecommendedPreset -PresetId 'rdna4-fsr4-fg-amd'
             $r4.Sections['FSR']['FGIndex'] | Should -Be '0'
+            $r4.Sections['FSR']['Fsr4Update'] | Should -Be 'true'
+            $r4.Sections['FSR']['Fsr4ForceEnableInt8'] | Should -Be '0'
             $r4.Sections['FrameGen']['FGOutput'] | Should -Be 'fsrfg'
 
             foreach ($arcId in @('arc-gen1-xess-xefg', 'arc-gen2-xess-xefg', 'arc-gen3-xess-xefg')) {
@@ -282,9 +314,9 @@ Describe 'OptiScaler Parser, Perfis por Marca e Configuracao (OptiScaler.ini)' {
         $updated | Should -Match '; Keep this comment'
         $updated | Should -Match '\[Spoofing\]'
         $updated | Should -Match 'SpoofHAGS=true'
-        $updated | Should -Match 'Dx12Upscaler=ffx'
+        $updated | Should -Match 'Dx12Upscaler=fsr31'
         $updated | Should -Match 'Dx11Upscaler=fsr31'
-        $updated | Should -Match 'VulkanUpscaler=ffx'
+        $updated | Should -Match 'VulkanUpscaler=fsr31'
         $updated | Should -Match 'ShortcutKey=0x24'
         $updated | Should -Match 'OverlayMenu=true'
     }

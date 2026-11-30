@@ -95,51 +95,54 @@ function Get-OptiScalerVendorProfile {
             switch ($tier) {
                 'RDNA4' {
                     $sections['Upscalers'] = [ordered]@{
-                        Dx12Upscaler   = 'ffx'
-                        Dx11Upscaler   = 'ffx_12'
-                        VulkanUpscaler = 'ffx_12'
+                        Dx12Upscaler   = 'fsr31'
+                        Dx11Upscaler   = 'fsr31_12'
+                        VulkanUpscaler = 'fsr31_12'
                     }
                     $sections['FSR'] = [ordered]@{
-                        UpscalerIndex  = '0'
-                        FGIndex        = '0'
-                        Fsr4GpuSupport = '0'
-                        Fsr4Model      = '0'
+                        UpscalerIndex        = '0'
+                        FGIndex              = '0'
+                        Fsr4Update           = 'true'
+                        Fsr4ForceEnableInt8  = '0'
+                        FsrAgilitySDKUpgrade = 'true'
                     }
                     $label = 'FSR 4.0.2 (RDNA 4 FP8)'
                 }
                 'RDNA3' {
                     $sections['Upscalers'] = [ordered]@{
-                        Dx12Upscaler   = 'ffx'
-                        Dx11Upscaler   = 'ffx_12'
-                        VulkanUpscaler = 'ffx_12'
+                        Dx12Upscaler   = 'fsr31'
+                        Dx11Upscaler   = 'fsr31_12'
+                        VulkanUpscaler = 'fsr31_12'
                     }
                     $sections['FSR'] = [ordered]@{
-                        UpscalerIndex  = '0'
-                        FGIndex        = '0'
-                        Fsr4GpuSupport = '2'
-                        Fsr4Model      = '1'
+                        UpscalerIndex        = '0'
+                        FGIndex              = '0'
+                        Fsr4Update           = 'true'
+                        Fsr4ForceEnableInt8  = '1'
+                        FsrAgilitySDKUpgrade = 'true'
                     }
                     $label = 'FSR 4 (RDNA 3 INT8)'
                 }
                 'RDNA2_FSR4' {
                     $sections['Upscalers'] = [ordered]@{
-                        Dx12Upscaler   = 'ffx'
-                        Dx11Upscaler   = 'ffx_12'
-                        VulkanUpscaler = 'ffx_12'
+                        Dx12Upscaler   = 'fsr31'
+                        Dx11Upscaler   = 'fsr31_12'
+                        VulkanUpscaler = 'fsr31_12'
                     }
                     $sections['FSR'] = [ordered]@{
-                        UpscalerIndex  = '0'
-                        FGIndex        = '1'
-                        Fsr4GpuSupport = '3'
-                        Fsr4Model      = '2'
+                        UpscalerIndex        = '0'
+                        FGIndex              = '1'
+                        Fsr4Update           = 'true'
+                        Fsr4ForceEnableInt8  = '2'
+                        FsrAgilitySDKUpgrade = 'true'
                     }
                     $label = 'FSR 4 (RDNA 2 INT8)'
                 }
                 'RDNA2' {
                     $sections['Upscalers'] = [ordered]@{
-                        Dx12Upscaler   = 'ffx'
+                        Dx12Upscaler   = 'fsr31'
                         Dx11Upscaler   = 'fsr31'
-                        VulkanUpscaler = 'ffx'
+                        VulkanUpscaler = 'fsr31'
                     }
                     $sections['FSR'] = [ordered]@{
                         UpscalerIndex = '1'
@@ -149,9 +152,9 @@ function Get-OptiScalerVendorProfile {
                 }
                 { $_ -in @('RDNA1', 'GCN') } {
                     $sections['Upscalers'] = [ordered]@{
-                        Dx12Upscaler   = 'ffx'
+                        Dx12Upscaler   = 'fsr31'
                         Dx11Upscaler   = 'fsr22'
-                        VulkanUpscaler = 'ffx'
+                        VulkanUpscaler = 'fsr31'
                     }
                     $sections['FSR'] = [ordered]@{
                         UpscalerIndex = '1'
@@ -162,9 +165,9 @@ function Get-OptiScalerVendorProfile {
                 default {
                     $tier = 'Auto'
                     $sections['Upscalers'] = [ordered]@{
-                        Dx12Upscaler   = 'ffx'
+                        Dx12Upscaler   = 'fsr31'
                         Dx11Upscaler   = 'fsr31'
-                        VulkanUpscaler = 'ffx'
+                        VulkanUpscaler = 'fsr31'
                     }
                     $sections['FSR'] = [ordered]@{
                         UpscalerIndex = '0'
@@ -310,7 +313,7 @@ function Test-OptiScalerConfigOption {
 
     $allowedSchema = @{
         'Upscalers'     = @('Dx11Upscaler', 'Dx12Upscaler', 'VulkanUpscaler', 'RRUpscaler', 'RRAllowRegularUpscalers')
-        'FSR'           = @('UpscalerIndex', 'FGIndex', 'Fsr4GpuSupport', 'Fsr4Preset', 'Fsr4Model', 'UseFsrInputValues', 'VelocityFactor', 'ReactiveScale', 'ShadingScale', 'AccAddPerFrame', 'MinDisOccAcc', 'UseReactiveMaskForTransparency', 'DlssReactiveMaskBias', 'Fsr4EnableWatermark', 'Fsr4DoNotLoadAmdxc64', 'FsrNonLinearColorSpace', 'FsrNonLinearSRGB', 'FsrNonLinearPQ', 'FsrAgilitySDKUpgrade')
+        'FSR'           = @('UpscalerIndex', 'FGIndex', 'Fsr4Update', 'Fsr4ForceEnableInt8', 'Fsr4EnableDebugView', 'Fsr4GpuSupport', 'Fsr4Preset', 'Fsr4Model', 'UseFsrInputValues', 'VelocityFactor', 'ReactiveScale', 'ShadingScale', 'AccAddPerFrame', 'MinDisOccAcc', 'UseReactiveMaskForTransparency', 'DlssReactiveMaskBias', 'Fsr4EnableWatermark', 'Fsr4DoNotLoadAmdxc64', 'FsrNonLinearColorSpace', 'FsrNonLinearSRGB', 'FsrNonLinearPQ', 'FsrAgilitySDKUpgrade')
         'XeSS'          = @('BuildPipelines', 'CreateHeaps', 'NetworkModel')
         'DLSS'          = @('Enabled', 'RenderPresetOverride', 'RenderPresetForAll', 'RenderPresetDLAA', 'RenderPresetUltraQuality', 'RenderPresetQuality', 'RenderPresetBalanced', 'RenderPresetPerformance', 'RenderPresetUltraPerformance', 'UseGenericAppIdWithDlss')
         'FrameGen'      = @('Enabled', 'FGInput', 'FGOutput', 'FGNvngxReplacement', 'FTInput', 'DebugView', 'DrawUIOverFG', 'UIPremultipliedAlpha', 'DisableHudless', 'DisableUI', 'SkipReset', 'AllowedFrameAhead', 'PreserveSwapChain', 'SkipResizeBuffers', 'HudCutoff')
@@ -337,7 +340,8 @@ function Test-OptiScalerConfigOption {
         'Dxgi', 'Vulkan', 'StreamlineSpoofing', 'SpoofHAGS', 'UEIntelAtomics',
         'LoadAsiPlugins', 'LoadReshade', 'LoadSpecialK', 'EnableHotSwapping', 'UseFakenvapi',
         'OverrideVsync', 'ForceVsync', 'MipmapBiasFixedOverride', 'MipmapBiasOverrideAll',
-        'DrawUIOverFG', 'HUDFix', 'DisableHUDFix', 'FpsOverlayHorizontal', 'FpsOverlayShowRatio', 'LightTheme'
+        'DrawUIOverFG', 'HUDFix', 'DisableHUDFix', 'FpsOverlayHorizontal', 'FpsOverlayShowRatio', 'LightTheme',
+        'Fsr4Update', 'FsrAgilitySDKUpgrade', 'Fsr4EnableDebugView'
     )
 
     $accepted = [ordered]@{}
@@ -545,7 +549,7 @@ function Get-OptiScalerRecommendedPreset {
     $defs = @(
         @{
             Id = 'rx580-fsr31-balanced'; Name = 'AMD RX 580 (Classic GCN4) - FSR 3.1.5 + LatencyFlex (No FG)'; Vendor = 'AMD'; Tier = 'GCN'; FgEnabled = $false; FgMode = 'None'
-            Dx12 = 'ffx'; Dx11 = 'fsr22'; Vk = 'ffx'
+            Dx12 = 'fsr31'; Dx11 = 'fsr22'; Vk = 'fsr31'
             DescEn = 'Balanced for classic RX 580: FSR 3.1.5/2.2 upscaling with LatencyFlex and no Frame Gen overhead.'
             DescPt = 'Equilibrado para RX 580 classica: upscaling FSR 3.1.5/2.2 com LatencyFlex e sem peso extra de Frame Gen.'
             DescEs = 'Equilibrado para RX 580 clasica: reescalado FSR 3.1.5/2.2 con LatencyFlex y sin carga extra de Frame Gen.'
@@ -556,7 +560,7 @@ function Get-OptiScalerRecommendedPreset {
         },
         @{
             Id = 'rx580-fsr31-fg-amd'; Name = 'AMD RX 580 (Classic GCN4) - FSR 3.1.5 + AMD FSR FG'; Vendor = 'AMD'; Tier = 'GCN'; FgEnabled = $true; FgMode = 'AMD FSR FG'
-            Dx12 = 'ffx'; Dx11 = 'fsr22'; Vk = 'ffx'
+            Dx12 = 'fsr31'; Dx11 = 'fsr22'; Vk = 'fsr31'
             DescEn = 'Classic RX 580 with FSR 3.1.5 + AMD Frame Generation and HUDFix for extra smoothness.'
             DescPt = 'RX 580 classica com FSR 3.1.5 + Frame Generation AMD e HUDFix para maior fluidez.'
             DescEs = 'RX 580 clasica con FSR 3.1.5 + Frame Generation AMD y HUDFix para mayor fluidez.'
@@ -569,12 +573,12 @@ function Get-OptiScalerRecommendedPreset {
         },
         @{
             Id = 'rdna2-fsr4-fg-amd'; Name = 'AMD RDNA 2 (RX 6000) - FSR 4 (INT8) + AMD FSR FG'; Vendor = 'AMD'; Tier = 'RDNA2_FSR4'; FgEnabled = $true; FgMode = 'AMD FSR FG'
-            Dx12 = 'ffx'; Dx11 = 'ffx_12'; Vk = 'ffx_12'
+            Dx12 = 'fsr31'; Dx11 = 'fsr31_12'; Vk = 'fsr31_12'
             DescEn = 'RDNA 2 (RX 6000) with FSR 4 INT8 upscaling + AMD FSR Frame Gen and Anti-Lag 2.'
             DescPt = 'RDNA 2 (RX 6000) com upscaling FSR 4 INT8 + Frame Gen AMD e Anti-Lag 2.'
             DescEs = 'RDNA 2 (RX 6000) con reescalado FSR 4 INT8 + Frame Gen AMD y Anti-Lag 2.'
             Extras = @{
-                'FSR.UpscalerIndex' = '0'; 'FSR.FGIndex' = '1'; 'FSR.Fsr4GpuSupport' = '3'; 'FSR.Fsr4Model' = '2'
+                'FSR.UpscalerIndex' = '0'; 'FSR.FGIndex' = '1'; 'FSR.Fsr4Update' = 'true'; 'FSR.Fsr4ForceEnableInt8' = '2'; 'FSR.FsrAgilitySDKUpgrade' = 'true'
                 'FrameGen.Enabled' = 'true'; 'FrameGen.FGInput' = 'upscaler'; 'FrameGen.FGOutput' = 'fsrfg'; 'FrameGen.DrawUIOverFG' = 'true'
                 'FSRFG.AllowAsync' = 'true'; 'OptiFG.HUDFix' = 'true'
                 'fakenvapi.UseFakenvapi' = 'true'; 'fakenvapi.LowLatencyOutput' = '3'
@@ -582,19 +586,19 @@ function Get-OptiScalerRecommendedPreset {
         },
         @{
             Id = 'rdna2-fsr4-fg-xess'; Name = 'AMD RDNA 2 (RX 6000) - FSR 4 (INT8) + Intel XeSS FG'; Vendor = 'AMD'; Tier = 'RDNA2_FSR4'; FgEnabled = $true; FgMode = 'Intel XeSS FG'
-            Dx12 = 'ffx'; Dx11 = 'ffx_12'; Vk = 'ffx_12'
+            Dx12 = 'fsr31'; Dx11 = 'fsr31_12'; Vk = 'fsr31_12'
             DescEn = 'RDNA 2 (RX 6000) with FSR 4 INT8 + Intel XeSS Frame Gen (cleaner HUD and less ghosting).'
             DescPt = 'RDNA 2 (RX 6000) com FSR 4 INT8 + Intel XeSS Frame Gen (HUD mais limpo e menos ghosting).'
             DescEs = 'RDNA 2 (RX 6000) con FSR 4 INT8 + Intel XeSS Frame Gen (HUD mas limpio y menos ghosting).'
             Extras = @{
-                'FSR.UpscalerIndex' = '0'; 'FSR.Fsr4GpuSupport' = '3'; 'FSR.Fsr4Model' = '2'
+                'FSR.UpscalerIndex' = '0'; 'FSR.Fsr4Update' = 'true'; 'FSR.Fsr4ForceEnableInt8' = '2'; 'FSR.FsrAgilitySDKUpgrade' = 'true'
                 'FrameGen.Enabled' = 'true'; 'FrameGen.FGInput' = 'upscaler'; 'FrameGen.FGOutput' = 'xefg'
                 'fakenvapi.UseFakenvapi' = 'true'; 'fakenvapi.LowLatencyOutput' = '4'
             }
         },
         @{
             Id = 'rdna2-fsr31-fg-amd'; Name = 'AMD RDNA 2 (RX 6000) - FSR 3.1.5 + AMD FSR FG (Compat)'; Vendor = 'AMD'; Tier = 'RDNA2'; FgEnabled = $true; FgMode = 'AMD FSR FG'
-            Dx12 = 'ffx'; Dx11 = 'fsr31'; Vk = 'ffx'
+            Dx12 = 'fsr31'; Dx11 = 'fsr31'; Vk = 'fsr31'
             DescEn = 'Maximum compatibility for RDNA 2: FSR 3.1.5 + AMD FSR Frame Gen.'
             DescPt = 'Maxima compatibilidade para RDNA 2: FSR 3.1.5 + Frame Gen AMD.'
             DescEs = 'Maxima compatibilidad para RDNA 2: FSR 3.1.5 + Frame Gen AMD.'
@@ -607,12 +611,12 @@ function Get-OptiScalerRecommendedPreset {
         },
         @{
             Id = 'rdna3-fsr4-fg-amd'; Name = 'AMD RDNA 3 (RX 7000) - FSR 4 (INT8) + AMD FSR FG (Max FPS)'; Vendor = 'AMD'; Tier = 'RDNA3'; FgEnabled = $true; FgMode = 'AMD FSR FG'
-            Dx12 = 'ffx'; Dx11 = 'ffx_12'; Vk = 'ffx_12'
+            Dx12 = 'fsr31'; Dx11 = 'fsr31_12'; Vk = 'fsr31_12'
             DescEn = 'Best raw FPS on RX 7000: FSR 4 INT8 upscaling + AMD FSR Frame Gen + Anti-Lag 2.'
             DescPt = 'Maior FPS bruto na RX 7000: upscaling FSR 4 INT8 + Frame Gen AMD + Anti-Lag 2.'
             DescEs = 'Mayor FPS bruto en RX 7000: reescalado FSR 4 INT8 + Frame Gen AMD + Anti-Lag 2.'
             Extras = @{
-                'FSR.UpscalerIndex' = '0'; 'FSR.FGIndex' = '1'; 'FSR.Fsr4GpuSupport' = '2'; 'FSR.Fsr4Model' = '1'
+                'FSR.UpscalerIndex' = '0'; 'FSR.FGIndex' = '1'; 'FSR.Fsr4Update' = 'true'; 'FSR.Fsr4ForceEnableInt8' = '1'; 'FSR.FsrAgilitySDKUpgrade' = 'true'
                 'FrameGen.Enabled' = 'true'; 'FrameGen.FGInput' = 'upscaler'; 'FrameGen.FGOutput' = 'fsrfg'; 'FrameGen.DrawUIOverFG' = 'true'
                 'FSRFG.AllowAsync' = 'true'; 'OptiFG.HUDFix' = 'true'
                 'fakenvapi.UseFakenvapi' = 'true'; 'fakenvapi.LowLatencyOutput' = '3'
@@ -620,24 +624,24 @@ function Get-OptiScalerRecommendedPreset {
         },
         @{
             Id = 'rdna3-fsr4-fg-xess'; Name = 'AMD RDNA 3 (RX 7000) - FSR 4 (INT8) + Intel XeSS FG (Best Quality)'; Vendor = 'AMD'; Tier = 'RDNA3'; FgEnabled = $true; FgMode = 'Intel XeSS FG'
-            Dx12 = 'ffx'; Dx11 = 'ffx_12'; Vk = 'ffx_12'
+            Dx12 = 'fsr31'; Dx11 = 'fsr31_12'; Vk = 'fsr31_12'
             DescEn = 'Best image quality on RX 7000: FSR 4 INT8 + Intel XeSS Frame Gen (less ghosting, cleaner HUD).'
             DescPt = 'Melhor qualidade de imagem na RX 7000: FSR 4 INT8 + Intel XeSS FG (menos ghosting e HUD limpo).'
             DescEs = 'Mejor calidad de imagen en RX 7000: FSR 4 INT8 + Intel XeSS FG (menos ghosting y HUD limpio).'
             Extras = @{
-                'FSR.UpscalerIndex' = '0'; 'FSR.Fsr4GpuSupport' = '2'; 'FSR.Fsr4Model' = '1'
+                'FSR.UpscalerIndex' = '0'; 'FSR.Fsr4Update' = 'true'; 'FSR.Fsr4ForceEnableInt8' = '1'; 'FSR.FsrAgilitySDKUpgrade' = 'true'
                 'FrameGen.Enabled' = 'true'; 'FrameGen.FGInput' = 'upscaler'; 'FrameGen.FGOutput' = 'xefg'
                 'fakenvapi.UseFakenvapi' = 'true'; 'fakenvapi.LowLatencyOutput' = '4'
             }
         },
         @{
             Id = 'rdna4-fsr4-fg-amd'; Name = 'AMD RDNA 4 (RX 9000) - FSR 4.0.2 (FP8) + FSR 4 ML FG'; Vendor = 'AMD'; Tier = 'RDNA4'; FgEnabled = $true; FgMode = 'FSR 4 ML FG'
-            Dx12 = 'ffx'; Dx11 = 'ffx_12'; Vk = 'ffx_12'
+            Dx12 = 'fsr31'; Dx11 = 'fsr31_12'; Vk = 'fsr31_12'
             DescEn = 'Native RDNA 4 (RX 9000): FSR 4.0.2 FP8 upscaling + ML Frame Gen + Anti-Lag 2.'
             DescPt = 'Nativo para RDNA 4 (RX 9000): upscaling FSR 4.0.2 FP8 + Frame Gen ML + Anti-Lag 2.'
             DescEs = 'Nativo para RDNA 4 (RX 9000): reescalado FSR 4.0.2 FP8 + Frame Gen ML + Anti-Lag 2.'
             Extras = @{
-                'FSR.UpscalerIndex' = '0'; 'FSR.FGIndex' = '0'; 'FSR.Fsr4GpuSupport' = '0'; 'FSR.Fsr4Model' = '0'
+                'FSR.UpscalerIndex' = '0'; 'FSR.FGIndex' = '0'; 'FSR.Fsr4Update' = 'true'; 'FSR.Fsr4ForceEnableInt8' = '0'; 'FSR.FsrAgilitySDKUpgrade' = 'true'
                 'FrameGen.Enabled' = 'true'; 'FrameGen.FGInput' = 'upscaler'; 'FrameGen.FGOutput' = 'fsrfg'
                 'OptiFG.DisableHUDFix' = 'true'
                 'fakenvapi.UseFakenvapi' = 'true'; 'fakenvapi.LowLatencyOutput' = '3'
@@ -695,7 +699,7 @@ function Get-OptiScalerRecommendedPreset {
         },
         @{
             Id = 'dxvk-optiscaler-combo'; Name = 'DXVK + OptiScaler (DX11 x64 Combined Mode - winmm.dll)'; Vendor = 'AMD'; Tier = 'RDNA3'; FgEnabled = $false; FgMode = 'None'
-            Dx12 = 'ffx'; Dx11 = 'fsr31'; Vk = 'ffx'
+            Dx12 = 'fsr31'; Dx11 = 'fsr31'; Vk = 'fsr31'
             DescEn = 'Combined DXVK + OptiScaler for 64-bit DX11 games: uses winmm.dll proxy, native DX11 FSR 3.1, and disables Frame Gen for stability.'
             DescPt = 'Modo combinado DXVK + OptiScaler para jogos DX11 64-bit: usa winmm.dll, FSR 3.1 nativo em DX11 e desativa Frame Gen para estabilidade.'
             DescEs = 'Modo combinado DXVK + OptiScaler para juegos DX11 64-bit: usa winmm.dll, FSR 3.1 nativo en DX11 y desactiva Frame Gen para estabilidad.'
@@ -842,7 +846,7 @@ function ConvertTo-OptiScalerDxvkConfig {
         $outSecs['Upscalers'] = [ordered]@{}
     }
     $dx11 = if ($outSecs['Upscalers'].Contains('Dx11Upscaler')) { [string]$outSecs['Upscalers']['Dx11Upscaler'] } else { 'auto' }
-    if ($dx11 -in @('ffx_12', 'xess_12', 'fsr22_12', 'fsr21_12', 'auto')) {
+    if ($dx11 -in @('fsr31_12', 'ffx_12', 'xess_12', 'fsr22_12', 'fsr21_12', 'auto')) {
         $nativeDx11 = switch ($Vendor) {
             'Intel'  { if ($Tier -eq 'Arc') { 'xess' } else { 'fsr31' } }
             'NVIDIA' { 'dlss' }
@@ -855,7 +859,7 @@ function ConvertTo-OptiScalerDxvkConfig {
         if ($outSecs['FSR']['UpscalerIndex'] -eq '0') {
             $outSecs['FSR']['UpscalerIndex'] = '1'
         }
-        foreach ($k in @('Fsr4GpuSupport', 'Fsr4Model', 'FGIndex')) {
+        foreach ($k in @('Fsr4Update', 'Fsr4ForceEnableInt8', 'FsrAgilitySDKUpgrade', 'Fsr4GpuSupport', 'Fsr4Model', 'FGIndex')) {
             if ($outSecs['FSR'].Contains($k)) {
                 $outSecs['FSR'].Remove($k)
             }

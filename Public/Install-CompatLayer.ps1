@@ -312,6 +312,7 @@ function Install-CompatLayer {
 
                 $allowedSlotsForArch = @($compRaw.slots.$targetArch)
                 $installPlan = New-Object System.Collections.Generic.List[object]
+                $companionPlan = New-Object System.Collections.Generic.List[object]
 
                 if ($compId -eq 'optiscaler') {
                     if ($targetArch -ne 'x64') {
@@ -345,6 +346,29 @@ function Install-CompatLayer {
                         throw [System.InvalidOperationException]::new(("Nenhuma DLL compativel com arquitetura '{0}' encontrada no pacote de '{1}'." -f $targetArch, $compId))
                     }
                     [void]$installPlan.Add([PSCustomObject]@{ SourcePath = $optiSrc; TargetSlot = $chosenProxy })
+
+                    $optiRootDir = Split-Path -Path $optiSrc -Parent
+                    $reservedRootSlots = @('dxgi.dll', 'd3d8.dll', 'd3d9.dll', 'd3d10core.dll', 'd3d11.dll', 'd3d12.dll', 'winmm.dll', 'version.dll', 'dbghelp.dll', 'wininet.dll', 'winhttp.dll', $chosenProxy)
+                    $allOptiFiles = Get-ChildItem -LiteralPath $optiRootDir -Recurse -File -ErrorAction SilentlyContinue
+                    foreach ($of in $allOptiFiles) {
+                        $relPath = $of.FullName.Substring($optiRootDir.Length).TrimStart('\', '/')
+                        if ([string]::IsNullOrWhiteSpace($relPath) -or ($relPath -match '^(?i)Licenses[\\/]')) {
+                            continue
+                        }
+                        $isCompanionDll = ($of.Extension -ieq '.dll' -and $of.Name -ine 'OptiScaler.dll')
+                        $isCompanionIni = ($of.Name -ieq 'fakenvapi.ini')
+                        if (-not $isCompanionDll -and -not $isCompanionIni) {
+                            continue
+                        }
+                        $hasSubdir = ($relPath.IndexOf('\') -ge 0 -or $relPath.IndexOf('/') -ge 0)
+                        if (-not $hasSubdir -and ($reservedRootSlots -contains $of.Name.ToLowerInvariant())) {
+                            continue
+                        }
+                        [void]$companionPlan.Add([PSCustomObject]@{
+                            SourcePath   = $of.FullName
+                            RelativePath = $relPath
+                        })
+                    }
                 }
                 else {
                     foreach ($sp in $sourceDllPaths) {
@@ -406,6 +430,31 @@ function Install-CompatLayer {
                         chain         = $chainArr
                     }
                     $manifest.slots | Add-Member -MemberType NoteProperty -Name $slotLeaf -Value $slotRecord -Force
+                }
+
+                foreach ($compItem in $companionPlan) {
+                    $destComp = Join-Path -Path $target.TargetDir -ChildPath $compItem.RelativePath
+                    if (Test-Path -LiteralPath $destComp -PathType Leaf) {
+                        $bak = Backup-CompatFile -SourcePath $destComp -GamePath $safeGamePath -PreviousOwner 'existing'
+                        if ($bak) {
+                            [void]$backupsMade.Add($bak)
+                            [void]$layerBackups.Add($bak)
+                        }
+                    }
+
+                    $copiedSha = Copy-CompatFileAtomic -SourcePath $compItem.SourcePath -DestinationPath $destComp
+                    [void]$filesCopied.Add($destComp)
+
+                    $verifySha = Get-FileSha256 -Path $destComp
+                    if ($verifySha -ne $copiedSha) {
+                        Invoke-CompatFailure -ExitCode 25 -Message ("Falha de integridade pos-copia em '{0}'." -f $destComp) -GamePath $safeGamePath
+                    }
+
+                    [void]$layerFiles.Add([PSCustomObject]@{
+                        slot   = $compItem.RelativePath
+                        path   = $destComp
+                        sha256 = $copiedSha
+                    })
                 }
 
                 # Config
