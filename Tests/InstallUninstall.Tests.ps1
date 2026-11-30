@@ -47,6 +47,37 @@ Describe 'Instalacao, Backup, Rollback e Remocao' {
         $un2.Status | Should -Be 'CleanedWithForce'
     }
 
+    It 'remove logs, configs e caches de wrappers na remocao completa (-Purge) sem afetar arquivos do jogo' {
+        $game = Join-Path $TestDrive 'GamePurgeArtifacts'
+        New-Item -ItemType Directory -Path $game -Force | Out-Null
+        $exe = New-MockPEFile -Path (Join-Path $game 'Game.exe') -Architecture 'x64' -ImportedDlls @('d3d11.dll')
+        $origD3d11 = Join-Path $game 'd3d11.dll'
+        [void](New-MockPEFile -Path $origD3d11 -Architecture 'x64' -SizeBytes 6144)
+        $origSha = (Get-FileHash -LiteralPath $origD3d11 -Algorithm SHA256).Hash
+        Set-Content -LiteralPath (Join-Path $game 'keep.txt') -Value 'original' -Encoding ASCII
+
+        $pkg = New-MockZipPackage -ZipPath (Join-Path $TestDrive 'dxvk-purge.zip') -X64Dlls @('d3d11.dll')
+        [void](Install-CompatLayer -GamePath $game -ExePath $exe -Component 'dxvk' -LocalPackage $pkg -SlotConflict replace -NonInteractive)
+
+        $wrapperArtifacts = @(
+            'dxvk.conf', 'OptiScaler.ini', 'OptiScaler.log',
+            'Game_dxgi.log', 'Game.dxvk-cache', 'dxwrapper.ini', 'dxwrapper.log'
+        )
+        foreach ($wa in $wrapperArtifacts) {
+            Set-Content -LiteralPath (Join-Path $game $wa) -Value 'artifact' -Encoding ASCII
+        }
+
+        $res = Uninstall-CompatLayer -GamePath $game -Purge -Force
+        $res.Status | Should -Be 'Uninstalled'
+        (Get-FileHash -LiteralPath $origD3d11 -Algorithm SHA256).Hash | Should -Be $origSha
+        (Test-Path (Join-Path $game '.compat')) | Should -Be $false
+        foreach ($wa in $wrapperArtifacts) {
+            (Test-Path (Join-Path $game $wa)) | Should -Be $false
+        }
+        (Test-Path $exe) | Should -Be $true
+        (Test-Path (Join-Path $game 'keep.txt')) | Should -Be $true
+    }
+
     It 'faz rollback automatico completo se ocorrer falha no meio da copia' {
         $game = Join-Path $TestDrive 'GameRollback'
         New-Item -ItemType Directory -Path $game -Force | Out-Null

@@ -1,4 +1,57 @@
-﻿function Uninstall-CompatLayer {
+﻿function Remove-CompatPurgeArtifact {
+    [CmdletBinding(SupportsShouldProcess = $true)]
+    param(
+        [Parameter(Mandatory = $true)]
+        [AllowEmptyString()]
+        [AllowNull()]
+        [string[]]$Directories,
+
+        [Parameter(Mandatory = $true)]
+        [System.Collections.Generic.List[string]]$RemovedList
+    )
+
+    $exactNames = @(
+        'dxvk.conf',
+        'OptiScaler.ini', 'OptiScaler.log',
+        'fakenvapi.ini', 'fakenvapi.log',
+        'dxwrapper.ini', 'dxwrapper.log',
+        'DDrawCompat.ini', 'ddraw.ini', 'cnc-ddraw.log',
+        'dgVoodoo.conf',
+        'vkd3d-proton.cache', 'vkd3d-proton.cache.write'
+    )
+    $patterns = @(
+        '*_dxgi.log', '*_d3d11.log', '*_d3d10core.log', '*_d3d9.log', '*_d3d8.log',
+        '*.dxvk-cache', 'DDrawCompat*.log', 'dxwrapper-*.log'
+    )
+
+    $seenDirs = New-Object 'System.Collections.Generic.HashSet[string]' ([System.StringComparer]::OrdinalIgnoreCase)
+    foreach ($dir in $Directories) {
+        if ([string]::IsNullOrWhiteSpace($dir)) { continue }
+        $norm = $dir.TrimEnd('\', '/')
+        if (-not $seenDirs.Add($norm)) { continue }
+        if (-not (Test-Path -LiteralPath $dir -PathType Container)) { continue }
+
+        foreach ($exact in $exactNames) {
+            $candPath = Join-Path -Path $dir -ChildPath $exact
+            if ((Test-Path -LiteralPath $candPath -PathType Leaf) -and $PSCmdlet.ShouldProcess($candPath, 'Remover configuracao/log de wrapper')) {
+                Remove-Item -LiteralPath $candPath -Force -ErrorAction SilentlyContinue
+                [void]$RemovedList.Add($candPath)
+            }
+        }
+
+        foreach ($pat in $patterns) {
+            $matched = Get-ChildItem -LiteralPath $dir -Filter $pat -File -ErrorAction SilentlyContinue
+            foreach ($mf in $matched) {
+                if ((Test-Path -LiteralPath $mf.FullName -PathType Leaf) -and $PSCmdlet.ShouldProcess($mf.FullName, 'Remover log/cache de wrapper')) {
+                    Remove-Item -LiteralPath $mf.FullName -Force -ErrorAction SilentlyContinue
+                    [void]$RemovedList.Add($mf.FullName)
+                }
+            }
+        }
+    }
+}
+
+function Uninstall-CompatLayer {
     <#
     .SYNOPSIS
         Remove camadas de compatibilidade instaladas e restaura o estado anterior.
@@ -17,6 +70,9 @@
         [string]$GamePath,
 
         [Parameter()]
+        [string]$TargetDir,
+
+        [Parameter()]
         [string[]]$Component = @(),
 
         [Parameter()]
@@ -30,6 +86,12 @@
     )
 
     $safeGamePath = Test-SafeGamePath -GamePath $GamePath -RequireWritable
+    $safeTargetDir = if (-not [string]::IsNullOrWhiteSpace($TargetDir)) {
+        Test-SafeGamePath -GamePath $TargetDir -RequireWritable
+    }
+    else {
+        $null
+    }
     $manifest = Read-CompatManifest -GamePath $safeGamePath
 
     if (-not $manifest) {
@@ -57,15 +119,27 @@
             }
         }
 
+        $removedNoManifest = New-Object System.Collections.Generic.List[string]
+        if ($Purge) {
+            Remove-CompatPurgeArtifact -Directories @($safeTargetDir, $safeGamePath) -RemovedList $removedNoManifest
+        }
         if ($Purge -and (Test-Path -LiteralPath $compatDir) -and $PSCmdlet.ShouldProcess($compatDir, 'Remover pasta .compat')) {
             Remove-Item -LiteralPath $compatDir -Recurse -Force -ErrorAction SilentlyContinue
+            [void]$removedNoManifest.Add($compatDir)
+        }
+        if ($Purge -and $safeTargetDir -and ($safeTargetDir -ine $safeGamePath)) {
+            $targetCompat = Join-Path -Path $safeTargetDir -ChildPath '.compat'
+            if ((Test-Path -LiteralPath $targetCompat) -and $PSCmdlet.ShouldProcess($targetCompat, 'Remover pasta .compat')) {
+                Remove-Item -LiteralPath $targetCompat -Recurse -Force -ErrorAction SilentlyContinue
+                [void]$removedNoManifest.Add($targetCompat)
+            }
         }
 
         return [PSCustomObject]@{
             PSTypeName    = 'DXVKManager.UninstallResult'
             GamePath      = $safeGamePath
             Status        = 'CleanedWithForce'
-            RemovedFiles  = @()
+            RemovedFiles  = $removedNoManifest.ToArray()
             RestoredFiles = @()
         }
     }
@@ -143,7 +217,10 @@
     }
 
     if ($remainingLayers.Count -eq 0) {
-        if (-not $KeepConfig -and $manifest.targetDir) {
+        if ($Purge) {
+            Remove-CompatPurgeArtifact -Directories @($manifest.targetDir, $safeTargetDir, $safeGamePath) -RemovedList $removedFiles
+        }
+        elseif (-not $KeepConfig -and $manifest.targetDir) {
             $dxvkConf = Join-Path -Path $manifest.targetDir -ChildPath 'dxvk.conf'
             if (Test-Path -LiteralPath $dxvkConf -PathType Leaf) {
                 Remove-Item -LiteralPath $dxvkConf -Force -ErrorAction SilentlyContinue
@@ -159,6 +236,12 @@
         }
         else {
             [void](Write-CompatManifest -GamePath $safeGamePath -Manifest $manifest)
+        }
+        if ($Purge -and $safeTargetDir -and ($safeTargetDir -ine $safeGamePath)) {
+            $targetCompat = Join-Path -Path $safeTargetDir -ChildPath '.compat'
+            if ((Test-Path -LiteralPath $targetCompat) -and $PSCmdlet.ShouldProcess($targetCompat, 'Purge completo de .compat')) {
+                Remove-Item -LiteralPath $targetCompat -Recurse -Force -ErrorAction SilentlyContinue
+            }
         }
     }
     else {

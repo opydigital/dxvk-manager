@@ -129,7 +129,7 @@ namespace DXVKManager.Native {
         'lblStep1Title', 'lblStep1Desc', 'txtGamePath', 'btnBrowseGame', 'btnScanGame',
         'lblStep2Title', 'bdStatusPill', 'lblGameStatusPill', 'txtDiscoveryBanner', 'lblTargetExe', 'cmbTargetExe',
         'lblStep3Title', 'lblComponent', 'cmbComponent', 'txtComponentHelp',
-        'btnInstallLayer', 'btnQuickLaunch', 'btnUninstallLayer',
+        'btnInstallLayer', 'btnQuickLaunch', 'btnUninstallLayer', 'btnPurgeAll',
         'lblPreset', 'cmbPreset', 'lblLocalPackage', 'txtLocalPackage', 'btnBrowsePackage',
         'chkDeepScan', 'chkReplaceSlots', 'chkAcceptBanRisk',
         'dgCandidates', 'lblInstalledStack', 'dgSlots',
@@ -232,7 +232,7 @@ namespace DXVKManager.Native {
             $pb.Visibility = [System.Windows.Visibility]::Collapsed
             $CtxObj.Controls['lblStatus'].Text = Get-CompatText -Key 'gui_status_ready'
         }
-        foreach ($btnName in @('btnScanGame', 'btnInstallLayer', 'btnQuickLaunch', 'btnUninstallLayer', 'btnRefreshCap', 'btnGenLauncher', 'btnPreviewEnv', 'btnLaunchGame', 'btnRunBench', 'btnCheckUpdates', 'btnOptApply', 'btnOsApply', 'btnOsLoadExisting', 'btnOsQuickApply', 'btnOsQuickLoad')) {
+        foreach ($btnName in @('btnScanGame', 'btnInstallLayer', 'btnQuickLaunch', 'btnUninstallLayer', 'btnPurgeAll', 'btnRefreshCap', 'btnGenLauncher', 'btnPreviewEnv', 'btnLaunchGame', 'btnRunBench', 'btnCheckUpdates', 'btnOptApply', 'btnOsApply', 'btnOsLoadExisting', 'btnOsQuickApply', 'btnOsQuickLoad')) {
             if ($CtxObj.Controls[$btnName]) {
                 $CtxObj.Controls[$btnName].IsEnabled = (-not $IsBusy)
             }
@@ -395,6 +395,8 @@ namespace DXVKManager.Native {
         $c['btnInstallLayer'].Content = Get-CompatText -Key 'gui_install' -Language $Lang
         $c['btnQuickLaunch'].Content = Get-CompatText -Key 'gui_launch_game' -Language $Lang
         $c['btnUninstallLayer'].Content = Get-CompatText -Key 'gui_uninstall' -Language $Lang
+        $c['btnPurgeAll'].Content = Get-CompatText -Key 'gui_btn_purge_all' -Language $Lang
+        $c['btnPurgeAll'].ToolTip = Get-CompatText -Key 'gui_btn_purge_tooltip' -Language $Lang
         $c['btnRefreshCap'].Content = Get-CompatText -Key 'gui_refresh' -Language $Lang
         $c['lblComponent'].Text = Get-CompatText -Key 'gui_component' -Language $Lang
         $c['lblPreset'].Text = Get-CompatText -Key 'gui_preset' -Language $Lang
@@ -1703,6 +1705,59 @@ namespace DXVKManager.Native {
             param($err, $st)
             try {
                 & $st.WriteLog $st ("[ERROR] Uninstall failed: {0}" -f $err) $true
+            }
+            finally {
+                & $st.SetBusy $st $false
+            }
+        }
+    })
+
+    # Full Cleanup (remove layers, restore backups, purge configs, logs, caches, and .compat)
+    $controls['btnPurgeAll'].Tag = $ctx
+    $controls['btnPurgeAll'].Add_Click({
+        param($EventSender)
+        $c = $EventSender.Tag
+        $gp = $c.Controls['txtGamePath'].Text
+        if ([string]::IsNullOrWhiteSpace($gp)) { & $c.WriteLog $c '[!] Select a game folder first.' $true; return }
+
+        $selIdx = $c.Controls['cmbTargetExe'].SelectedIndex
+        $targetDirArg = if ($selIdx -ge 0 -and $selIdx -lt $c.CandidateRows.Count) { [string]$c.CandidateRows[$selIdx].TargetDir } else { '' }
+
+        $title = Get-CompatText -Key 'gui_confirm_purge_title'
+        $body = Get-CompatText -Key 'gui_confirm_purge_body'
+        $confirm = [System.Windows.MessageBox]::Show($c.Window, $body, $title, [System.Windows.MessageBoxButton]::YesNo, [System.Windows.MessageBoxImage]::Warning)
+        if ($confirm -ne [System.Windows.MessageBoxResult]::Yes) { return }
+
+        $purgeParams = @{
+            GamePath = $gp
+            Purge    = $true
+            Force    = $true
+            Confirm  = $false
+        }
+        if (-not [string]::IsNullOrWhiteSpace($targetDirArg)) {
+            $purgeParams['TargetDir'] = $targetDirArg
+        }
+
+        & $c.SetBusy $c $true
+        Invoke-CompatAsyncTask -ScriptBlock {
+            param($Params)
+            Uninstall-CompatLayer @Params
+        } -Parameters @{ Params = $purgeParams } -State $c -OnCompleted {
+            param($res, $st)
+            try {
+                $r = $res | Select-Object -First 1
+                $remCount = if ($r.RemovedFiles) { @($r.RemovedFiles).Count } else { 0 }
+                $restCount = if ($r.RestoredFiles) { @($r.RestoredFiles).Count } else { 0 }
+                & $st.WriteLog $st ("[OK] Full cleanup status: {0} (removed {1} file(s), restored {2} backup(s))." -f $r.Status, $remCount, $restCount) $false
+            }
+            finally {
+                & $st.SetBusy $st $false
+            }
+            & $st.RunScan $st
+        } -OnError {
+            param($err, $st)
+            try {
+                & $st.WriteLog $st ("[ERROR] Full cleanup failed: {0}" -f $err) $true
             }
             finally {
                 & $st.SetBusy $st $false

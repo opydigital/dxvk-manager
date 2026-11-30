@@ -131,6 +131,35 @@
             </Setter>
         </Style>
 
+        <Style x:Key="DangerOutlineButton" TargetType="Button" BasedOn="{StaticResource BaseButton}">
+            <Setter Property="Background" Value="#2A1215"/>
+            <Setter Property="BorderBrush" Value="#EF4444"/>
+            <Setter Property="Foreground" Value="#FCA5A5"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#7F1D1D"/>
+                                <Setter Property="Foreground" Value="#FFFFFF"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Bd" Property="Background" Value="#1E1416"/>
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#3D2225"/>
+                                <Setter Property="Foreground" Value="#64748B"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
         <Style x:Key="NavButton" TargetType="Button">
             <Setter Property="Background" Value="Transparent"/>
             <Setter Property="Foreground" Value="#94A3B8"/>
@@ -330,6 +359,7 @@
                                 <Button x:Name="btnInstallLayer" Content="Install Layer" Style="{StaticResource PrimaryButton}" MinWidth="145" Margin="0,0,10,0"/>
                                 <Button x:Name="btnQuickLaunch" Content="Launch Game" Style="{StaticResource SuccessButton}" MinWidth="135" Margin="0,0,10,0"/>
                                 <Button x:Name="btnUninstallLayer" Content="Uninstall Layers" Style="{StaticResource DangerButton}" MinWidth="145"/>
+                                <Button x:Name="btnPurgeAll" Content="Full Cleanup" Style="{StaticResource DangerOutlineButton}" MinWidth="155" Margin="10,0,0,0" ToolTip="Remove all layers, restore backups, and delete wrapper configs, logs, caches, and .compat"/>
                             </StackPanel>
                         </StackPanel>
                     </Border>

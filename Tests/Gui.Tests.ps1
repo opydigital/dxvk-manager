@@ -118,6 +118,7 @@ Describe 'WPF GUI (Show-CompatGui) e Console Maximizer Seguro' {
 
             # Alternar idioma para pt-br via ComboBox
             $gui.Controls['cmbLanguage'].SelectedIndex = 1
+            $gui.Controls['btnPurgeAll'].Content | Should -Be 'Remocao Completa'
             $gui.Controls['btnNavHome'].Content | Should -Be 'Inicio Rapido'
             $gui.Controls['btnNavOptimize'].Content | Should -Be 'Otimizacoes DXVK'
             $gui.Controls['btnOsTabLatency'].Content | Should -Be 'Latencia'
