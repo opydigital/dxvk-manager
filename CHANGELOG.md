@@ -10,6 +10,7 @@
 - Full Spanish (`es-es`) localization across the WPF GUI, interactive console menu, and OptiScaler preset descriptions (`Data/i18n/es-es.json`).
 
 - **DXWrapper** (`elishacloud/dxwrapper`) support for legacy DirectX 1–7 titles (`ddraw.dll`, `dxwrapper.dll`, and preconfigured `dxwrapper.ini`).
+- Official **dgVoodoo2** (`dege-diosg/dgVoodoo2`) GitHub release integration with `x32`/`x64` PE-aware deployment (excluding ARM64 CHPE/Napalm duplicates) and `dgVoodoo.conf`.
 - Expanded Quick Setup component help panel and descriptions across all three languages (`en-us`, `pt-br`, `es-es`).
 - Removed experimental `vkd3d-proton` (D3D12-to-Vulkan) layer and combinations in favor of native Windows D3D12 + standalone `optiscaler`.
 

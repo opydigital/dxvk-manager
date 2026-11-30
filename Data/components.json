@@ -209,21 +209,21 @@
       "id": "dgvoodoo2",
       "name": "dgVoodoo2",
       "kind": "graphics",
-      "translates": ["d3d1", "d3d7", "d3d8", "ddraw", "glide"],
+      "translates": ["d3d1", "d3d7", "d3d8", "d3d9", "ddraw", "glide"],
       "targetApi": "d3d11",
       "official": true,
       "detectionOnly": false,
-      "sourceType": "manual-local",
-      "repo": null,
+      "sourceType": "github-release",
+      "repo": "dege-diosg/dgVoodoo2",
       "tagFilter": null,
       "allowPrereleaseFallback": false,
       "license": "Freeware-Closed",
-      "licenseUrl": "https://dege.freeweb.hu/dgVoodoo2/",
-      "redistributable": false,
+      "licenseUrl": "https://github.com/dege-diosg/dgVoodoo2",
+      "redistributable": true,
       "requiresSourceNotice": false,
       "slots": {
-        "x32": ["ddraw.dll", "d3d8.dll", "d3dimm.dll", "glide.dll", "glide2x.dll", "glide3x.dll"],
-        "x64": []
+        "x32": ["ddraw.dll", "d3dimm.dll", "d3d8.dll", "d3d9.dll", "glide.dll", "glide2x.dll", "glide3x.dll"],
+        "x64": ["d3d9.dll", "glide.dll", "glide2x.dll", "glide3x.dll"]
       },
       "discoverDllsAtRuntime": true,
       "requires": {
@@ -232,15 +232,15 @@
         "vulkanExtensions": [],
         "optionalExtensions": []
       },
-      "assetPattern": ".*\\.zip$",
+      "assetPattern": "^dgVoodoo2_[0-9_]+\\.zip$",
       "extractor": "zip",
       "configModel": "file",
       "configFile": "dgVoodoo.conf",
       "envVars": [],
       "conflicts": ["ddrawcompat", "cnc-ddraw", "dxwrapper", "nglide", "d8vk", "wined3d-win"],
-      "verificationStatus": "unverified",
-      "verifiedAt": null,
-      "sourceUrl": "https://dege.freeweb.hu/dgVoodoo2/"
+      "verificationStatus": "verified",
+      "verifiedAt": "2026-11-30T22:25:00Z",
+      "sourceUrl": "https://github.com/dege-diosg/dgVoodoo2"
     },
     {
       "id": "wined3d-win",

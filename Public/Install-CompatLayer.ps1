@@ -367,20 +367,62 @@ function Install-CompatLayer {
                     }
                 }
                 else {
-                    foreach ($sp in $sourceDllPaths) {
-                        $leaf = (Split-Path -Path $sp -Leaf).ToLowerInvariant()
-                        if ($allowedSlotsForArch.Count -eq 0 -or ($allowedSlotsForArch -contains $leaf)) {
-                            [void]$installPlan.Add([PSCustomObject]@{ SourcePath = $sp; TargetSlot = $leaf })
+                    if ($compId -eq 'dgvoodoo2') {
+                        $dgvSearchDir = if ($assetInfo.LocalDir) { $assetInfo.LocalDir } else { $staging }
+                        $dgvFiltered = @()
+                        foreach ($sp in $sourceDllPaths) {
+                            $relSp = if ($sp.StartsWith($dgvSearchDir, [System.StringComparison]::OrdinalIgnoreCase)) {
+                                $sp.Substring($dgvSearchDir.Length).TrimStart('\', '/')
+                            }
+                            else {
+                                $sp
+                            }
+                            if ($relSp -notmatch '(?i)(^|[\\/])(arm64[^\\/]*|napalm)([\\/]|$)') {
+                                $dgvFiltered += $sp
+                            }
+                        }
+                        $archDirPattern = if ($targetArch -eq 'x32') { '(?i)(^|[\\/])x86([\\/]|$)' } else { '(?i)(^|[\\/])x64([\\/]|$)' }
+                        $archMatches = @($dgvFiltered | Where-Object {
+                            $r = if ($_.StartsWith($dgvSearchDir, [System.StringComparison]::OrdinalIgnoreCase)) {
+                                $_.Substring($dgvSearchDir.Length).TrimStart('\', '/')
+                            }
+                            else {
+                                $_
+                            }
+                            $r -match $archDirPattern
+                        })
+                        $dgvCandidates = if ($archMatches.Count -gt 0) { $archMatches } else { $dgvFiltered }
+                        $seenSlots = New-Object 'System.Collections.Generic.HashSet[string]' ([System.StringComparer]::OrdinalIgnoreCase)
+                        foreach ($sp in $dgvCandidates) {
+                            $leaf = (Split-Path -Path $sp -Leaf).ToLowerInvariant()
+                            if (($allowedSlotsForArch.Count -eq 0 -or ($allowedSlotsForArch -contains $leaf)) -and $seenSlots.Add($leaf)) {
+                                [void]$installPlan.Add([PSCustomObject]@{ SourcePath = $sp; TargetSlot = $leaf })
+                            }
+                        }
+                        $dgvConf = Get-ChildItem -LiteralPath $dgvSearchDir -Filter 'dgVoodoo.conf' -Recurse -File -ErrorAction SilentlyContinue | Select-Object -First 1
+                        if ($dgvConf) {
+                            [void]$companionPlan.Add([PSCustomObject]@{
+                                SourcePath   = $dgvConf.FullName
+                                RelativePath = 'dgVoodoo.conf'
+                            })
                         }
                     }
-                    if ($compId -eq 'dxwrapper') {
-                        $dxwSearchDir = if ($assetInfo.LocalDir) { $assetInfo.LocalDir } else { $staging }
-                        $dxwIni = Get-ChildItem -LiteralPath $dxwSearchDir -Filter 'dxwrapper.ini' -Recurse -File -ErrorAction SilentlyContinue | Select-Object -First 1
-                        if ($dxwIni) {
-                            [void]$companionPlan.Add([PSCustomObject]@{
-                                SourcePath   = $dxwIni.FullName
-                                RelativePath = 'dxwrapper.ini'
-                            })
+                    else {
+                        foreach ($sp in $sourceDllPaths) {
+                            $leaf = (Split-Path -Path $sp -Leaf).ToLowerInvariant()
+                            if ($allowedSlotsForArch.Count -eq 0 -or ($allowedSlotsForArch -contains $leaf)) {
+                                [void]$installPlan.Add([PSCustomObject]@{ SourcePath = $sp; TargetSlot = $leaf })
+                            }
+                        }
+                        if ($compId -eq 'dxwrapper') {
+                            $dxwSearchDir = if ($assetInfo.LocalDir) { $assetInfo.LocalDir } else { $staging }
+                            $dxwIni = Get-ChildItem -LiteralPath $dxwSearchDir -Filter 'dxwrapper.ini' -Recurse -File -ErrorAction SilentlyContinue | Select-Object -First 1
+                            if ($dxwIni) {
+                                [void]$companionPlan.Add([PSCustomObject]@{
+                                    SourcePath   = $dxwIni.FullName
+                                    RelativePath = 'dxwrapper.ini'
+                                })
+                            }
                         }
                     }
                     if ($installPlan.Count -eq 0) {

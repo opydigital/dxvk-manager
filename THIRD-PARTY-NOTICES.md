@@ -24,8 +24,8 @@ This file lists the verified licenses and obligations for third-party components
 
 ## Closed-Source / Non-Redistributable Components
 
-These components are **never** downloaded from mirrors. Users must obtain them directly from official sites and pass them via `-LocalPackage`:
-- **dgVoodoo2**: https://dege.freeweb.hu/dgVoodoo2/ (Closed Freeware)
+These components are **never** downloaded from mirrors. `dgVoodoo2` is downloaded directly from its developer's official GitHub release (`dege-diosg/dgVoodoo2`); `nGlide` and `IndirectSound` must be supplied locally via `-LocalPackage`:
+- **dgVoodoo2**: https://github.com/dege-diosg/dgVoodoo2 (Official Freeware, direct GitHub release download)
 - **nGlide**: https://www.zeus-software.com/downloads/nglide (Closed Freeware)
 - **IndirectSound**: https://www.indirectsound.com/ (Closed Freeware)
 

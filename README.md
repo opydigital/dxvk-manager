@@ -109,7 +109,7 @@ Uninstall-CompatLayer -GamePath "C:\Games\MyGame" -Purge
 1. **Per-game only (`-GamePath`)**: never writes to `System32`, `SysWOW64`, `Windows`, or `WinSxS`.
 2. **No global side effects**: never alters system `PATH`, global `ExecutionPolicy`, or driver registry keys.
 3. **Anti-cheat gate**: detects common anti-cheat files and requires explicit `-IAcceptBanRisk`.
-4. **No closed-source redistribution**: closed freeware tools (`dgVoodoo2`, `nGlide`, `IndirectSound`) are never downloaded from mirrors; supply them locally via `-LocalPackage`.
+4. **No third-party mirrors**: `dgVoodoo2` is downloaded directly from its developer's official GitHub release (`dege-diosg/dgVoodoo2`) and deployed strictly matching the game's `x32` or `x64` architecture; manual-only closed freeware tools (`nGlide`, `IndirectSound`) are never downloaded and must be supplied locally via `-LocalPackage`.
 
 ## Running Tests
 
