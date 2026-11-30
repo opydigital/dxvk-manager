@@ -82,8 +82,8 @@ namespace DXVKManager.Native {
 
     $controlNames = @(
         'lblAppTitle', 'lblAppSubtitle', 'lblVulkanBadge', 'cmbLanguage', 'btnCheckUpdates',
-        'btnNavHome', 'btnNavAdvanced', 'btnNavLauncher', 'btnNavOptimize', 'btnNavSystem',
-        'pnlHome', 'pnlAdvanced', 'pnlLauncher', 'pnlOptimize', 'pnlSystem',
+        'btnNavHome', 'btnNavAdvanced', 'btnNavLauncher', 'btnNavOptimize', 'btnNavOptiScaler', 'btnNavSystem',
+        'pnlHome', 'pnlAdvanced', 'pnlLauncher', 'pnlOptimize', 'pnlOptiScaler', 'pnlSystem',
         'lblOptTitle', 'lblOptSubtitle', 'btnOptAutoDetect',
         'lblOptIntelTitle', 'lblOptIntelDesc', 'btnOptLoadIntel',
         'lblOptAmdTitle', 'lblOptAmdDesc', 'btnOptLoadAmd',
@@ -91,6 +91,41 @@ namespace DXVKManager.Native {
         'lblOptCustomTitle', 'lblOptFpsCap', 'cmbOptFpsCap', 'lblOptThreads', 'cmbOptThreads',
         'lblOptGpl', 'cmbOptGpl', 'chkOptLowLatency', 'chkOptMemoryDefrag',
         'chkOptTearFree', 'chkOptNvLowLatency2', 'btnOptApply', 'lblOptPreview', 'txtOptPreview',
+        'lblOsTitle', 'lblOsSubtitle', 'btnOsAutoDetect',
+        'lblOsGameFolderLabel', 'txtOsGameFolderDisplay', 'btnOsBrowseGame',
+        'lblOsStep1Preset', 'cmbOsRecommendedPreset', 'txtOsPresetHint',
+        'lblOsStep2Monitor', 'btnOsHz0', 'btnOsHz60', 'btnOsHz75', 'btnOsHz90', 'btnOsHz100', 'btnOsHz120', 'btnOsHz144', 'btnOsHz165', 'cmbOsMonitorHz',
+        'lblOsStep3Key', 'btnOsKeyHome', 'btnOsKeyEnd', 'btnOsKeyInsert',
+        'chkOsDxvkCombo', 'lblOsProxyLabel', 'cmbOsProxyDll', 'txtOsComboNotice',
+        'txtOsQuickSummary', 'btnOsQuickApply', 'btnOsQuickLoad', 'btnOsToggleAdvanced', 'pnlOsAdvancedWrap',
+        'lblOsIntelTitle', 'lblOsIntelDesc', 'btnOsLoadIntel',
+        'lblOsAmdTitle', 'lblOsAmdDesc', 'btnOsLoadAmd',
+        'lblOsNvidiaTitle', 'lblOsNvidiaDesc', 'btnOsLoadNvidia',
+        'lblOsCustomTitle',
+        'btnOsTabUpscaling', 'btnOsTabFrameGen', 'btnOsTabLatency', 'btnOsTabTextures', 'btnOsTabCompat', 'btnOsTabMenu',
+        'pnlOsTabUpscaling', 'pnlOsTabFrameGen', 'pnlOsTabLatency', 'pnlOsTabTextures', 'pnlOsTabCompat', 'pnlOsTabMenu',
+        'lblOsAmdTier', 'cmbOsAmdTier', 'lblOsDx12', 'cmbOsDx12', 'lblOsDx11', 'cmbOsDx11', 'lblOsVulkan', 'cmbOsVulkan',
+        'lblOsSharpShader', 'cmbOsSharpShader', 'lblOsSharpStrength', 'cmbOsSharpStrength',
+        'lblOsOutputMult', 'cmbOsOutputMult', 'lblOsDownscaler', 'cmbOsDownscaler',
+        'chkOsOverrideSharpness', 'chkOsCasEnabled', 'chkOsOutputScaling',
+        'lblOsFgEnabled', 'cmbOsFgEnabled', 'lblOsFgInput', 'cmbOsFgInput',
+        'lblOsFgOutput', 'cmbOsFgOutput', 'lblOsFgNvngx', 'cmbOsFgNvngx',
+        'chkOsFgAllowAsync', 'chkOsFgDrawUi', 'chkOsOptiFgHudFix', 'chkOsOptiFgDisableHudFix',
+        'lblOsFpsLimit', 'cmbOsFpsLimit', 'lblOsLowLatencyOut', 'cmbOsLowLatencyOut',
+        'lblOsForceReflex', 'cmbOsForceReflex', 'lblOsVsyncOverride', 'cmbOsVsyncOverride',
+        'lblOsVsyncInterval', 'cmbOsVsyncInterval', 'lblOsVkPresentMode', 'cmbOsVkPresentMode',
+        'chkOsUseFakenvapi',
+        'lblOsAniso', 'cmbOsAniso', 'lblOsMipmapBias', 'cmbOsMipmapBias',
+        'chkOsMipmapFixed', 'chkOsMipmapAll',
+        'lblOsSpoofDxgi', 'cmbOsSpoofDxgi',
+        'chkOsSpoofStreamline', 'chkOsSpoofHags', 'chkOsSpoofVulkan', 'chkOsUeIntelAtomics',
+        'chkOsHotSwap', 'chkOsLoadAsi', 'chkOsLoadReshade', 'chkOsLoadSpecialK',
+        'lblOsShortcut', 'cmbOsShortcutKey', 'lblOsFgShortcut', 'cmbOsFgShortcutKey',
+        'lblOsFpsShortcut', 'cmbOsFpsShortcutKey', 'lblOsFpsOverlayType', 'cmbOsFpsOverlayType',
+        'lblOsMenuScale', 'cmbOsMenuScale',
+        'chkOsOverlayMenu', 'chkOsShowFps', 'chkOsDisableSplash',
+        'chkOsFpsHorizontal', 'chkOsFpsShowRatio', 'chkOsLightTheme',
+        'btnOsApply', 'btnOsLoadExisting', 'lblOsPreview', 'txtOsPreview',
         'lblStep1Title', 'lblStep1Desc', 'txtGamePath', 'btnBrowseGame', 'btnScanGame',
         'lblStep2Title', 'bdStatusPill', 'lblGameStatusPill', 'txtDiscoveryBanner', 'lblTargetExe', 'cmbTargetExe',
         'lblStep3Title', 'lblComponent', 'cmbComponent', 'txtComponentHelp',
@@ -149,6 +184,7 @@ namespace DXVKManager.Native {
             'faudio'      { 'gui_comp_help_audio' }
             'dinputto8'   { 'gui_comp_help_input' }
             'xinput-plus' { 'gui_comp_help_input' }
+            'optiscaler'  { 'gui_comp_help_optiscaler' }
             default       { 'gui_comp_help_default' }
         }
         return (Get-CompatText -Key $key -Language $Lang)
@@ -181,7 +217,7 @@ namespace DXVKManager.Native {
             $pb.Visibility = [System.Windows.Visibility]::Collapsed
             $CtxObj.Controls['lblStatus'].Text = Get-CompatText -Key 'gui_status_ready'
         }
-        foreach ($btnName in @('btnScanGame', 'btnInstallLayer', 'btnQuickLaunch', 'btnUninstallLayer', 'btnRefreshCap', 'btnGenLauncher', 'btnPreviewEnv', 'btnLaunchGame', 'btnRunBench', 'btnCheckUpdates', 'btnOptApply')) {
+        foreach ($btnName in @('btnScanGame', 'btnInstallLayer', 'btnQuickLaunch', 'btnUninstallLayer', 'btnRefreshCap', 'btnGenLauncher', 'btnPreviewEnv', 'btnLaunchGame', 'btnRunBench', 'btnCheckUpdates', 'btnOptApply', 'btnOsApply', 'btnOsLoadExisting', 'btnOsQuickApply', 'btnOsQuickLoad')) {
             if ($CtxObj.Controls[$btnName]) {
                 $CtxObj.Controls[$btnName].IsEnabled = (-not $IsBusy)
             }
@@ -195,8 +231,9 @@ namespace DXVKManager.Native {
             Home     = @{ Panel = $c['pnlHome'];     Btn = $c['btnNavHome'] }
             Advanced = @{ Panel = $c['pnlAdvanced']; Btn = $c['btnNavAdvanced'] }
             Launcher = @{ Panel = $c['pnlLauncher']; Btn = $c['btnNavLauncher'] }
-            Optimize = @{ Panel = $c['pnlOptimize']; Btn = $c['btnNavOptimize'] }
-            System   = @{ Panel = $c['pnlSystem'];   Btn = $c['btnNavSystem'] }
+            Optimize   = @{ Panel = $c['pnlOptimize'];   Btn = $c['btnNavOptimize'] }
+            OptiScaler = @{ Panel = $c['pnlOptiScaler']; Btn = $c['btnNavOptiScaler'] }
+            System     = @{ Panel = $c['pnlSystem'];     Btn = $c['btnNavSystem'] }
         }
         foreach ($k in $pages.Keys) {
             $isActive = ($k -eq $PageName)
@@ -215,7 +252,101 @@ namespace DXVKManager.Native {
         $c['btnNavAdvanced'].Content = Get-CompatText -Key 'gui_nav_advanced' -Language $Lang
         $c['btnNavLauncher'].Content = Get-CompatText -Key 'gui_nav_launcher' -Language $Lang
         $c['btnNavOptimize'].Content = Get-CompatText -Key 'gui_nav_optimize' -Language $Lang
+        $c['btnNavOptiScaler'].Content = Get-CompatText -Key 'gui_nav_optiscaler' -Language $Lang
         $c['btnNavSystem'].Content = Get-CompatText -Key 'gui_nav_system' -Language $Lang
+        $c['lblOsTitle'].Text = Get-CompatText -Key 'gui_os_title' -Language $Lang
+        $c['lblOsSubtitle'].Text = Get-CompatText -Key 'gui_os_subtitle' -Language $Lang
+        $c['btnOsAutoDetect'].Content = Get-CompatText -Key 'gui_os_autodetect' -Language $Lang
+        $c['lblOsGameFolderLabel'].Text = Get-CompatText -Key 'gui_os_game_folder_label' -Language $Lang
+        if ([string]::IsNullOrWhiteSpace($c['txtGamePath'].Text)) {
+            $c['txtOsGameFolderDisplay'].Text = Get-CompatText -Key 'gui_os_game_none' -Language $Lang
+        }
+        $c['btnOsBrowseGame'].Content = Get-CompatText -Key 'gui_browse' -Language $Lang
+        $c['lblOsStep1Preset'].Text = Get-CompatText -Key 'gui_os_step1_preset' -Language $Lang
+        $c['lblOsStep2Monitor'].Text = Get-CompatText -Key 'gui_os_step2_monitor' -Language $Lang
+        $c['lblOsStep3Key'].Text = Get-CompatText -Key 'gui_os_step3_key' -Language $Lang
+        $c['btnOsHz0'].Content = Get-CompatText -Key 'gui_os_hz_unlocked' -Language $Lang
+        $c['btnOsKeyHome'].Content = Get-CompatText -Key 'gui_os_key_home' -Language $Lang
+        $c['btnOsKeyEnd'].Content = Get-CompatText -Key 'gui_os_key_end' -Language $Lang
+        $c['btnOsKeyInsert'].Content = Get-CompatText -Key 'gui_os_key_insert' -Language $Lang
+        $c['chkOsDxvkCombo'].Content = Get-CompatText -Key 'gui_os_dxvk_combo' -Language $Lang
+        $c['lblOsProxyLabel'].Text = Get-CompatText -Key 'gui_os_proxy_label' -Language $Lang
+        $c['btnOsQuickApply'].Content = Get-CompatText -Key 'gui_os_save_quick_btn' -Language $Lang
+        $c['btnOsQuickLoad'].Content = Get-CompatText -Key 'gui_os_load_existing_btn' -Language $Lang
+        $advVisible = ($c['pnlOsAdvancedWrap'].Visibility -eq [System.Windows.Visibility]::Visible)
+        $c['btnOsToggleAdvanced'].Content = Get-CompatText -Key $(if ($advVisible) { 'gui_os_adv_hide' } else { 'gui_os_adv_show' }) -Language $Lang
+        if ($CtxObj.OsHelpers -and $CtxObj.OsHelpers.Refresh) {
+            & $CtxObj.OsHelpers.Refresh $CtxObj
+        }
+        $c['lblOsIntelTitle'].Text = Get-CompatText -Key 'gui_os_intel_title' -Language $Lang
+        $c['lblOsIntelDesc'].Text = Get-CompatText -Key 'gui_os_intel_desc' -Language $Lang
+        $c['btnOsLoadIntel'].Content = Get-CompatText -Key 'gui_os_intel_btn' -Language $Lang
+        $c['lblOsAmdTitle'].Text = Get-CompatText -Key 'gui_os_amd_title' -Language $Lang
+        $c['lblOsAmdDesc'].Text = Get-CompatText -Key 'gui_os_amd_desc' -Language $Lang
+        $c['btnOsLoadAmd'].Content = Get-CompatText -Key 'gui_os_amd_btn' -Language $Lang
+        $c['lblOsNvidiaTitle'].Text = Get-CompatText -Key 'gui_os_nvidia_title' -Language $Lang
+        $c['lblOsNvidiaDesc'].Text = Get-CompatText -Key 'gui_os_nvidia_desc' -Language $Lang
+        $c['btnOsLoadNvidia'].Content = Get-CompatText -Key 'gui_os_nvidia_btn' -Language $Lang
+        $c['lblOsCustomTitle'].Text = Get-CompatText -Key 'gui_os_custom_title' -Language $Lang
+        $c['btnOsTabUpscaling'].Content = Get-CompatText -Key 'gui_os_tab_upscaling' -Language $Lang
+        $c['btnOsTabFrameGen'].Content = Get-CompatText -Key 'gui_os_tab_framegen' -Language $Lang
+        $c['btnOsTabLatency'].Content = Get-CompatText -Key 'gui_os_tab_latency' -Language $Lang
+        $c['btnOsTabTextures'].Content = Get-CompatText -Key 'gui_os_tab_textures' -Language $Lang
+        $c['btnOsTabCompat'].Content = Get-CompatText -Key 'gui_os_tab_compat' -Language $Lang
+        $c['btnOsTabMenu'].Content = Get-CompatText -Key 'gui_os_tab_menu' -Language $Lang
+        $c['lblOsAmdTier'].Text = Get-CompatText -Key 'gui_os_amd_tier' -Language $Lang
+        $c['lblOsDx12'].Text = Get-CompatText -Key 'gui_os_dx12' -Language $Lang
+        $c['lblOsDx11'].Text = Get-CompatText -Key 'gui_os_dx11' -Language $Lang
+        $c['lblOsVulkan'].Text = Get-CompatText -Key 'gui_os_vulkan' -Language $Lang
+        $c['lblOsSharpShader'].Text = Get-CompatText -Key 'gui_os_sharp_shader' -Language $Lang
+        $c['lblOsSharpStrength'].Text = Get-CompatText -Key 'gui_os_sharp_strength' -Language $Lang
+        $c['chkOsOverrideSharpness'].Content = Get-CompatText -Key 'gui_os_override_sharp' -Language $Lang
+        $c['chkOsCasEnabled'].Content = Get-CompatText -Key 'gui_os_cas_enabled' -Language $Lang
+        $c['chkOsOutputScaling'].Content = Get-CompatText -Key 'gui_os_output_scaling' -Language $Lang
+        $c['lblOsOutputMult'].Text = Get-CompatText -Key 'gui_os_output_mult' -Language $Lang
+        $c['lblOsDownscaler'].Text = Get-CompatText -Key 'gui_os_downscaler' -Language $Lang
+        $c['lblOsFgEnabled'].Text = Get-CompatText -Key 'gui_os_fg_enabled' -Language $Lang
+        $c['lblOsFgInput'].Text = Get-CompatText -Key 'gui_os_fg_input' -Language $Lang
+        $c['lblOsFgOutput'].Text = Get-CompatText -Key 'gui_os_fg_output' -Language $Lang
+        $c['lblOsFgNvngx'].Text = Get-CompatText -Key 'gui_os_fg_nvngx' -Language $Lang
+        $c['chkOsFgAllowAsync'].Content = Get-CompatText -Key 'gui_os_fg_async' -Language $Lang
+        $c['chkOsFgDrawUi'].Content = Get-CompatText -Key 'gui_os_fg_draw_ui' -Language $Lang
+        $c['chkOsOptiFgHudFix'].Content = Get-CompatText -Key 'gui_os_optifg_hudfix' -Language $Lang
+        $c['chkOsOptiFgDisableHudFix'].Content = Get-CompatText -Key 'gui_os_optifg_disable_hudfix' -Language $Lang
+        $c['lblOsFpsLimit'].Text = Get-CompatText -Key 'gui_os_fps_limit' -Language $Lang
+        $c['lblOsLowLatencyOut'].Text = Get-CompatText -Key 'gui_os_low_latency_out' -Language $Lang
+        $c['lblOsForceReflex'].Text = Get-CompatText -Key 'gui_os_force_reflex' -Language $Lang
+        $c['lblOsVsyncOverride'].Text = Get-CompatText -Key 'gui_os_vsync_override' -Language $Lang
+        $c['lblOsVsyncInterval'].Text = Get-CompatText -Key 'gui_os_vsync_interval' -Language $Lang
+        $c['lblOsVkPresentMode'].Text = Get-CompatText -Key 'gui_os_vk_present' -Language $Lang
+        $c['chkOsUseFakenvapi'].Content = Get-CompatText -Key 'gui_os_use_fakenvapi' -Language $Lang
+        $c['lblOsAniso'].Text = Get-CompatText -Key 'gui_os_aniso' -Language $Lang
+        $c['lblOsMipmapBias'].Text = Get-CompatText -Key 'gui_os_mipmap_bias' -Language $Lang
+        $c['chkOsMipmapFixed'].Content = Get-CompatText -Key 'gui_os_mipmap_fixed' -Language $Lang
+        $c['chkOsMipmapAll'].Content = Get-CompatText -Key 'gui_os_mipmap_all' -Language $Lang
+        $c['lblOsSpoofDxgi'].Text = Get-CompatText -Key 'gui_os_spoof_dxgi' -Language $Lang
+        $c['chkOsSpoofStreamline'].Content = Get-CompatText -Key 'gui_os_spoof_streamline' -Language $Lang
+        $c['chkOsSpoofHags'].Content = Get-CompatText -Key 'gui_os_spoof_hags' -Language $Lang
+        $c['chkOsSpoofVulkan'].Content = Get-CompatText -Key 'gui_os_spoof_vulkan' -Language $Lang
+        $c['chkOsUeIntelAtomics'].Content = Get-CompatText -Key 'gui_os_ue_intel_atomics' -Language $Lang
+        $c['chkOsHotSwap'].Content = Get-CompatText -Key 'gui_os_hot_swap' -Language $Lang
+        $c['chkOsLoadAsi'].Content = Get-CompatText -Key 'gui_os_load_asi' -Language $Lang
+        $c['chkOsLoadReshade'].Content = Get-CompatText -Key 'gui_os_load_reshade' -Language $Lang
+        $c['chkOsLoadSpecialK'].Content = Get-CompatText -Key 'gui_os_load_specialk' -Language $Lang
+        $c['lblOsShortcut'].Text = Get-CompatText -Key 'gui_os_shortcut' -Language $Lang
+        $c['lblOsFgShortcut'].Text = Get-CompatText -Key 'gui_os_fg_shortcut' -Language $Lang
+        $c['lblOsFpsShortcut'].Text = Get-CompatText -Key 'gui_os_fps_shortcut' -Language $Lang
+        $c['lblOsFpsOverlayType'].Text = Get-CompatText -Key 'gui_os_fps_type' -Language $Lang
+        $c['lblOsMenuScale'].Text = Get-CompatText -Key 'gui_os_menu_scale' -Language $Lang
+        $c['chkOsOverlayMenu'].Content = Get-CompatText -Key 'gui_os_overlay_menu' -Language $Lang
+        $c['chkOsShowFps'].Content = Get-CompatText -Key 'gui_os_show_fps' -Language $Lang
+        $c['chkOsDisableSplash'].Content = Get-CompatText -Key 'gui_os_disable_splash' -Language $Lang
+        $c['chkOsFpsHorizontal'].Content = Get-CompatText -Key 'gui_os_fps_horiz' -Language $Lang
+        $c['chkOsFpsShowRatio'].Content = Get-CompatText -Key 'gui_os_fps_ratio' -Language $Lang
+        $c['chkOsLightTheme'].Content = Get-CompatText -Key 'gui_os_light_theme' -Language $Lang
+        $c['lblOsPreview'].Text = Get-CompatText -Key 'gui_os_preview' -Language $Lang
+        $c['btnOsApply'].Content = Get-CompatText -Key 'gui_os_apply_btn' -Language $Lang
+        $c['btnOsLoadExisting'].Content = Get-CompatText -Key 'gui_os_load_existing_btn' -Language $Lang
         $c['lblOptTitle'].Text = Get-CompatText -Key 'gui_opt_title' -Language $Lang
         $c['lblOptSubtitle'].Text = Get-CompatText -Key 'gui_opt_subtitle' -Language $Lang
         $c['btnOptAutoDetect'].Content = Get-CompatText -Key 'gui_opt_autodetect' -Language $Lang
@@ -379,6 +510,31 @@ namespace DXVKManager.Native {
                     }
 
                     $st.Controls['dgSlots'].ItemsSource = @($data.Slots)
+
+                    # Combined DXVK + OptiScaler detection notice
+                    $topArch = if ($rows.Count -gt 0) { $rows[0].Architecture } else { '' }
+                    $hasDxvk = ($stackObj.Installed -and ($stackObj.Layers | Where-Object { $_.componentId -in @('dxvk', 'dxvk-legacy') }).Count -gt 0)
+                    if ($topArch -eq 'x32') {
+                        $st.Controls['txtOsComboNotice'].Text = Get-CompatText -Key 'gui_os_notice_x32'
+                        $st.Controls['txtOsComboNotice'].Visibility = [System.Windows.Visibility]::Visible
+                    }
+                    elseif ($topArch -eq 'x64' -and $hasDxvk) {
+                        $st.IsUpdatingOsUi = $true
+                        try {
+                            $st.Controls['chkOsDxvkCombo'].IsChecked = $true
+                            & $st.OsHelpers.SelectItem $st.Controls['cmbOsProxyDll'] 'winmm.dll'
+                        }
+                        finally {
+                            $st.IsUpdatingOsUi = $false
+                        }
+                        $st.Controls['txtOsComboNotice'].Text = Get-CompatText -Key 'gui_os_notice_dxvk_x64'
+                        $st.Controls['txtOsComboNotice'].Visibility = [System.Windows.Visibility]::Visible
+                        & $st.OsHelpers.Refresh $st
+                    }
+                    else {
+                        $st.Controls['txtOsComboNotice'].Visibility = [System.Windows.Visibility]::Collapsed
+                    }
+
                     & $st.WriteLog $st ("Scan finished: {0} candidate(s), Mode={1}" -f $rows.Count, $disc.Mode) $false
                 }
             }
@@ -403,6 +559,8 @@ namespace DXVKManager.Native {
         HasScannedGame = $false
         CandidateRows  = @()
         LastCapability = $null
+        ActiveOsVendor = 'AMD'
+        IsUpdatingOsUi = $false
         SetBusy        = $setBusy
         WriteLog       = $writeGuiLog
         ApplyLanguage  = $applyLanguage
@@ -418,6 +576,7 @@ namespace DXVKManager.Native {
             LightText     = $brushConverter.ConvertFromString('#CBD5E1')
             PillSuccessBg = $brushConverter.ConvertFromString('#059669')
             PillIdleBg    = $brushConverter.ConvertFromString('#232938')
+            SubTabIdleBg  = $brushConverter.ConvertFromString('#1E2433')
         }
     }
 
@@ -436,6 +595,8 @@ namespace DXVKManager.Native {
     $controls['btnNavLauncher'].Add_Click({ param($EventSender); & $EventSender.Tag.SwitchPage $EventSender.Tag 'Launcher' })
     $controls['btnNavOptimize'].Tag = $ctx
     $controls['btnNavOptimize'].Add_Click({ param($EventSender); & $EventSender.Tag.SwitchPage $EventSender.Tag 'Optimize' })
+    $controls['btnNavOptiScaler'].Tag = $ctx
+    $controls['btnNavOptiScaler'].Add_Click({ param($EventSender); & $EventSender.Tag.SwitchPage $EventSender.Tag 'OptiScaler' })
     $controls['btnNavSystem'].Tag = $ctx
     $controls['btnNavSystem'].Add_Click({ param($EventSender); & $EventSender.Tag.SwitchPage $EventSender.Tag 'System' })
 
@@ -463,7 +624,7 @@ namespace DXVKManager.Native {
     $refreshOptPreview = {
         param($CtxObj)
         $settings = & $buildOptSettings $CtxObj
-        $lines = @('# Preview - dxvk.conf (DXVKManager v0.0.2)')
+        $lines = @('# Preview - dxvk.conf (DXVKManager v0.0.3)')
         foreach ($k in $settings.Keys) {
             $lines += ("{0} = {1}" -f $k, $settings[$k])
         }
@@ -556,6 +717,775 @@ namespace DXVKManager.Native {
             & $c.WriteLog $c ("[ERROR] Failed to apply dxvk.conf: {0}" -f $_.Exception.Message) $true
         }
     })
+
+    # OptiScaler (Intel XeSS / AMD FSR / NVIDIA DLSS) helpers & handlers
+    $switchOsTab = {
+        param($CtxObj, [string]$TabName)
+        $c = $CtxObj.Controls
+        $tabs = @{
+            Upscaling = @{ Panel = $c['pnlOsTabUpscaling']; Btn = $c['btnOsTabUpscaling'] }
+            FrameGen  = @{ Panel = $c['pnlOsTabFrameGen'];  Btn = $c['btnOsTabFrameGen'] }
+            Latency   = @{ Panel = $c['pnlOsTabLatency'];   Btn = $c['btnOsTabLatency'] }
+            Textures  = @{ Panel = $c['pnlOsTabTextures'];  Btn = $c['btnOsTabTextures'] }
+            Compat    = @{ Panel = $c['pnlOsTabCompat'];    Btn = $c['btnOsTabCompat'] }
+            Menu      = @{ Panel = $c['pnlOsTabMenu'];      Btn = $c['btnOsTabMenu'] }
+        }
+        foreach ($k in $tabs.Keys) {
+            $active = ($k -eq $TabName)
+            $tabs[$k].Panel.Visibility = if ($active) { [System.Windows.Visibility]::Visible } else { [System.Windows.Visibility]::Collapsed }
+            $tabs[$k].Btn.Background = if ($active) { $CtxObj.Brushes.NavActiveBg } else { $CtxObj.Brushes.SubTabIdleBg }
+            $tabs[$k].Btn.Foreground = if ($active) { $CtxObj.Brushes.White } else { $CtxObj.Brushes.Muted }
+        }
+    }
+
+    & $switchOsTab $ctx 'Upscaling'
+    foreach ($tabPair in @(
+        @{ Btn = 'btnOsTabUpscaling'; Tab = 'Upscaling' },
+        @{ Btn = 'btnOsTabFrameGen';  Tab = 'FrameGen' },
+        @{ Btn = 'btnOsTabLatency';   Tab = 'Latency' },
+        @{ Btn = 'btnOsTabTextures';  Tab = 'Textures' },
+        @{ Btn = 'btnOsTabCompat';    Tab = 'Compat' },
+        @{ Btn = 'btnOsTabMenu';      Tab = 'Menu' }
+    )) {
+        $controls[$tabPair.Btn].Tag = @{ Ctx = $ctx; Switch = $switchOsTab; Tab = $tabPair.Tab }
+        $controls[$tabPair.Btn].Add_Click({ param($EventSender); & $EventSender.Tag.Switch $EventSender.Tag.Ctx $EventSender.Tag.Tab })
+    }
+
+    $selectComboByTagOrContent = {
+        param($Combo, [string]$Value)
+        if (-not $Combo -or [string]::IsNullOrWhiteSpace($Value)) { return }
+        for ($i = 0; $i -lt $Combo.Items.Count; $i++) {
+            $item = $Combo.Items[$i]
+            $tagVal = if ($item.Tag) { [string]$item.Tag } else { '' }
+            $cntVal = if ($item.Content) { [string]$item.Content } else { [string]$item }
+            if ($tagVal -ieq $Value -or $cntVal -ieq $Value) {
+                $Combo.SelectedIndex = $i
+                return
+            }
+        }
+    }
+
+    $getComboVal = {
+        param($Combo, [string]$DefaultVal = 'auto')
+        if (-not $Combo -or -not $Combo.SelectedItem) { return $DefaultVal }
+        if ($Combo.SelectedItem.Tag) { return [string]$Combo.SelectedItem.Tag }
+        if ($Combo.SelectedItem.Content) { return [string]$Combo.SelectedItem.Content }
+        return [string]$Combo.SelectedItem
+    }
+
+    $setOsOption = {
+        param($Sections, $Flat, [string]$Sec, [string]$Key, [string]$Val)
+        if (-not $Sections.Contains($Sec)) {
+            $Sections[$Sec] = [ordered]@{}
+        }
+        $Sections[$Sec][$Key] = $Val
+        $Flat[("{0}.{1}" -f $Sec, $Key)] = $Val
+    }
+
+    $buildOsSettings = {
+        param($CtxObj)
+        $h = $CtxObj.OsHelpers
+        $ctrl = $CtxObj.Controls
+        $shortcut = & $h.GetVal $ctrl['cmbOsShortcutKey'] '0x24'
+        $amdTier = & $h.GetVal $ctrl['cmbOsAmdTier'] 'Auto'
+
+        $tierArg = if ($CtxObj.ActiveOsVendor -eq 'AMD') { $amdTier } else { '' }
+        $prof = Get-OptiScalerVendorProfile `
+            -Vendor $CtxObj.ActiveOsVendor `
+            -TierOverride $tierArg `
+            -ShortcutKey $shortcut `
+            -OverlayMenu ([bool]$ctrl['chkOsOverlayMenu'].IsChecked) `
+            -ShowFps ([bool]$ctrl['chkOsShowFps'].IsChecked) `
+            -DisableSplash ([bool]$ctrl['chkOsDisableSplash'].IsChecked)
+
+        $secs = $prof.Sections
+        $flat = $prof.FlatSettings
+
+        & $h.SetOpt $secs $flat 'Upscalers' 'Dx12Upscaler' (& $h.GetVal $ctrl['cmbOsDx12'] 'auto')
+        & $h.SetOpt $secs $flat 'Upscalers' 'Dx11Upscaler' (& $h.GetVal $ctrl['cmbOsDx11'] 'auto')
+        & $h.SetOpt $secs $flat 'Upscalers' 'VulkanUpscaler' (& $h.GetVal $ctrl['cmbOsVulkan'] 'auto')
+
+        # Upscaling extras (Sharpness / CAS / OutputScaling)
+        $sharpShader = & $h.GetVal $ctrl['cmbOsSharpShader'] 'auto'
+        $sharpVal = & $h.GetVal $ctrl['cmbOsSharpStrength'] 'auto'
+        if ($sharpShader -ne 'auto') { & $h.SetOpt $secs $flat 'Sharpness' 'Shader' $sharpShader }
+        if ($sharpVal -ne 'auto') { & $h.SetOpt $secs $flat 'Sharpness' 'Sharpness' $sharpVal }
+        if ($ctrl['chkOsOverrideSharpness'].IsChecked) { & $h.SetOpt $secs $flat 'Sharpness' 'OverrideSharpness' 'true' }
+        if ($ctrl['chkOsCasEnabled'].IsChecked) { & $h.SetOpt $secs $flat 'CAS' 'Enabled' 'true' }
+        if ($ctrl['chkOsOutputScaling'].IsChecked) { & $h.SetOpt $secs $flat 'OutputScaling' 'Enabled' 'true' }
+        $outMult = & $h.GetVal $ctrl['cmbOsOutputMult'] 'auto'
+        $outDown = & $h.GetVal $ctrl['cmbOsDownscaler'] 'auto'
+        if ($outMult -ne 'auto') { & $h.SetOpt $secs $flat 'OutputScaling' 'Multiplier' $outMult }
+        if ($outDown -ne 'auto') { & $h.SetOpt $secs $flat 'OutputScaling' 'Downscaler' $outDown }
+
+        # Frame Gen
+        $fgEn = & $h.GetVal $ctrl['cmbOsFgEnabled'] 'auto'
+        $fgIn = & $h.GetVal $ctrl['cmbOsFgInput'] 'auto'
+        $fgOut = & $h.GetVal $ctrl['cmbOsFgOutput'] 'auto'
+        $fgNv = & $h.GetVal $ctrl['cmbOsFgNvngx'] 'auto'
+        if ($fgEn -ne 'auto') { & $h.SetOpt $secs $flat 'FrameGen' 'Enabled' $fgEn }
+        if ($fgIn -ne 'auto') { & $h.SetOpt $secs $flat 'FrameGen' 'FGInput' $fgIn }
+        if ($fgOut -ne 'auto') { & $h.SetOpt $secs $flat 'FrameGen' 'FGOutput' $fgOut }
+        if ($fgNv -ne 'auto') { & $h.SetOpt $secs $flat 'FrameGen' 'FGNvngxReplacement' $fgNv }
+        if ($ctrl['chkOsFgAllowAsync'].IsChecked) { & $h.SetOpt $secs $flat 'FSRFG' 'AllowAsync' 'true' }
+        if ($ctrl['chkOsFgDrawUi'].IsChecked) { & $h.SetOpt $secs $flat 'FrameGen' 'DrawUIOverFG' 'true' }
+        if ($ctrl['chkOsOptiFgHudFix'].IsChecked) { & $h.SetOpt $secs $flat 'OptiFG' 'HUDFix' 'true' }
+        if ($ctrl['chkOsOptiFgDisableHudFix'].IsChecked) { & $h.SetOpt $secs $flat 'OptiFG' 'DisableHUDFix' 'true' }
+
+        # Latency & Framerate
+        $fpsLim = & $h.GetVal $ctrl['cmbOsFpsLimit'] 'auto'
+        $llOut = & $h.GetVal $ctrl['cmbOsLowLatencyOut'] 'auto'
+        $fReflex = & $h.GetVal $ctrl['cmbOsForceReflex'] 'auto'
+        $vsOv = & $h.GetVal $ctrl['cmbOsVsyncOverride'] 'auto'
+        $vsInt = & $h.GetVal $ctrl['cmbOsVsyncInterval'] 'auto'
+        $vkPres = & $h.GetVal $ctrl['cmbOsVkPresentMode'] 'auto'
+        if ($fpsLim -ne 'auto') { & $h.SetOpt $secs $flat 'Framerate' 'FramerateLimit' $fpsLim }
+        & $h.SetOpt $secs $flat 'fakenvapi' 'UseFakenvapi' $(if ($ctrl['chkOsUseFakenvapi'].IsChecked) { 'true' } else { 'false' })
+        if ($llOut -ne 'auto') { & $h.SetOpt $secs $flat 'fakenvapi' 'LowLatencyOutput' $llOut }
+        if ($fReflex -ne 'auto') { & $h.SetOpt $secs $flat 'fakenvapi' 'ForceReflex' $fReflex }
+        if ($vsOv -ne 'auto') { & $h.SetOpt $secs $flat 'V-Sync' 'OverrideVsync' $vsOv }
+        if ($vsInt -ne 'auto') { & $h.SetOpt $secs $flat 'V-Sync' 'SyncInterval' $vsInt }
+        if ($vkPres -ne 'auto') { & $h.SetOpt $secs $flat 'V-Sync' 'VulkanPresentMode' $vkPres }
+
+        # Textures
+        $aniso = & $h.GetVal $ctrl['cmbOsAniso'] 'auto'
+        $mip = & $h.GetVal $ctrl['cmbOsMipmapBias'] 'auto'
+        if ($aniso -ne 'auto') { & $h.SetOpt $secs $flat 'Anisotropy' 'AnisotropyOverride' $aniso }
+        if ($mip -ne 'auto') { & $h.SetOpt $secs $flat 'Mipmap' 'MipmapBiasOverride' $mip }
+        if ($ctrl['chkOsMipmapFixed'].IsChecked) { & $h.SetOpt $secs $flat 'Mipmap' 'MipmapBiasFixedOverride' 'true' }
+        if ($ctrl['chkOsMipmapAll'].IsChecked) { & $h.SetOpt $secs $flat 'Mipmap' 'MipmapBiasOverrideAll' 'true' }
+
+        # Compatibility (Spoofing / Inputs / Plugins)
+        $spDxgi = & $h.GetVal $ctrl['cmbOsSpoofDxgi'] 'auto'
+        if ($spDxgi -ne 'auto') { & $h.SetOpt $secs $flat 'Spoofing' 'Dxgi' $spDxgi }
+        if ($ctrl['chkOsSpoofStreamline'].IsChecked) { & $h.SetOpt $secs $flat 'Spoofing' 'StreamlineSpoofing' 'true' }
+        if ($ctrl['chkOsSpoofHags'].IsChecked) { & $h.SetOpt $secs $flat 'Spoofing' 'SpoofHAGS' 'true' }
+        if ($ctrl['chkOsSpoofVulkan'].IsChecked) { & $h.SetOpt $secs $flat 'Spoofing' 'Vulkan' 'true' }
+        if ($ctrl['chkOsUeIntelAtomics'].IsChecked) { & $h.SetOpt $secs $flat 'Spoofing' 'UEIntelAtomics' 'true' }
+        if ($ctrl['chkOsHotSwap'].IsChecked) { & $h.SetOpt $secs $flat 'Inputs' 'EnableHotSwapping' 'true' }
+        if ($ctrl['chkOsLoadAsi'].IsChecked) { & $h.SetOpt $secs $flat 'Plugins' 'LoadAsiPlugins' 'true' }
+        if ($ctrl['chkOsLoadReshade'].IsChecked) { & $h.SetOpt $secs $flat 'Plugins' 'LoadReshade' 'true' }
+        if ($ctrl['chkOsLoadSpecialK'].IsChecked) { & $h.SetOpt $secs $flat 'Plugins' 'LoadSpecialK' 'true' }
+
+        # Menu & Keybinds
+        $fgKey = & $h.GetVal $ctrl['cmbOsFgShortcutKey'] 'auto'
+        $fpsKey = & $h.GetVal $ctrl['cmbOsFpsShortcutKey'] 'auto'
+        $fpsType = & $h.GetVal $ctrl['cmbOsFpsOverlayType'] 'auto'
+        $mScale = & $h.GetVal $ctrl['cmbOsMenuScale'] 'auto'
+        if ($fgKey -ne 'auto') { & $h.SetOpt $secs $flat 'Menu' 'FGShortcutKey' $fgKey }
+        if ($fpsKey -ne 'auto') { & $h.SetOpt $secs $flat 'Menu' 'FpsShortcutKey' $fpsKey }
+        if ($fpsType -ne 'auto') { & $h.SetOpt $secs $flat 'Menu' 'FpsOverlayType' $fpsType }
+        if ($mScale -ne 'auto') { & $h.SetOpt $secs $flat 'Menu' 'Scale' $mScale }
+        if ($ctrl['chkOsFpsHorizontal'].IsChecked) { & $h.SetOpt $secs $flat 'Menu' 'FpsOverlayHorizontal' 'true' }
+        if ($ctrl['chkOsFpsShowRatio'].IsChecked) { & $h.SetOpt $secs $flat 'Menu' 'FpsOverlayShowRatio' 'true' }
+        if ($ctrl['chkOsLightTheme'].IsChecked) { & $h.SetOpt $secs $flat 'Menu' 'LightTheme' 'true' }
+
+        if ($ctrl['chkOsDxvkCombo'].IsChecked) {
+            $hasDxvkCap = $false
+            $gpText = $ctrl['txtGamePath'].Text
+            if (-not [string]::IsNullOrWhiteSpace($gpText)) {
+                $selIdx = $ctrl['cmbTargetExe'].SelectedIndex
+                $tDir = if ($selIdx -ge 0 -and $selIdx -lt $CtxObj.CandidateRows.Count) { $CtxObj.CandidateRows[$selIdx].TargetDir } else { $gpText }
+                $dxvkConf = Join-Path -Path $tDir -ChildPath 'dxvk.conf'
+                if (Test-Path -LiteralPath $dxvkConf -PathType Leaf) {
+                    $dxvkRaw = [System.IO.File]::ReadAllText($dxvkConf)
+                    if ($dxvkRaw -match 'dxvk\.maxFrameRate\s*=\s*([1-9]\d*)') {
+                        $hasDxvkCap = $true
+                    }
+                }
+            }
+            $sanitized = ConvertTo-OptiScalerDxvkConfig -Sections $secs -Vendor $CtxObj.ActiveOsVendor -Tier $tierArg -HasDxvkFpsCap $hasDxvkCap
+            $secs = $sanitized.Sections
+            $flat = $sanitized.FlatSettings
+        }
+
+        return [PSCustomObject]@{
+            Sections     = $secs
+            FlatSettings = $flat
+        }
+    }
+
+    $syncHzPills = {
+        param($CtxObj)
+        $h = $CtxObj.OsHelpers
+        $c = $CtxObj.Controls
+        $hz = & $h.GetVal $c['cmbOsMonitorHz'] '0'
+        foreach ($hzVal in @('0', '60', '75', '90', '100', '120', '144', '165')) {
+            $btn = $c[('btnOsHz' + $hzVal)]
+            if ($btn) {
+                $active = ($hzVal -eq $hz)
+                $btn.Background = if ($active) { $CtxObj.Brushes.NavActiveBg } else { $CtxObj.Brushes.SubTabIdleBg }
+                $btn.Foreground = if ($active) { $CtxObj.Brushes.White } else { $CtxObj.Brushes.LightText }
+            }
+        }
+    }
+
+    $syncKeyPills = {
+        param($CtxObj)
+        $h = $CtxObj.OsHelpers
+        $c = $CtxObj.Controls
+        $keyVal = & $h.GetVal $c['cmbOsShortcutKey'] '0x24'
+        $map = @{
+            'btnOsKeyHome'   = '0x24'
+            'btnOsKeyEnd'    = '0x23'
+            'btnOsKeyInsert' = '0x2D'
+        }
+        foreach ($bn in $map.Keys) {
+            $btn = $c[$bn]
+            if ($btn) {
+                $active = ($map[$bn] -ieq $keyVal)
+                $btn.Background = if ($active) { $CtxObj.Brushes.NavActiveBg } else { $CtxObj.Brushes.SubTabIdleBg }
+                $btn.Foreground = if ($active) { $CtxObj.Brushes.White } else { $CtxObj.Brushes.LightText }
+            }
+        }
+    }
+
+    $refreshOsPreview = {
+        param($CtxObj)
+        $h = $CtxObj.OsHelpers
+        $c = $CtxObj.Controls
+        $res = & $h.Build $CtxObj
+        $c['txtOsPreview'].Text = Merge-OptiScalerIniContent -ExistingContent '' -Sections $res.Sections
+        & $h.SyncHzPills $CtxObj
+        & $h.SyncKeyPills $CtxObj
+
+        $presetId = & $h.GetVal $c['cmbOsRecommendedPreset'] ''
+        $lang = Get-CompatLanguage
+        if ($presetId) {
+            try {
+                $pObj = Get-OptiScalerRecommendedPreset -PresetId $presetId
+                $c['txtOsPresetHint'].Text = if ($lang -eq 'pt-br') { $pObj.DescriptionPt } else { $pObj.DescriptionEn }
+            }
+            catch {
+                $c['txtOsPresetHint'].Text = ''
+            }
+        }
+
+        $hzVal = & $h.GetVal $c['cmbOsMonitorHz'] '0'
+        $fpsV = & $h.GetVal $c['cmbOsFpsLimit'] 'auto'
+        $hzLabel = if ($hzVal -eq '0') {
+            Get-CompatText -Key 'gui_os_hz_unlocked' -Language $lang
+        }
+        elseif ($fpsV -ne 'auto') {
+            "{0} Hz (FPS Cap: {1})" -f $hzVal, $fpsV
+        }
+        else {
+            "{0} Hz" -f $hzVal
+        }
+
+        $keyRaw = & $h.GetVal $c['cmbOsShortcutKey'] '0x24'
+        $keyLabel = switch -Regex ($keyRaw) {
+            '^0x24$' { 'Home (0x24)' }
+            '^0x23$' { 'End (0x23)' }
+            '^0x2D$' { 'Insert (0x2D)' }
+            default  { $keyRaw }
+        }
+
+        $fgEnV = if ($res.Sections.Contains('FrameGen') -and $res.Sections['FrameGen'].Contains('Enabled')) { [string]$res.Sections['FrameGen']['Enabled'] } else { & $h.GetVal $c['cmbOsFgEnabled'] 'auto' }
+        $fgOutV = if ($res.Sections.Contains('FrameGen') -and $res.Sections['FrameGen'].Contains('FGOutput')) { [string]$res.Sections['FrameGen']['FGOutput'] } else { & $h.GetVal $c['cmbOsFgOutput'] 'auto' }
+        $dx12v = if ($res.Sections.Contains('Upscalers') -and $res.Sections['Upscalers'].Contains('Dx12Upscaler')) { [string]$res.Sections['Upscalers']['Dx12Upscaler'] } else { & $h.GetVal $c['cmbOsDx12'] 'auto' }
+        $dx11v = if ($res.Sections.Contains('Upscalers') -and $res.Sections['Upscalers'].Contains('Dx11Upscaler')) { [string]$res.Sections['Upscalers']['Dx11Upscaler'] } else { & $h.GetVal $c['cmbOsDx11'] 'auto' }
+        $modeLabel = if ($c['chkOsDxvkCombo'].IsChecked) {
+            $proxyDll = & $h.GetVal $c['cmbOsProxyDll'] 'winmm.dll'
+            "{0} + DX11={1} [DXVK+OptiScaler via {2}]" -f $CtxObj.ActiveOsVendor, $dx11v, $proxyDll
+        }
+        elseif ($fgEnV -eq 'true') {
+            "{0} + DX12={1} + FG={2}" -f $CtxObj.ActiveOsVendor, $dx12v, $fgOutV
+        }
+        else {
+            "{0} + DX12={1} (No FG)" -f $CtxObj.ActiveOsVendor, $dx12v
+        }
+        $c['txtOsQuickSummary'].Text = Get-CompatText -Key 'gui_os_summary_fmt' -FormatArgs @($modeLabel, $hzLabel, $keyLabel) -Language $lang
+    }
+
+    # Populate Recommended GPU Presets
+    foreach ($recPreset in (Get-OptiScalerRecommendedPreset)) {
+        $pItem = New-Object System.Windows.Controls.ComboBoxItem
+        $pItem.Content = $recPreset.Name
+        $pItem.Tag = $recPreset.Id
+        [void]$controls['cmbOsRecommendedPreset'].Items.Add($pItem)
+    }
+    if ($controls['cmbOsRecommendedPreset'].Items.Count -gt 0) {
+        $controls['cmbOsRecommendedPreset'].SelectedIndex = 0
+    }
+
+    $applyOsPreset = {
+        param($CtxObj, [switch]$LogChange)
+        $h = $CtxObj.OsHelpers
+        $ctrl = $CtxObj.Controls
+        $presetId = & $h.GetVal $ctrl['cmbOsRecommendedPreset'] ''
+        if ([string]::IsNullOrWhiteSpace($presetId)) { return }
+        $hz = 0
+        [void][int]::TryParse((& $h.GetVal $ctrl['cmbOsMonitorHz'] '0'), [ref]$hz)
+        $shortcut = & $h.GetVal $ctrl['cmbOsShortcutKey'] '0x24'
+
+        $preset = Get-OptiScalerRecommendedPreset -PresetId $presetId -MonitorHz $hz -ShortcutKey $shortcut
+        $CtxObj.IsUpdatingOsUi = $true
+        try {
+            $CtxObj.ActiveOsVendor = $preset.Vendor
+            if ($preset.Vendor -eq 'AMD') {
+                $uiTier = if ($preset.Tier -eq 'RDNA1') { 'GCN' } else { $preset.Tier }
+                & $h.SelectItem $ctrl['cmbOsAmdTier'] $uiTier
+            }
+            $secs = $preset.Sections
+            & $h.SelectItem $ctrl['cmbOsDx12'] $secs['Upscalers']['Dx12Upscaler']
+            & $h.SelectItem $ctrl['cmbOsDx11'] $secs['Upscalers']['Dx11Upscaler']
+            & $h.SelectItem $ctrl['cmbOsVulkan'] $secs['Upscalers']['VulkanUpscaler']
+
+            if ($secs.Contains('FrameGen')) {
+                & $h.SelectItem $ctrl['cmbOsFgEnabled'] $(if ($secs['FrameGen'].Contains('Enabled')) { $secs['FrameGen']['Enabled'] } else { 'auto' })
+                & $h.SelectItem $ctrl['cmbOsFgInput'] $(if ($secs['FrameGen'].Contains('FGInput')) { $secs['FrameGen']['FGInput'] } else { 'auto' })
+                & $h.SelectItem $ctrl['cmbOsFgOutput'] $(if ($secs['FrameGen'].Contains('FGOutput')) { $secs['FrameGen']['FGOutput'] } else { 'auto' })
+                $ctrl['chkOsFgDrawUi'].IsChecked = ($secs['FrameGen']['DrawUIOverFG'] -eq 'true')
+            }
+            else {
+                & $h.SelectItem $ctrl['cmbOsFgEnabled'] 'auto'
+                & $h.SelectItem $ctrl['cmbOsFgInput'] 'auto'
+                & $h.SelectItem $ctrl['cmbOsFgOutput'] 'auto'
+                $ctrl['chkOsFgDrawUi'].IsChecked = $false
+            }
+            $ctrl['chkOsFgAllowAsync'].IsChecked = ($secs.Contains('FSRFG') -and $secs['FSRFG']['AllowAsync'] -eq 'true')
+            $ctrl['chkOsOptiFgHudFix'].IsChecked = ($secs.Contains('OptiFG') -and $secs['OptiFG']['HUDFix'] -eq 'true')
+            $ctrl['chkOsOptiFgDisableHudFix'].IsChecked = ($secs.Contains('OptiFG') -and $secs['OptiFG']['DisableHUDFix'] -eq 'true')
+
+            if ($secs.Contains('Framerate') -and $secs['Framerate'].Contains('FramerateLimit')) {
+                & $h.SelectItem $ctrl['cmbOsFpsLimit'] $secs['Framerate']['FramerateLimit']
+            }
+            else {
+                & $h.SelectItem $ctrl['cmbOsFpsLimit'] 'auto'
+            }
+
+            $ctrl['chkOsUseFakenvapi'].IsChecked = ($secs.Contains('fakenvapi') -and $secs['fakenvapi']['UseFakenvapi'] -eq 'true')
+            & $h.SelectItem $ctrl['cmbOsLowLatencyOut'] $(if ($secs.Contains('fakenvapi') -and $secs['fakenvapi'].Contains('LowLatencyOutput')) { $secs['fakenvapi']['LowLatencyOutput'] } else { 'auto' })
+            $ctrl['chkOsUeIntelAtomics'].IsChecked = ($secs.Contains('Spoofing') -and $secs['Spoofing']['UEIntelAtomics'] -eq 'true')
+            & $h.SelectItem $ctrl['cmbOsSpoofDxgi'] $(if ($secs.Contains('Spoofing') -and $secs['Spoofing'].Contains('Dxgi')) { $secs['Spoofing']['Dxgi'] } else { 'auto' })
+            if ($presetId -eq 'dxvk-optiscaler-combo') {
+                $ctrl['chkOsDxvkCombo'].IsChecked = $true
+                & $h.SelectItem $ctrl['cmbOsProxyDll'] 'winmm.dll'
+            }
+        }
+        finally {
+            $CtxObj.IsUpdatingOsUi = $false
+        }
+        & $h.Refresh $CtxObj
+        if ($LogChange) {
+            & $CtxObj.WriteLog $CtxObj ("[OPTISCALER] Applied preset '{0}' ({1})." -f $preset.Name, $preset.MonitorTarget.Summary) $false
+        }
+    }
+
+    $selectOsGameFolder = {
+        param($CtxObj)
+        $dlg = New-Object System.Windows.Forms.FolderBrowserDialog
+        $dlg.Description = 'Select Game Root Folder (where OptiScaler.ini will be saved)'
+        if (-not [string]::IsNullOrWhiteSpace($CtxObj.Controls['txtGamePath'].Text) -and (Test-Path -LiteralPath $CtxObj.Controls['txtGamePath'].Text)) {
+            $dlg.SelectedPath = $CtxObj.Controls['txtGamePath'].Text
+        }
+        $hwnd = (New-Object System.Windows.Interop.WindowInteropHelper($CtxObj.Window)).Handle
+        $owner = New-Object DXVKManager.Native.Win32WindowOwner($hwnd)
+        if ($dlg.ShowDialog($owner) -eq [System.Windows.Forms.DialogResult]::OK) {
+            $CtxObj.Controls['txtGamePath'].Text = $dlg.SelectedPath
+            return $true
+        }
+        return $false
+    }
+
+    $controls['txtGamePath'].Tag = $ctx
+    $controls['txtGamePath'].Add_TextChanged({
+        param($EventSender)
+        $c = $EventSender.Tag
+        if (-not $c) { return }
+        if ([string]::IsNullOrWhiteSpace($EventSender.Text)) {
+            $c.Controls['txtOsGameFolderDisplay'].Text = Get-CompatText -Key 'gui_os_game_none'
+        }
+        else {
+            $c.Controls['txtOsGameFolderDisplay'].Text = $EventSender.Text
+        }
+    })
+    if (-not [string]::IsNullOrWhiteSpace($controls['txtGamePath'].Text)) {
+        $controls['txtOsGameFolderDisplay'].Text = $controls['txtGamePath'].Text
+    }
+
+    $controls['btnOsBrowseGame'].Tag = $ctx
+    $controls['btnOsBrowseGame'].Add_Click({
+        param($EventSender)
+        $c = $EventSender.Tag
+        if (& $c.OsHelpers.SelectFolder $c) {
+            & $c.RunScan $c
+        }
+    })
+
+    $controls['btnOsToggleAdvanced'].Tag = $ctx
+    $controls['btnOsToggleAdvanced'].Add_Click({
+        param($EventSender)
+        $c = $EventSender.Tag
+        $wrap = $c.Controls['pnlOsAdvancedWrap']
+        if ($wrap.Visibility -eq [System.Windows.Visibility]::Visible) {
+            $wrap.Visibility = [System.Windows.Visibility]::Collapsed
+            $EventSender.Content = Get-CompatText -Key 'gui_os_adv_show'
+        }
+        else {
+            $wrap.Visibility = [System.Windows.Visibility]::Visible
+            $EventSender.Content = Get-CompatText -Key 'gui_os_adv_hide'
+        }
+    })
+
+    foreach ($hzVal in @('0', '60', '75', '90', '100', '120', '144', '165')) {
+        $controls[('btnOsHz' + $hzVal)].Tag = @{ Ctx = $ctx; Hz = $hzVal }
+        $controls[('btnOsHz' + $hzVal)].Add_Click({
+            param($EventSender)
+            $c = $EventSender.Tag.Ctx
+            & $c.OsHelpers.SelectItem $c.Controls['cmbOsMonitorHz'] $EventSender.Tag.Hz
+        })
+    }
+
+    foreach ($kp in @(
+        @{ Btn = 'btnOsKeyHome';   Val = '0x24' },
+        @{ Btn = 'btnOsKeyEnd';    Val = '0x23' },
+        @{ Btn = 'btnOsKeyInsert'; Val = '0x2D' }
+    )) {
+        $controls[$kp.Btn].Tag = @{ Ctx = $ctx; Key = $kp.Val }
+        $controls[$kp.Btn].Add_Click({
+            param($EventSender)
+            $c = $EventSender.Tag.Ctx
+            & $c.OsHelpers.SelectItem $c.Controls['cmbOsShortcutKey'] $EventSender.Tag.Key
+        })
+    }
+
+    $controls['cmbOsRecommendedPreset'].Tag = @{ Ctx = $ctx; Apply = $applyOsPreset }
+    $controls['cmbOsRecommendedPreset'].Add_SelectionChanged({
+        param($EventSender)
+        if (-not $EventSender.Tag.Ctx.IsUpdatingOsUi) {
+            & $EventSender.Tag.Apply $EventSender.Tag.Ctx
+        }
+    })
+
+    $controls['chkOsDxvkCombo'].Tag = $ctx
+    $controls['chkOsDxvkCombo'].Add_Checked({
+        param($EventSender)
+        $c = $EventSender.Tag
+        if ($c.IsUpdatingOsUi) { return }
+        $c.IsUpdatingOsUi = $true
+        try { & $c.OsHelpers.SelectItem $c.Controls['cmbOsProxyDll'] 'winmm.dll' } finally { $c.IsUpdatingOsUi = $false }
+        & $c.OsHelpers.Refresh $c
+    })
+    $controls['chkOsDxvkCombo'].Add_Unchecked({
+        param($EventSender)
+        $c = $EventSender.Tag
+        if ($c.IsUpdatingOsUi) { return }
+        $c.IsUpdatingOsUi = $true
+        try { & $c.OsHelpers.SelectItem $c.Controls['cmbOsProxyDll'] 'auto' } finally { $c.IsUpdatingOsUi = $false }
+        & $c.OsHelpers.Refresh $c
+    })
+    $controls['cmbOsProxyDll'].Tag = $ctx
+    $controls['cmbOsProxyDll'].Add_SelectionChanged({
+        param($EventSender)
+        $c = $EventSender.Tag
+        if (-not $c.IsUpdatingOsUi) { & $c.OsHelpers.Refresh $c }
+    })
+
+    $controls['cmbOsMonitorHz'].Tag = @{ Ctx = $ctx; GetVal = $getComboVal; SelectItem = $selectComboByTagOrContent; Refresh = $refreshOsPreview }
+    $controls['cmbOsMonitorHz'].Add_SelectionChanged({
+        param($EventSender)
+        $t = $EventSender.Tag
+        $c = $t.Ctx
+        if ($c.IsUpdatingOsUi) { return }
+        $hz = 0
+        [void][int]::TryParse((& $t.GetVal $c.Controls['cmbOsMonitorHz'] '0'), [ref]$hz)
+        $fgOn = ((& $t.GetVal $c.Controls['cmbOsFgEnabled'] 'auto') -eq 'true')
+        $monTarget = Resolve-OptiScalerMonitorTarget -MonitorHz $hz -FrameGenEnabled $fgOn
+        $c.IsUpdatingOsUi = $true
+        try {
+            & $t.SelectItem $c.Controls['cmbOsFpsLimit'] $monTarget.FramerateLimit
+        }
+        finally {
+            $c.IsUpdatingOsUi = $false
+        }
+        & $t.Refresh $c
+    })
+
+    $loadOsVendorProfile = {
+        param($CtxObj, [string]$Vendor, [string]$GpuName = '', [string]$Generation = '', [string]$AmdTierOverride = '')
+        $h = $CtxObj.OsHelpers
+        $ctrl = $CtxObj.Controls
+        $CtxObj.IsUpdatingOsUi = $true
+        try {
+            $CtxObj.ActiveOsVendor = $Vendor
+            $shortcut = & $h.GetVal $ctrl['cmbOsShortcutKey'] '0x24'
+
+            $prof = Get-OptiScalerVendorProfile `
+                -Vendor $Vendor `
+                -GpuName $GpuName `
+                -Generation $Generation `
+                -TierOverride $AmdTierOverride `
+                -ShortcutKey $shortcut `
+                -OverlayMenu ([bool]$ctrl['chkOsOverlayMenu'].IsChecked) `
+                -ShowFps ([bool]$ctrl['chkOsShowFps'].IsChecked) `
+                -DisableSplash ([bool]$ctrl['chkOsDisableSplash'].IsChecked)
+
+            if ($Vendor -eq 'AMD') {
+                $uiTier = if ($prof.Tier -eq 'RDNA1') { 'GCN' } else { $prof.Tier }
+                & $h.SelectItem $ctrl['cmbOsAmdTier'] $uiTier
+            }
+            & $h.SelectItem $ctrl['cmbOsDx12'] $prof.Sections['Upscalers']['Dx12Upscaler']
+            & $h.SelectItem $ctrl['cmbOsDx11'] $prof.Sections['Upscalers']['Dx11Upscaler']
+            & $h.SelectItem $ctrl['cmbOsVulkan'] $prof.Sections['Upscalers']['VulkanUpscaler']
+
+            $ctrl['chkOsUseFakenvapi'].IsChecked = ($Vendor -in @('AMD', 'Intel'))
+            $ctrl['chkOsUeIntelAtomics'].IsChecked = ($Vendor -eq 'Intel')
+            & $h.SelectItem $ctrl['cmbOsSpoofDxgi'] $(if ($Vendor -eq 'NVIDIA') { 'false' } else { 'auto' })
+        }
+        finally {
+            $CtxObj.IsUpdatingOsUi = $false
+        }
+        & $h.Refresh $CtxObj
+        & $CtxObj.WriteLog $CtxObj ("[OPTISCALER] Loaded {0} profile ({1})." -f $Vendor, $prof.Label) $false
+    }
+
+    $ctx | Add-Member -NotePropertyName 'OsHelpers' -NotePropertyValue @{
+        GetVal       = $getComboVal
+        SelectItem   = $selectComboByTagOrContent
+        SetOpt       = $setOsOption
+        Build        = $buildOsSettings
+        Refresh      = $refreshOsPreview
+        SyncHzPills  = $syncHzPills
+        SyncKeyPills = $syncKeyPills
+        SelectFolder = $selectOsGameFolder
+        ApplyPreset  = $applyOsPreset
+    } -Force
+
+    & $refreshOsPreview $ctx
+
+    $osBtnTag = @{ Ctx = $ctx; Load = $loadOsVendorProfile }
+    $controls['btnOsLoadIntel'].Tag = $osBtnTag
+    $controls['btnOsLoadIntel'].Add_Click({
+        param($EventSender)
+        $c = $EventSender.Tag.Ctx
+        $a = if ($c.LastCapability -and $c.LastCapability.ActiveAdapter -and $c.LastCapability.ActiveAdapter.Vendor -eq 'Intel') { $c.LastCapability.ActiveAdapter } else { $null }
+        & $EventSender.Tag.Load $c 'Intel' $(if ($a) { $a.Name } else { '' }) $(if ($a) { $a.Generation } else { '' }) ''
+    })
+    $controls['btnOsLoadAmd'].Tag = $osBtnTag
+    $controls['btnOsLoadAmd'].Add_Click({
+        param($EventSender)
+        $c = $EventSender.Tag.Ctx
+        $a = if ($c.LastCapability -and $c.LastCapability.ActiveAdapter -and $c.LastCapability.ActiveAdapter.Vendor -eq 'AMD') { $c.LastCapability.ActiveAdapter } else { $null }
+        & $EventSender.Tag.Load $c 'AMD' $(if ($a) { $a.Name } else { '' }) $(if ($a) { $a.Generation } else { '' }) ''
+    })
+    $controls['btnOsLoadNvidia'].Tag = $osBtnTag
+    $controls['btnOsLoadNvidia'].Add_Click({
+        param($EventSender)
+        $c = $EventSender.Tag.Ctx
+        $a = if ($c.LastCapability -and $c.LastCapability.ActiveAdapter -and $c.LastCapability.ActiveAdapter.Vendor -eq 'NVIDIA') { $c.LastCapability.ActiveAdapter } else { $null }
+        & $EventSender.Tag.Load $c 'NVIDIA' $(if ($a) { $a.Name } else { '' }) $(if ($a) { $a.Generation } else { '' }) ''
+    })
+
+    $controls['btnOsAutoDetect'].Tag = $ctx
+    $controls['btnOsAutoDetect'].Add_Click({
+        param($EventSender)
+        $c = $EventSender.Tag
+        $cap = if ($c.LastCapability) { $c.LastCapability } else { Get-CompatCapability }
+        $adapter = if ($cap -and $cap.ActiveAdapter) { $cap.ActiveAdapter } else { $null }
+        $vendor = if ($adapter -and $adapter.Vendor -in @('Intel', 'AMD', 'NVIDIA')) { $adapter.Vendor } else { 'AMD' }
+        $gpuName = if ($adapter) { [string]$adapter.Name } else { '' }
+        $gen = if ($adapter) { [string]$adapter.Generation } else { '' }
+        $recId = Resolve-OptiScalerRecommendedPresetForGpu -Vendor $vendor -GpuName $gpuName -Generation $gen
+        & $c.OsHelpers.SelectItem $c.Controls['cmbOsRecommendedPreset'] $recId
+        & $c.WriteLog $c ("[OPTISCALER] Auto-detected {0} ({1}) -> selected preset '{2}'." -f $vendor, $gpuName, $recId) $false
+    })
+
+    $controls['cmbOsAmdTier'].Tag = $osBtnTag
+    $controls['cmbOsAmdTier'].Add_SelectionChanged({
+        param($EventSender)
+        $c = $EventSender.Tag.Ctx
+        if ($c.IsUpdatingOsUi -or $c.ActiveOsVendor -ne 'AMD') { return }
+        $tierTag = if ($EventSender.SelectedItem -and $EventSender.SelectedItem.Tag) { [string]$EventSender.SelectedItem.Tag } else { 'Auto' }
+        & $EventSender.Tag.Load $c 'AMD' '' '' $tierTag
+    })
+
+    foreach ($osCtrlName in @(
+        'cmbOsDx12', 'cmbOsDx11', 'cmbOsVulkan',
+        'cmbOsSharpShader', 'cmbOsSharpStrength', 'cmbOsOutputMult', 'cmbOsDownscaler',
+        'cmbOsFgEnabled', 'cmbOsFgInput', 'cmbOsFgOutput', 'cmbOsFgNvngx',
+        'cmbOsFpsLimit', 'cmbOsLowLatencyOut', 'cmbOsForceReflex',
+        'cmbOsVsyncOverride', 'cmbOsVsyncInterval', 'cmbOsVkPresentMode',
+        'cmbOsAniso', 'cmbOsMipmapBias', 'cmbOsSpoofDxgi',
+        'cmbOsShortcutKey', 'cmbOsFgShortcutKey', 'cmbOsFpsShortcutKey', 'cmbOsFpsOverlayType', 'cmbOsMenuScale'
+    )) {
+        $controls[$osCtrlName].Tag = @{ Ctx = $ctx; Refresh = $refreshOsPreview }
+        $controls[$osCtrlName].Add_SelectionChanged({
+            param($EventSender)
+            if (-not $EventSender.Tag.Ctx.IsUpdatingOsUi) {
+                & $EventSender.Tag.Refresh $EventSender.Tag.Ctx
+            }
+        })
+    }
+    foreach ($osChkName in @(
+        'chkOsOverrideSharpness', 'chkOsCasEnabled', 'chkOsOutputScaling',
+        'chkOsFgAllowAsync', 'chkOsFgDrawUi', 'chkOsOptiFgHudFix', 'chkOsOptiFgDisableHudFix',
+        'chkOsUseFakenvapi', 'chkOsMipmapFixed', 'chkOsMipmapAll',
+        'chkOsSpoofStreamline', 'chkOsSpoofHags', 'chkOsSpoofVulkan', 'chkOsUeIntelAtomics',
+        'chkOsHotSwap', 'chkOsLoadAsi', 'chkOsLoadReshade', 'chkOsLoadSpecialK',
+        'chkOsOverlayMenu', 'chkOsShowFps', 'chkOsDisableSplash',
+        'chkOsFpsHorizontal', 'chkOsFpsShowRatio', 'chkOsLightTheme'
+    )) {
+        $controls[$osChkName].Tag = @{ Ctx = $ctx; Refresh = $refreshOsPreview }
+        $controls[$osChkName].Add_Checked({
+            param($EventSender)
+            if (-not $EventSender.Tag.Ctx.IsUpdatingOsUi) { & $EventSender.Tag.Refresh $EventSender.Tag.Ctx }
+        })
+        $controls[$osChkName].Add_Unchecked({
+            param($EventSender)
+            if (-not $EventSender.Tag.Ctx.IsUpdatingOsUi) { & $EventSender.Tag.Refresh $EventSender.Tag.Ctx }
+        })
+    }
+
+    $loadOsConfigHandler = {
+        param($EventSender)
+        $t = $EventSender.Tag
+        $c = $t.Ctx
+        $gp = $c.Controls['txtGamePath'].Text
+        if ([string]::IsNullOrWhiteSpace($gp)) {
+            if (-not (& $c.OsHelpers.SelectFolder $c)) { return }
+            $gp = $c.Controls['txtGamePath'].Text
+        }
+        $selIdx = $c.Controls['cmbTargetExe'].SelectedIndex
+        $dir = if ($selIdx -ge 0 -and $selIdx -lt $c.CandidateRows.Count) { $c.CandidateRows[$selIdx].TargetDir } else { $gp }
+        $iniPath = Join-Path -Path $dir -ChildPath 'OptiScaler.ini'
+        if (-not (Test-Path -LiteralPath $iniPath -PathType Leaf)) {
+            & $c.WriteLog $c ("[!] OptiScaler.ini not found at '{0}'." -f $iniPath) $true
+            return
+        }
+        try {
+            $parsed = ConvertFrom-OptiScalerIni -Path $iniPath
+            $ctrl = $c.Controls
+            $c.IsUpdatingOsUi = $true
+            try {
+                if ($parsed.Contains('Upscalers')) {
+                    if ($parsed['Upscalers'].Contains('Dx12Upscaler')) { & $t.SelectItem $ctrl['cmbOsDx12'] $parsed['Upscalers']['Dx12Upscaler'] }
+                    if ($parsed['Upscalers'].Contains('Dx11Upscaler')) { & $t.SelectItem $ctrl['cmbOsDx11'] $parsed['Upscalers']['Dx11Upscaler'] }
+                    if ($parsed['Upscalers'].Contains('VulkanUpscaler')) { & $t.SelectItem $ctrl['cmbOsVulkan'] $parsed['Upscalers']['VulkanUpscaler'] }
+                }
+                if ($parsed.Contains('Sharpness')) {
+                    if ($parsed['Sharpness'].Contains('Shader')) { & $t.SelectItem $ctrl['cmbOsSharpShader'] $parsed['Sharpness']['Shader'] }
+                    if ($parsed['Sharpness'].Contains('Sharpness')) { & $t.SelectItem $ctrl['cmbOsSharpStrength'] $parsed['Sharpness']['Sharpness'] }
+                    if ($parsed['Sharpness'].Contains('OverrideSharpness')) { $ctrl['chkOsOverrideSharpness'].IsChecked = ($parsed['Sharpness']['OverrideSharpness'] -eq 'true') }
+                }
+                if ($parsed.Contains('CAS') -and $parsed['CAS'].Contains('Enabled')) {
+                    $ctrl['chkOsCasEnabled'].IsChecked = ($parsed['CAS']['Enabled'] -eq 'true')
+                }
+                if ($parsed.Contains('OutputScaling')) {
+                    if ($parsed['OutputScaling'].Contains('Enabled')) { $ctrl['chkOsOutputScaling'].IsChecked = ($parsed['OutputScaling']['Enabled'] -eq 'true') }
+                    if ($parsed['OutputScaling'].Contains('Multiplier')) { & $t.SelectItem $ctrl['cmbOsOutputMult'] $parsed['OutputScaling']['Multiplier'] }
+                    if ($parsed['OutputScaling'].Contains('Downscaler')) { & $t.SelectItem $ctrl['cmbOsDownscaler'] $parsed['OutputScaling']['Downscaler'] }
+                }
+                if ($parsed.Contains('FrameGen')) {
+                    if ($parsed['FrameGen'].Contains('Enabled')) { & $t.SelectItem $ctrl['cmbOsFgEnabled'] $parsed['FrameGen']['Enabled'] }
+                    if ($parsed['FrameGen'].Contains('FGInput')) { & $t.SelectItem $ctrl['cmbOsFgInput'] $parsed['FrameGen']['FGInput'] }
+                    if ($parsed['FrameGen'].Contains('FGOutput')) { & $t.SelectItem $ctrl['cmbOsFgOutput'] $parsed['FrameGen']['FGOutput'] }
+                    if ($parsed['FrameGen'].Contains('FGNvngxReplacement')) { & $t.SelectItem $ctrl['cmbOsFgNvngx'] $parsed['FrameGen']['FGNvngxReplacement'] }
+                    if ($parsed['FrameGen'].Contains('DrawUIOverFG')) { $ctrl['chkOsFgDrawUi'].IsChecked = ($parsed['FrameGen']['DrawUIOverFG'] -eq 'true') }
+                }
+                if ($parsed.Contains('FSRFG') -and $parsed['FSRFG'].Contains('AllowAsync')) {
+                    $ctrl['chkOsFgAllowAsync'].IsChecked = ($parsed['FSRFG']['AllowAsync'] -eq 'true')
+                }
+                if ($parsed.Contains('OptiFG')) {
+                    if ($parsed['OptiFG'].Contains('HUDFix')) { $ctrl['chkOsOptiFgHudFix'].IsChecked = ($parsed['OptiFG']['HUDFix'] -eq 'true') }
+                    if ($parsed['OptiFG'].Contains('DisableHUDFix')) { $ctrl['chkOsOptiFgDisableHudFix'].IsChecked = ($parsed['OptiFG']['DisableHUDFix'] -eq 'true') }
+                }
+                if ($parsed.Contains('Framerate') -and $parsed['Framerate'].Contains('FramerateLimit')) {
+                    & $t.SelectItem $ctrl['cmbOsFpsLimit'] $parsed['Framerate']['FramerateLimit']
+                }
+                if ($parsed.Contains('fakenvapi')) {
+                    if ($parsed['fakenvapi'].Contains('UseFakenvapi')) { $ctrl['chkOsUseFakenvapi'].IsChecked = ($parsed['fakenvapi']['UseFakenvapi'] -ne 'false') }
+                    if ($parsed['fakenvapi'].Contains('LowLatencyOutput')) { & $t.SelectItem $ctrl['cmbOsLowLatencyOut'] $parsed['fakenvapi']['LowLatencyOutput'] }
+                    if ($parsed['fakenvapi'].Contains('ForceReflex')) { & $t.SelectItem $ctrl['cmbOsForceReflex'] $parsed['fakenvapi']['ForceReflex'] }
+                }
+                if ($parsed.Contains('V-Sync')) {
+                    if ($parsed['V-Sync'].Contains('OverrideVsync')) { & $t.SelectItem $ctrl['cmbOsVsyncOverride'] $parsed['V-Sync']['OverrideVsync'] }
+                    if ($parsed['V-Sync'].Contains('SyncInterval')) { & $t.SelectItem $ctrl['cmbOsVsyncInterval'] $parsed['V-Sync']['SyncInterval'] }
+                    if ($parsed['V-Sync'].Contains('VulkanPresentMode')) { & $t.SelectItem $ctrl['cmbOsVkPresentMode'] $parsed['V-Sync']['VulkanPresentMode'] }
+                }
+                if ($parsed.Contains('Anisotropy') -and $parsed['Anisotropy'].Contains('AnisotropyOverride')) {
+                    & $t.SelectItem $ctrl['cmbOsAniso'] $parsed['Anisotropy']['AnisotropyOverride']
+                }
+                if ($parsed.Contains('Mipmap')) {
+                    if ($parsed['Mipmap'].Contains('MipmapBiasOverride')) { & $t.SelectItem $ctrl['cmbOsMipmapBias'] $parsed['Mipmap']['MipmapBiasOverride'] }
+                    if ($parsed['Mipmap'].Contains('MipmapBiasFixedOverride')) { $ctrl['chkOsMipmapFixed'].IsChecked = ($parsed['Mipmap']['MipmapBiasFixedOverride'] -eq 'true') }
+                    if ($parsed['Mipmap'].Contains('MipmapBiasOverrideAll')) { $ctrl['chkOsMipmapAll'].IsChecked = ($parsed['Mipmap']['MipmapBiasOverrideAll'] -eq 'true') }
+                }
+                if ($parsed.Contains('Spoofing')) {
+                    if ($parsed['Spoofing'].Contains('Dxgi')) { & $t.SelectItem $ctrl['cmbOsSpoofDxgi'] $parsed['Spoofing']['Dxgi'] }
+                    if ($parsed['Spoofing'].Contains('StreamlineSpoofing')) { $ctrl['chkOsSpoofStreamline'].IsChecked = ($parsed['Spoofing']['StreamlineSpoofing'] -eq 'true') }
+                    if ($parsed['Spoofing'].Contains('SpoofHAGS')) { $ctrl['chkOsSpoofHags'].IsChecked = ($parsed['Spoofing']['SpoofHAGS'] -eq 'true') }
+                    if ($parsed['Spoofing'].Contains('Vulkan')) { $ctrl['chkOsSpoofVulkan'].IsChecked = ($parsed['Spoofing']['Vulkan'] -eq 'true') }
+                    if ($parsed['Spoofing'].Contains('UEIntelAtomics')) { $ctrl['chkOsUeIntelAtomics'].IsChecked = ($parsed['Spoofing']['UEIntelAtomics'] -eq 'true') }
+                }
+                if ($parsed.Contains('Inputs') -and $parsed['Inputs'].Contains('EnableHotSwapping')) {
+                    $ctrl['chkOsHotSwap'].IsChecked = ($parsed['Inputs']['EnableHotSwapping'] -eq 'true')
+                }
+                if ($parsed.Contains('Plugins')) {
+                    if ($parsed['Plugins'].Contains('LoadAsiPlugins')) { $ctrl['chkOsLoadAsi'].IsChecked = ($parsed['Plugins']['LoadAsiPlugins'] -eq 'true') }
+                    if ($parsed['Plugins'].Contains('LoadReshade')) { $ctrl['chkOsLoadReshade'].IsChecked = ($parsed['Plugins']['LoadReshade'] -eq 'true') }
+                    if ($parsed['Plugins'].Contains('LoadSpecialK')) { $ctrl['chkOsLoadSpecialK'].IsChecked = ($parsed['Plugins']['LoadSpecialK'] -eq 'true') }
+                }
+                if ($parsed.Contains('Menu')) {
+                    if ($parsed['Menu'].Contains('ShortcutKey')) { & $t.SelectItem $ctrl['cmbOsShortcutKey'] $parsed['Menu']['ShortcutKey'] }
+                    if ($parsed['Menu'].Contains('FGShortcutKey')) { & $t.SelectItem $ctrl['cmbOsFgShortcutKey'] $parsed['Menu']['FGShortcutKey'] }
+                    if ($parsed['Menu'].Contains('FpsShortcutKey')) { & $t.SelectItem $ctrl['cmbOsFpsShortcutKey'] $parsed['Menu']['FpsShortcutKey'] }
+                    if ($parsed['Menu'].Contains('FpsOverlayType')) { & $t.SelectItem $ctrl['cmbOsFpsOverlayType'] $parsed['Menu']['FpsOverlayType'] }
+                    if ($parsed['Menu'].Contains('Scale')) { & $t.SelectItem $ctrl['cmbOsMenuScale'] $parsed['Menu']['Scale'] }
+                    if ($parsed['Menu'].Contains('OverlayMenu')) { $ctrl['chkOsOverlayMenu'].IsChecked = ($parsed['Menu']['OverlayMenu'] -ne 'false') }
+                    if ($parsed['Menu'].Contains('ShowFps')) { $ctrl['chkOsShowFps'].IsChecked = ($parsed['Menu']['ShowFps'] -eq 'true') }
+                    if ($parsed['Menu'].Contains('DisableSplash')) { $ctrl['chkOsDisableSplash'].IsChecked = ($parsed['Menu']['DisableSplash'] -eq 'true') }
+                    if ($parsed['Menu'].Contains('FpsOverlayHorizontal')) { $ctrl['chkOsFpsHorizontal'].IsChecked = ($parsed['Menu']['FpsOverlayHorizontal'] -eq 'true') }
+                    if ($parsed['Menu'].Contains('FpsOverlayShowRatio')) { $ctrl['chkOsFpsShowRatio'].IsChecked = ($parsed['Menu']['FpsOverlayShowRatio'] -eq 'true') }
+                    if ($parsed['Menu'].Contains('LightTheme')) { $ctrl['chkOsLightTheme'].IsChecked = ($parsed['Menu']['LightTheme'] -eq 'true') }
+                }
+            }
+            finally {
+                $c.IsUpdatingOsUi = $false
+            }
+            & $t.Refresh $c
+            & $c.WriteLog $c ("[OK] Loaded existing OptiScaler.ini from '{0}'." -f $iniPath) $false
+        }
+        catch {
+            & $c.WriteLog $c ("[ERROR] Failed to parse OptiScaler.ini: {0}" -f $_.Exception.Message) $true
+        }
+    }
+    $controls['btnOsLoadExisting'].Tag = @{ Ctx = $ctx; SelectItem = $selectComboByTagOrContent; Refresh = $refreshOsPreview }
+    $controls['btnOsLoadExisting'].Add_Click($loadOsConfigHandler)
+    $controls['btnOsQuickLoad'].Tag = @{ Ctx = $ctx; SelectItem = $selectComboByTagOrContent; Refresh = $refreshOsPreview }
+    $controls['btnOsQuickLoad'].Add_Click($loadOsConfigHandler)
+
+    $saveOsConfigHandler = {
+        param($EventSender)
+        $t = $EventSender.Tag
+        $c = $t.Ctx
+        $gp = $c.Controls['txtGamePath'].Text
+        if ([string]::IsNullOrWhiteSpace($gp)) {
+            if (-not (& $c.OsHelpers.SelectFolder $c)) { return }
+            $gp = $c.Controls['txtGamePath'].Text
+        }
+        try {
+            $res = & $t.Build $c
+            $selIdx = $c.Controls['cmbTargetExe'].SelectedIndex
+            $targetDir = if ($selIdx -ge 0 -and $selIdx -lt $c.CandidateRows.Count) { $c.CandidateRows[$selIdx].TargetDir } else { $null }
+            $cfgRes = if ($targetDir) {
+                New-CompatConfig -GamePath $gp -Component optiscaler -Settings $res.FlatSettings -TargetDir $targetDir -Confirm:$false
+            }
+            else {
+                New-CompatConfig -GamePath $gp -Component optiscaler -Settings $res.FlatSettings -Confirm:$false
+            }
+            $c.Controls['lblStatus'].Text = ("Saved OptiScaler.ini -> {0}" -f $cfgRes.ConfigPath)
+            & $c.WriteLog $c ("[OK] Applied OptiScaler.ini at '{0}'." -f $cfgRes.ConfigPath) $false
+        }
+        catch {
+            & $c.WriteLog $c ("[ERROR] Failed to apply OptiScaler.ini: {0}" -f $_.Exception.Message) $true
+        }
+    }
+    $controls['btnOsApply'].Tag = @{ Ctx = $ctx; Build = $buildOsSettings }
+    $controls['btnOsApply'].Add_Click($saveOsConfigHandler)
+    $controls['btnOsQuickApply'].Tag = @{ Ctx = $ctx; Build = $buildOsSettings }
+    $controls['btnOsQuickApply'].Add_Click($saveOsConfigHandler)
 
     # Keep Target Exe dropdown synced with Advanced DataGrid
     $controls['cmbTargetExe'].Tag = $ctx

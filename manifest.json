@@ -1,12 +1,12 @@
 {
     "schemaVersion":  1,
     "name":  "DXVKManager",
-    "version":  "0.0.2",
-    "tag":  "v0.0.2",
+    "version":  "0.0.3",
+    "tag":  "v0.0.3",
     "channel":  "stable",
     "minPS":  "5.1",
-    "url":  "https://github.com/opydigital/dxvk-manager/releases/download/v0.0.2/DXVKManager-0.0.2.zip",
-    "sha256":  "7cf70e0d58599d56ba55a61089b6c617fed5a35235a7c4160707324164931046",
+    "url":  "https://github.com/opydigital/dxvk-manager/releases/download/v0.0.3/DXVKManager-0.0.3.zip",
+    "sha256":  "9a038a522e810823c267b3ca6edcb311132b6ccf86da6631f22ecf4060d54082",
     "releaseDate":  "2026-11-29",
-    "changelog":  "DXVKManager v0.0.2: official dark-theme WPF GUI via bootstrap, Intel/AMD/NVIDIA DXVK optimizations, fast pruned scanning, and ConPTY fixes."
+    "changelog":  "DXVKManager v0.0.3: OptiScaler v0.9.5+ integration (FSR4/XeSS/DLSS, RX 580/RDNA2-4/Arc presets, 60-165Hz targets), Combined DXVK+OptiScaler mode (winmm.dll/version.dll proxy + DX11 sanitization), and updated GUI/docs."
 }

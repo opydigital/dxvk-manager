@@ -125,7 +125,11 @@ function Install-CompatLayer {
         [System.Management.Automation.PSCredential]$ProxyCredential,
 
         [Parameter()]
-        [switch]$ProxyUseDefaultCredentials
+        [switch]$ProxyUseDefaultCredentials,
+
+        [Parameter()]
+        [ValidateSet('auto', 'dxgi.dll', 'winmm.dll', 'version.dll', 'dbghelp.dll', 'd3d12.dll', 'wininet.dll', 'winhttp.dll')]
+        [string]$OptiScalerProxyDll = 'auto'
     )
 
     # 1. Validar GamePath, escrita e bloquear caminhos de sistema
@@ -293,19 +297,54 @@ function Install-CompatLayer {
                 }
 
                 $allowedSlotsForArch = @($compRaw.slots.$targetArch)
-                $dllsToInstall = @()
-                foreach ($sp in $sourceDllPaths) {
-                    $leaf = (Split-Path -Path $sp -Leaf).ToLowerInvariant()
-                    if ($allowedSlotsForArch.Count -eq 0 -or ($allowedSlotsForArch -contains $leaf)) {
-                        $dllsToInstall += $sp
+                $installPlan = New-Object System.Collections.Generic.List[object]
+
+                if ($compId -eq 'optiscaler') {
+                    if ($targetArch -ne 'x64') {
+                        Invoke-CompatFailure -ExitCode 23 -Message ("OptiScaler requires a 64-bit (x64) game executable; detected '{0}'." -f $targetArch) -GamePath $safeGamePath
+                    }
+
+                    $chosenProxy = $OptiScalerProxyDll.ToLowerInvariant()
+                    if ($chosenProxy -eq 'auto') {
+                        $dxgiPath = Join-Path -Path $target.TargetDir -ChildPath 'dxgi.dll'
+                        $dxvkCoInstalled = ($selectedComponents | Where-Object { $_ -in @('dxvk', 'dxvk-legacy', 'd8vk', 'vkd3d-proton') }).Count -gt 0 -or
+                            ($manifest.layers | Where-Object { $_.componentId -in @('dxvk', 'dxvk-legacy', 'd8vk', 'vkd3d-proton') }).Count -gt 0 -or
+                            (Test-Path -LiteralPath $dxgiPath -PathType Leaf)
+                        if ($dxvkCoInstalled) {
+                            $winmmPath = Join-Path -Path $target.TargetDir -ChildPath 'winmm.dll'
+                            $chosenProxy = if (Test-Path -LiteralPath $winmmPath -PathType Leaf) { 'version.dll' } else { 'winmm.dll' }
+                            Write-Warning ("DXVK/wrapper detected on dxgi.dll; installing OptiScaler in combined mode as '{0}'." -f $chosenProxy)
+                        }
+                        else {
+                            $chosenProxy = 'dxgi.dll'
+                        }
+                    }
+
+                    $optiSrc = $sourceDllPaths | Where-Object { (Split-Path -Path $_ -Leaf) -ieq 'OptiScaler.dll' } | Select-Object -First 1
+                    if (-not $optiSrc) {
+                        $optiSrc = $sourceDllPaths | Where-Object { (Split-Path -Path $_ -Leaf) -ieq $chosenProxy } | Select-Object -First 1
+                    }
+                    if (-not $optiSrc) {
+                        $optiSrc = $sourceDllPaths | Select-Object -First 1
+                    }
+                    if (-not $optiSrc) {
+                        throw [System.InvalidOperationException]::new(("Nenhuma DLL compativel com arquitetura '{0}' encontrada no pacote de '{1}'." -f $targetArch, $compId))
+                    }
+                    [void]$installPlan.Add([PSCustomObject]@{ SourcePath = $optiSrc; TargetSlot = $chosenProxy })
+                }
+                else {
+                    foreach ($sp in $sourceDllPaths) {
+                        $leaf = (Split-Path -Path $sp -Leaf).ToLowerInvariant()
+                        if ($allowedSlotsForArch.Count -eq 0 -or ($allowedSlotsForArch -contains $leaf)) {
+                            [void]$installPlan.Add([PSCustomObject]@{ SourcePath = $sp; TargetSlot = $leaf })
+                        }
+                    }
+                    if ($installPlan.Count -eq 0) {
+                        throw [System.InvalidOperationException]::new(("Nenhuma DLL compativel com arquitetura '{0}' encontrada no pacote de '{1}'." -f $targetArch, $compId))
                     }
                 }
 
-                if ($dllsToInstall.Count -eq 0) {
-                    throw [System.InvalidOperationException]::new(("Nenhuma DLL compativel com arquitetura '{0}' encontrada no pacote de '{1}'." -f $targetArch, $compId))
-                }
-
-                $slotNames = @($dllsToInstall | ForEach-Object { (Split-Path -Path $_ -Leaf).ToLowerInvariant() } | Select-Object -Unique)
+                $slotNames = @($installPlan | ForEach-Object { $_.TargetSlot } | Select-Object -Unique)
                 $slotResolutions = Resolve-CompatSlot -TargetDir $target.TargetDir -RequiredSlots $slotNames -NewComponentId $compId -SlotConflict $SlotConflict -NonInteractive:$NonInteractive -Force:$Force
 
                 if (-not $PSCmdlet.ShouldProcess($target.TargetDir, ("Instalar {0} ({1})" -f $compId, $targetArch))) {
@@ -315,8 +354,9 @@ function Install-CompatLayer {
                 $layerFiles = New-Object System.Collections.Generic.List[object]
                 $layerBackups = New-Object System.Collections.Generic.List[object]
 
-                foreach ($srcDll in $dllsToInstall) {
-                    $slotLeaf = (Split-Path -Path $srcDll -Leaf).ToLowerInvariant()
+                foreach ($planItem in $installPlan) {
+                    $srcDll = $planItem.SourcePath
+                    $slotLeaf = $planItem.TargetSlot
                     $res = $slotResolutions | Where-Object { $_.Slot -eq $slotLeaf } | Select-Object -First 1
                     $destDll = Join-Path -Path $target.TargetDir -ChildPath $slotLeaf
 

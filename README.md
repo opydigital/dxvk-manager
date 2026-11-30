@@ -1,30 +1,43 @@
-﻿# DXVKManager (`v0.0.2`)
+# DXVKManager (`v0.0.3`)
 
-> A per-game compatibility stack manager ("Proton-like") for native Windows with a modern dark-theme WPF GUI and PowerShell CLI.
+> A per-game Windows compatibility, DXVK optimization, and upscaling/FrameGen stack manager with a native dark-theme WPF GUI and PowerShell CLI (`5.1` and `7+`).
 
 ---
 
 ## What is DXVKManager?
 
-**DXVKManager** is a modular PowerShell toolkit (`5.1` and `7+`) that lets you manage graphics, audio, input, and presentation compatibility layers **on a per-game basis** on native Windows 10/11 — without modifying system directories, global environment variables, or the Windows registry.
+**DXVKManager** is a modular PowerShell toolkit (`5.1` and `7+`) that lets you manage graphics translation, upscaling, frame generation, audio, input, and presentation compatibility layers **on a per-game basis** on native Windows 10/11 — without modifying system directories, global environment variables, or the Windows registry.
 
-Inspired by how Steam Proton bundles translation layers (`DXVK`, `VKD3D-Proton`, `FAudio`, game quirks, and isolated prefixes), DXVKManager brings a similar workflow to native Windows games: every game keeps its own `.compat\` profile containing backups, SHA256 manifests, isolated launch scripts, and optional A/B benchmark reports.
+Inspired by how Steam Proton bundles translation layers (`DXVK`, `VKD3D-Proton`, `FAudio`, game quirks, and isolated prefixes), DXVKManager brings a clean, reversible workflow to native Windows games: every game keeps its own `.compat\` profile containing backups, SHA256 manifests, isolated launch scripts, and optional A/B benchmark reports.
 
-## What is it for?
+## Key Features
 
-Many older or poorly optimized DirectX games suffer from compatibility bugs, stuttering, or driver overhead on modern or legacy GPUs (for example, DirectX 8/9/10/11/12, DirectDraw, or Glide titles). DXVKManager helps you:
+### DirectX & Legacy Translation Layers
+- **Translate DirectX 8/9/10/11/12 safely**: install **DXVK**, **DXVK Legacy (1.10.3)**, **d8vk**, or **VKD3D-Proton** (D3D12) in the exact executable directory and architecture (`x32` or `x64`, detected via PE/COFF headers).
+- **Automatic GPU & Vulkan capability probing**: runs a mandatory capability check (`vulkan-1.dll` P/Invoke) before picking a layer. GPUs without Windows Vulkan drivers are blocked from DXVK/VKD3D and routed to non-Vulkan alternatives (**WineD3D for Windows**, **dgVoodoo2**, **DDrawCompat**, **cnc-ddraw**, **nGlide**).
 
-- **Translate legacy/modern DirectX safely**: install **DXVK**, **DXVK Legacy (1.10.3)**, **d8vk**, or **VKD3D-Proton** (D3D12) in the exact executable directory and architecture (`x32` or `x64`, detected via PE/COFF headers).
-- **Avoid broken GPU combinations automatically**: runs a mandatory GPU & Vulkan capability probe (`vulkan-1.dll` P/Invoke) before picking a layer. GPUs without Windows Vulkan drivers (such as legacy Intel HD 4000/4400/4600) are blocked from DXVK/VKD3D and routed to non-Vulkan alternatives (**WineD3D for Windows**, **dgVoodoo2**, **DDrawCompat**, **cnc-ddraw**, **nGlide**).
-- **Prevent DLL slot conflicts & mod loader overwrites**: inspects occupied DLL slots (`dxgi.dll`, `d3d9.dll`, `d3d11.dll`, `d3d12.dll`, `dsound.dll`, `dinput8.dll`, etc.) and protects mod loaders like **Ultimate ASI Loader** from accidental overwrite.
-- **Isolate environment variables per game**: generates `.compat\launch.cmd` and `.compat\launch.ps1` using `System.Diagnostics.ProcessStartInfo` so variables like `VKD3D_CONFIG`, `DXVK_HUD`, or `__COMPAT_LAYER` apply only to the game process.
-- **Verify performance with data, not guesses**: integrates with **Intel PresentMon** to run A/B benchmarks (baseline vs. layered) and compute FPS average, 1% low, 0.1% low, and a statistical verdict.
-- **Restore byte-for-byte**: every overwritten file is backed up with SHA256 verification and can be cleanly restored at any time (with automatic rollback on failure).
-- **Bilingual interactive menu**: starts maximized in PowerShell and lets you choose **`en-us` (default)** or **`pt-br`** at launch, with a short description for every menu option.
+### OptiScaler (`v0.9.5+`) Upscaling & Frame Generation
+- **Guided 3-step UX in the WPF GUI**:
+  1. **GPU Preset**: curated presets for **AMD RX 580 (Polaris)**, **RDNA2** (*FSR4 + AMD FG*, *FSR4 + XeSS FG*, and *FSR 3.1 + AMD FG*), **RDNA3** (with FSR4 support), **RDNA4**, **Intel Arc 1st / 2nd / 3rd Gen**, **Intel UHD/Xe (DX11on12)**, and **NVIDIA DLSS**.
+  2. **Monitor Refresh Rate Target**: performance targets for **`60Hz`, `75Hz`, `90Hz`, `100Hz`, `120Hz`, `144Hz`, and `165Hz`** displays.
+  3. **Advanced Controls**: collapsible full `OptiScaler.ini` editor preserving existing comments and unrelated sections.
+
+### Combined DXVK + OptiScaler Mode (`x64` DX11)
+- **Conflict-free coexistence**: **DXVK** owns `dxgi.dll` + `d3d11.dll`, while **OptiScaler** installs automatically via a proxy DLL (`winmm.dll`, or `version.dll` fallback).
+- **Automatic DX11 `OptiScaler.ini` sanitization (`ConvertTo-OptiScalerDxvkConfig`)**: converts DX12-only upscaler modes to native DX11, disables Frame Generation, removes `OptiFG`/`FSRFG` sections, enables `Inputs.UseFsr2Dx11Inputs=true`, and removes duplicate FPS caps when DXVK manages the framerate limit.
+- **Architecture guard**: blocks `x32` executables with exit code `23` (`UnsupportedArchitecture`).
+
+### Vendor DXVK Optimizations, Safety & Benchmarking
+- **Vendor DXVK Optimization Profiles**: dedicated **Intel**, **AMD**, and **NVIDIA** `dxvk.conf` presets with GPL, compiler threads, and FrameGen-friendly FPS caps (`30`, `45`, `60+`), plus live preview.
+- **DLL slot protection & mod loader safety**: inspects occupied DLL slots (`dxgi.dll`, `d3d9.dll`, `d3d11.dll`, `d3d12.dll`, `dsound.dll`, `dinput8.dll`, `winmm.dll`, `version.dll`) and protects mod loaders like **Ultimate ASI Loader** from accidental overwrite.
+- **Isolated per-game launcher**: generates `.compat\launch.cmd` and `.compat\launch.ps1` using `System.Diagnostics.ProcessStartInfo` so environment variables like `VKD3D_CONFIG` or `DXVK_HUD` apply only to the game process.
+- **A/B Performance Benchmarking**: integrates with **Intel PresentMon** to compare baseline vs. layered frametimes (FPS average, 1% low, 0.1% low, and statistical verdict).
+- **Atomic backup & byte-for-byte restore**: every overwritten file is backed up with SHA256 verification and automatic rollback on failure.
+- **Bilingual UI (`en-us` / `pt-br`)**: available in both the dark-theme WPF GUI and maximized PowerShell console menu.
 
 ## Requirements
 
-- **OS**: Windows 10 (1803 / Build 17134+) or Windows 11
+- **OS**: Windows 10 (1803 / Build 17134+, or 2004 / Build 19041+ for OptiScaler) or Windows 11
 - **PowerShell**: Windows PowerShell `5.1` or PowerShell `7+`
 - **Privileges**: Standard user (no Administrator privileges required)
 
@@ -71,17 +84,20 @@ Get-CompatCapability -Detailed
 # 2. Discover target executable and architecture (read-only)
 Find-CompatGameTarget -GamePath "C:\Games\MyGame" -ListOnly
 
-# 3. Install a compatibility layer (auto-selected or explicit)
+# 3. Install DXVK (auto-selected or explicit)
 Install-CompatLayer -GamePath "C:\Games\MyGame" -Component dxvk -Preset amd-legacy
 
-# 4. Generate an isolated launcher and preview child environment variables
+# 4. Install OptiScaler alongside DXVK in combined mode (64-bit DX11)
+Install-CompatLayer -GamePath "C:\Games\MyGame" -Component optiscaler -OptiScalerProxyDll winmm.dll
+
+# 5. Generate an isolated launcher and preview child environment variables
 New-CompatLauncher -GamePath "C:\Games\MyGame" -Env @{ DXVK_HUD = "fps,frametimes" } -NoLaunch
 Start-CompatGame -GamePath "C:\Games\MyGame" -ShowEnv
 
-# 5. Run an A/B performance benchmark with PresentMon
+# 6. Run an A/B performance benchmark with PresentMon
 Measure-CompatPerformance -GamePath "C:\Games\MyGame" -Duration 60 -Mode compare
 
-# 6. Uninstall layers and restore original files
+# 7. Uninstall layers and restore original files
 Uninstall-CompatLayer -GamePath "C:\Games\MyGame" -Purge
 ```
 

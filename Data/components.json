@@ -1,4 +1,4 @@
-﻿{
+{
   "schemaVersion": 2,
   "generatedAt": "2026-11-29T04:38:00Z",
   "components": [
@@ -935,8 +935,8 @@
       "official": false,
       "detectionOnly": false,
       "disabledByDefault": true,
-      "sourceType": "manual-local",
-      "repo": null,
+      "sourceType": "github-release",
+      "repo": "OptiScaler/OptiScaler",
       "tagFilter": null,
       "allowPrereleaseFallback": false,
       "license": "MIT",
@@ -945,7 +945,7 @@
       "requiresSourceNotice": false,
       "slots": {
         "x32": [],
-        "x64": ["nvngx.dll", "dxgi.dll"]
+        "x64": ["dxgi.dll", "winmm.dll", "version.dll", "dbghelp.dll", "d3d12.dll", "wininet.dll", "winhttp.dll"]
       },
       "discoverDllsAtRuntime": true,
       "requires": {
@@ -954,15 +954,15 @@
         "vulkanExtensions": [],
         "optionalExtensions": []
       },
-      "assetPattern": ".*\\.(zip|7z)$",
+      "assetPattern": ".*\\.(7z|zip)$",
       "extractor": "auto",
       "configModel": "file",
       "configFile": "OptiScaler.ini",
       "envVars": [],
-      "conflicts": ["dxvk", "reshade", "special-k"],
-      "verificationStatus": "unverified",
-      "verifiedAt": null,
-      "sourceUrl": "https://github.com/cdozdil/OptiScaler"
+      "conflicts": ["reshade", "special-k"],
+      "verificationStatus": "verified",
+      "verifiedAt": "2026-11-29T17:20:00Z",
+      "sourceUrl": "https://github.com/OptiScaler/OptiScaler"
     },
     {
       "id": "ultimate-asi-loader",

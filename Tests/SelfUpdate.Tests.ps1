@@ -9,8 +9,8 @@ Describe 'Autoatualizacao via Manifesto SHA256' {
     It 'Update-DXVKManager -Check compara versoes sem alterar arquivos' {
         Mock -ModuleName DXVKManager Invoke-DownloadWithRetry {
             return [PSCustomObject]@{
-                version = '0.0.3'
-                url     = 'https://example.com/DXVKManager-0.0.3.zip'
+                version = '0.0.4'
+                url     = 'https://example.com/DXVKManager-0.0.4.zip'
                 sha256  = ('a' * 64)
             }
         }
@@ -18,7 +18,7 @@ Describe 'Autoatualizacao via Manifesto SHA256' {
         $res = Update-DXVKManager -Check
         $res.UpdateAvailable | Should -Be $true
         $res.Updated | Should -Be $false
-        $res.RemoteVersion | Should -Be '0.0.3'
+        $res.RemoteVersion | Should -Be '0.0.4'
     }
 
     It 'rejeita atualizacao com SHA256 invalido (exit 25) antes de extrair' {

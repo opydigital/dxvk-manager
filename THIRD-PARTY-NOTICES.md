@@ -1,6 +1,6 @@
-﻿# Third-Party Notices
+# Third-Party Notices
 
-This file lists the verified licenses and obligations for third-party components managed by **DXVKManager v0.0.2** (verified on `2026-11-29T04:38:00Z`). DXVKManager does **not** redistribute third-party binaries inside this repository; it downloads from official sources or uses local archives supplied by the user via `-LocalPackage`.
+This file lists the verified licenses and obligations for third-party components managed by **DXVKManager v0.0.3** (verified on `2026-11-29T04:38:00Z`). DXVKManager does **not** redistribute third-party binaries inside this repository; it downloads from official sources or uses local archives supplied by the user via `-LocalPackage`.
 
 ## Redistributable Open-Source Components
 
@@ -18,6 +18,7 @@ This file lists the verified licenses and obligations for third-party components
 | **dinputto8** | https://github.com/elishacloud/dinputto8 | Zlib | Retain copyright and Zlib license notice. |
 | **ReShade** | https://github.com/crosire/reshade | BSD-3-Clause | Retain copyright and BSD-3-Clause license notice. |
 | **Magpie** | https://github.com/Blinue/Magpie | GPL-3.0 | Retain GPL-3.0 license. |
+| **OptiScaler** | https://github.com/OptiScaler/OptiScaler | MIT | Retain copyright and MIT license notice. |
 | **Ultimate ASI Loader** | https://github.com/ThirteenAG/Ultimate-ASI-Loader | MIT | Detection only; never overwritten without confirmation. |
 | **Intel PresentMon** | https://github.com/GameTechDev/PresentMon | MIT | Retain copyright and MIT license notice. |
 

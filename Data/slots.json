@@ -1,4 +1,4 @@
-﻿{
+{
   "schemaVersion": 1,
   "trackedSlots": [
     "dxgi.dll",
@@ -104,6 +104,14 @@
       "productPatterns": ["IndirectSound"],
       "descriptionPatterns": ["IndirectSound"],
       "companyPatterns": ["IndirectSound"],
+      "protectedModLoader": false
+    },
+    {
+      "ownerId": "optiscaler",
+      "classification": "wrapper",
+      "productPatterns": ["OptiScaler"],
+      "descriptionPatterns": ["OptiScaler"],
+      "companyPatterns": ["OptiScaler"],
       "protectedModLoader": false
     },
     {

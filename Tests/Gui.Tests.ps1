@@ -47,15 +47,67 @@ Describe 'WPF GUI (Show-CompatGui) e Console Maximizer Seguro' {
             $gui.Controls['txtLog'].Visibility.ToString() | Should -Be 'Collapsed'
             $gui.Controls['btnNavHome'].Content | Should -Be 'Quick Setup'
             $gui.Controls['btnNavOptimize'].Content | Should -Be 'DXVK Optimizations'
+            $gui.Controls['btnNavOptiScaler'].Content | Should -Be 'OptiScaler'
             $gui.Controls['lblStep1Title'].Text | Should -Be '1. Select Your Game'
             $gui.Controls['txtOptPreview'].Text | Should -Match 'dxvk\.enableGraphicsPipelineLibrary'
             $gui.Controls['cmbOptFpsCap'].Items.Content | Should -Contain '30'
             $gui.Controls['cmbOptFpsCap'].Items.Content | Should -Contain '45'
+            $gui.Controls['cmbOsShortcutKey'].SelectedItem.Tag | Should -Be '0x24'
+            $gui.Controls['cmbOsShortcutKey'].Items.Tag | Should -Contain '0x23'
+            $gui.Controls['cmbOsFpsLimit'].Items.Content | Should -Contain '30'
+            $gui.Controls['cmbOsFpsLimit'].Items.Content | Should -Contain '45'
+            $gui.Controls['txtOsPreview'].Text | Should -Match '\[Upscalers\]'
+            $gui.Controls['txtOsPreview'].Text | Should -Match 'ShortcutKey=0x24'
+            $gui.Controls['pnlOsTabUpscaling'].Visibility.ToString() | Should -Be 'Visible'
+            $gui.Controls['pnlOsTabFrameGen'].Visibility.ToString() | Should -Be 'Collapsed'
+            $gui.Controls['btnOsTabFrameGen'].RaiseEvent((New-Object System.Windows.RoutedEventArgs ([System.Windows.Controls.Primitives.ButtonBase]::ClickEvent)))
+            $gui.Controls['pnlOsTabFrameGen'].Visibility.ToString() | Should -Be 'Visible'
+            $gui.Controls['pnlOsTabUpscaling'].Visibility.ToString() | Should -Be 'Collapsed'
+            $gui.Controls['btnOsTabUpscaling'].RaiseEvent((New-Object System.Windows.RoutedEventArgs ([System.Windows.Controls.Primitives.ButtonBase]::ClickEvent)))
+
+            $gui.Controls['cmbOsRecommendedPreset'].Items.Count | Should -Be 13
+            $gui.Controls['pnlOsAdvancedWrap'].Visibility.ToString() | Should -Be 'Collapsed'
+            $gui.Controls['btnOsToggleAdvanced'].RaiseEvent((New-Object System.Windows.RoutedEventArgs ([System.Windows.Controls.Primitives.ButtonBase]::ClickEvent)))
+            $gui.Controls['pnlOsAdvancedWrap'].Visibility.ToString() | Should -Be 'Visible'
+            $gui.Controls['btnOsToggleAdvanced'].RaiseEvent((New-Object System.Windows.RoutedEventArgs ([System.Windows.Controls.Primitives.ButtonBase]::ClickEvent)))
+            $gui.Controls['pnlOsAdvancedWrap'].Visibility.ToString() | Should -Be 'Collapsed'
+
+            $gui.Controls['cmbOsMonitorHz'].Items.Tag | Should -Contain '60'
+            $gui.Controls['cmbOsMonitorHz'].Items.Tag | Should -Contain '75'
+            $gui.Controls['cmbOsMonitorHz'].Items.Tag | Should -Contain '90'
+            $gui.Controls['cmbOsMonitorHz'].Items.Tag | Should -Contain '100'
+            $gui.Controls['cmbOsMonitorHz'].Items.Tag | Should -Contain '120'
+            $gui.Controls['cmbOsMonitorHz'].Items.Tag | Should -Contain '144'
+            $gui.Controls['cmbOsMonitorHz'].Items.Tag | Should -Contain '165'
+
+            # Selecionar RDNA3 FSR4 + XeSS FG e clicar em 144 Hz + End (0x23)
+            $idxR3 = for ($i = 0; $i -lt $gui.Controls['cmbOsRecommendedPreset'].Items.Count; $i++) {
+                if ($gui.Controls['cmbOsRecommendedPreset'].Items[$i].Tag -eq 'rdna3-fsr4-fg-xess') { $i; break }
+            }
+            $gui.Controls['cmbOsRecommendedPreset'].SelectedIndex = $idxR3
+            $gui.Controls['btnOsHz144'].RaiseEvent((New-Object System.Windows.RoutedEventArgs ([System.Windows.Controls.Primitives.ButtonBase]::ClickEvent)))
+            $gui.Controls['btnOsKeyEnd'].RaiseEvent((New-Object System.Windows.RoutedEventArgs ([System.Windows.Controls.Primitives.ButtonBase]::ClickEvent)))
+            $gui.Controls['txtOsPreview'].Text | Should -Match 'FramerateLimit=72'
+            $gui.Controls['txtOsPreview'].Text | Should -Match 'FGOutput=xefg'
+            $gui.Controls['txtOsPreview'].Text | Should -Match 'ShortcutKey=0x23'
+            $gui.Controls['txtOsPreview'].Text | Should -Match 'FGShortcutKey=0x24'
+            $gui.Controls['txtOsQuickSummary'].Text | Should -Match '144 Hz'
+
+            # Ativar Modo Combinado DXVK + OptiScaler -> winmm.dll + DX11 seguro + FG desativado
+            $gui.Controls['chkOsDxvkCombo'].IsChecked = $true
+            $gui.Controls['cmbOsProxyDll'].SelectedItem.Content | Should -Be 'winmm.dll'
+            $gui.Controls['txtOsPreview'].Text | Should -Match 'Dx11Upscaler=fsr31'
+            $gui.Controls['txtOsPreview'].Text | Should -Match 'Enabled=false'
+            $gui.Controls['txtOsPreview'].Text | Should -Match 'UseFsr2Dx11Inputs=true'
+            $gui.Controls['chkOsDxvkCombo'].IsChecked = $false
 
             # Alternar idioma para pt-br via ComboBox
             $gui.Controls['cmbLanguage'].SelectedIndex = 1
             $gui.Controls['btnNavHome'].Content | Should -Be 'Inicio Rapido'
             $gui.Controls['btnNavOptimize'].Content | Should -Be 'Otimizacoes DXVK'
+            $gui.Controls['btnOsTabLatency'].Content | Should -Be 'Latencia'
+            $gui.Controls['btnOsTabMenu'].Content | Should -Be 'Menu e Teclas'
+            $gui.Controls['txtOsQuickSummary'].Text | Should -Match 'Pronto para salvar:'
             $gui.Controls['lblStep1Title'].Text | Should -Be '1. Escolha o Jogo'
 
             # Restaurar para en-us

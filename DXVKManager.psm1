@@ -1,5 +1,5 @@
 ﻿$script:ModuleRoot = $PSScriptRoot
-$script:ModuleVersion = '0.0.2'
+$script:ModuleVersion = '0.0.3'
 $script:ModulePrerelease = $null
 $script:CompatLanguage = 'en-us'
 $script:RepoBaseUrl = 'https://raw.githubusercontent.com/opydigital/dxvk-manager/main'
