@@ -182,9 +182,23 @@ function Install-CompatLayer {
         $effectiveApi = if ($Api -ne 'auto') { $Api } elseif ($detectedApis.Count -gt 0) { $detectedApis[0] } else { 'd3d11' }
 
         $trackInfo = Resolve-CompatTrack -Capability $cap -RequestedTrack $Track -Architecture $targetArch
-        $selectedComponents = @($Component)
+        $dxvkVariant = if ($trackInfo.Track -eq 'legacy') { 'dxvk-legacy' } else { 'dxvk' }
+        $expandedComponents = foreach ($cItem in @($Component)) {
+            if ($cItem -ieq 'dxvk+optiscaler') {
+                $dxvkVariant
+                'optiscaler'
+            }
+            else {
+                $cItem
+            }
+        }
+        $selectedComponents = @($expandedComponents | Select-Object -Unique)
         if ($selectedComponents.Count -eq 0) {
             $selectedComponents = @(Select-DefaultComponentForApi -Api $effectiveApi -Track $trackInfo.Track)
+        }
+
+        if (($selectedComponents -contains 'optiscaler') -and $targetArch -ne 'x64') {
+            Invoke-CompatFailure -ExitCode 23 -Message ("OptiScaler requires a 64-bit (x64) game executable; detected '{0}'." -f $targetArch) -GamePath $safeGamePath
         }
 
         $manifest = Read-CompatManifest -GamePath $safeGamePath

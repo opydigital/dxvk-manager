@@ -48,6 +48,10 @@ Describe 'WPF GUI (Show-CompatGui) e Console Maximizer Seguro' {
             $gui.Controls['dgSlots'] | Should -Not -BeNullOrEmpty
             $gui.Controls['dgGpus'] | Should -Not -BeNullOrEmpty
             $gui.Controls['cmbComponent'].Items.Count | Should -BeGreaterThan 1
+            $gui.Controls['cmbComponent'].Items | Should -Contain 'dxvk+optiscaler'
+            $gui.Controls['cmbComponent'].SelectedItem = 'dxvk+optiscaler'
+            $gui.Controls['txtComponentHelp'].Text | Should -Match 'Combined Mode'
+            $gui.Controls['cmbComponent'].SelectedIndex = 0
             $gui.Controls['cmbPreset'].Items.Count | Should -BeGreaterThan 1
             $gui.Controls['pbBusy'].Visibility.ToString() | Should -Be 'Collapsed'
             $gui.Controls['txtLog'].Visibility.ToString() | Should -Be 'Collapsed'
@@ -115,6 +119,8 @@ Describe 'WPF GUI (Show-CompatGui) e Console Maximizer Seguro' {
             $gui.Controls['btnOsTabMenu'].Content | Should -Be 'Menu e Teclas'
             $gui.Controls['txtOsQuickSummary'].Text | Should -Match 'Pronto para salvar:'
             $gui.Controls['lblStep1Title'].Text | Should -Be '1. Escolha o Jogo'
+            $gui.Controls['cmbComponent'].SelectedItem = 'dxvk+optiscaler'
+            $gui.Controls['txtComponentHelp'].Text | Should -Match 'Modo Combinado'
 
             # Alternar idioma para es-es via ComboBox
             $gui.Controls['cmbLanguage'].SelectedIndex = 2
@@ -124,9 +130,12 @@ Describe 'WPF GUI (Show-CompatGui) e Console Maximizer Seguro' {
             $gui.Controls['btnOsTabMenu'].Content | Should -Be 'Menu y Teclas'
             $gui.Controls['txtOsQuickSummary'].Text | Should -Match 'Listo para guardar:'
             $gui.Controls['lblStep1Title'].Text | Should -Be '1. Selecciona Tu Juego'
+            $gui.Controls['cmbComponent'].SelectedItem = 'dxvk+optiscaler'
+            $gui.Controls['txtComponentHelp'].Text | Should -Match 'Modo Combinado'
 
             # Restaurar para en-us
             $gui.Controls['cmbLanguage'].SelectedIndex = 0
+            $gui.Controls['cmbComponent'].SelectedIndex = 0
             $gui.Controls['btnNavHome'].Content | Should -Be 'Quick Setup'
         }
         finally {

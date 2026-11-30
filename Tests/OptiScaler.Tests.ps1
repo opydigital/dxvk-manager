@@ -168,6 +168,14 @@ Describe 'OptiScaler Parser, Perfis por Marca e Configuracao (OptiScaler.ini)' {
         catch { $err32 = $_ }
         $err32 | Should -Not -BeNullOrEmpty
         (Get-CompatErrorExitCode -ErrorRecord $err32) | Should -Be 23
+
+        $errCombo32 = $null
+        try {
+            [void](Install-CompatLayer -GamePath $game32 -ExePath $exe32 -Component 'dxvk+optiscaler' -NonInteractive -Force -Confirm:$false)
+        }
+        catch { $errCombo32 = $_ }
+        $errCombo32 | Should -Not -BeNullOrEmpty
+        (Get-CompatErrorExitCode -ErrorRecord $errCombo32) | Should -Be 23
     }
 
     It 'disponibiliza presets recomendados para RX580, RDNA2 (FSR4+AMD/XeSS FG e FSR3.1+AMD), RDNA3, RDNA4 e Arc Gen1/2/3' {

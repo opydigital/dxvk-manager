@@ -154,6 +154,9 @@ namespace DXVKManager.Native {
     [void]$controls['cmbComponent'].Items.Add('(auto)')
     foreach ($comp in $components) {
         [void]$controls['cmbComponent'].Items.Add($comp.id)
+        if ($comp.id -eq 'dxvk') {
+            [void]$controls['cmbComponent'].Items.Add('dxvk+optiscaler')
+        }
     }
     $controls['cmbComponent'].SelectedIndex = 0
 
@@ -184,8 +187,9 @@ namespace DXVKManager.Native {
             'faudio'      { 'gui_comp_help_audio' }
             'dinputto8'   { 'gui_comp_help_input' }
             'xinput-plus' { 'gui_comp_help_input' }
-            'optiscaler'  { 'gui_comp_help_optiscaler' }
-            default       { 'gui_comp_help_default' }
+            'optiscaler'      { 'gui_comp_help_optiscaler' }
+            'dxvk+optiscaler' { 'gui_comp_help_dxvk_optiscaler' }
+            default           { 'gui_comp_help_default' }
         }
         return (Get-CompatText -Key $key -Language $Lang)
     }
@@ -1622,7 +1626,14 @@ namespace DXVKManager.Native {
             IAcceptBanRisk = $banRisk
         }
         if ($exeArg) { $installParams['ExePath'] = $exeArg }
-        if ($compSel -and $compSel -ne '(auto)') { $installParams['Component'] = @($compSel) }
+        if ($compSel -eq 'dxvk+optiscaler') {
+            $installParams['Component'] = @('dxvk+optiscaler')
+            $osProxy = if ($ctrl['cmbOsProxyDll'].SelectedItem) { [string]$ctrl['cmbOsProxyDll'].SelectedItem.Content } else { '' }
+            $installParams['OptiScalerProxyDll'] = if ($osProxy -and $osProxy -ne 'dxgi.dll') { $osProxy } else { 'auto' }
+        }
+        elseif ($compSel -and $compSel -ne '(auto)') {
+            $installParams['Component'] = @($compSel)
+        }
         if ($presetSel -and $presetSel -ne '(none)') { $installParams['Preset'] = $presetSel }
         if (-not [string]::IsNullOrWhiteSpace($localPkg)) { $installParams['LocalPackage'] = $localPkg }
 

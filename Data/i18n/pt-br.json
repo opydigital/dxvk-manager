@@ -108,6 +108,7 @@
     "gui_comp_help_audio": "Camada de compatibilidade de audio (DirectSound3D / EAX / OpenAL).",
     "gui_comp_help_input": "Camada de compatibilidade de controles (DirectInput / XInput).",
     "gui_comp_help_optiscaler": "Ponte de upscalers (FSR / XeSS / DLSS) configurada via OptiScaler.ini. Use Home/End para abrir o menu em notebooks.",
+    "gui_comp_help_dxvk_optiscaler": "Modo Combinado (x64 DX11): instala DXVK (dxgi.dll + d3d11.dll) junto com OptiScaler via DLL proxy (winmm.dll / version.dll) sem conflito de slots.",
     "gui_comp_help_default": "Camada de compatibilidade gerenciada com backup e rollback automatico.",
     "gui_nav_optimize": "Otimizacoes DXVK",
     "gui_nav_optiscaler": "OptiScaler",

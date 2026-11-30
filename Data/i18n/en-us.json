@@ -108,6 +108,7 @@
     "gui_comp_help_audio": "Audio compatibility wrapper (DirectSound3D / EAX / OpenAL).",
     "gui_comp_help_input": "Input compatibility wrapper (DirectInput / XInput).",
     "gui_comp_help_optiscaler": "Upscaler bridge (FSR / XeSS / DLSS) configured via OptiScaler.ini. Use Home/End overlay key on laptops.",
+    "gui_comp_help_dxvk_optiscaler": "Combined Mode (x64 DX11): installs DXVK (dxgi.dll + d3d11.dll) together with OptiScaler via proxy DLL (winmm.dll / version.dll) with no slot conflict.",
     "gui_comp_help_default": "Compatibility layer managed safely with backup and automatic rollback.",
     "gui_nav_optimize": "DXVK Optimizations",
     "gui_nav_optiscaler": "OptiScaler",
