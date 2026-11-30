@@ -118,4 +118,15 @@ Describe 'Descoberta de Alvo (Find-CompatGameTarget)' {
         $res.SelectedTargets.Count | Should -Be 2
         ($res.SelectedTargets.Architecture | Sort-Object) | Should -Be @('x32', 'x64')
     }
+
+    It 'detecta d3d12 via indicadores DX12 na pasta mesmo quando o exe importa apenas dxgi/d3d11' {
+        $game = Join-Path $TestDrive 'DynamicDx12Game'
+        New-Item -ItemType Directory -Path $game -Force | Out-Null
+        [void](New-MockPEFile -Path (Join-Path $game 'Game12-Win64-Shipping.exe') -Architecture 'x64' -ImportedDlls @('dxgi.dll', 'd3d11.dll'))
+        [void](New-MockPEFile -Path (Join-Path $game 'amd_fidelityfx_dx12.dll') -Architecture 'x64')
+
+        $res = Find-CompatGameTarget -GamePath $game -ListOnly
+        $res.Candidates[0].DetectedGraphicApi | Should -Contain 'd3d12'
+        $res.Candidates[0].DetectedGraphicApi[0] | Should -Be 'd3d12'
+    }
 }

@@ -59,6 +59,54 @@ function Get-RunningProcessModulesInGamePath {
     return $matchedExes
 }
 
+function Test-DirectoryDx12Indicator {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory = $true)]
+        [string]$DirectoryPath,
+
+        [Parameter()]
+        [string]$GamePath
+    )
+
+    $dx12RelativeIndicators = @(
+        'D3D12\D3D12Core.dll',
+        'D3D12Core.dll',
+        'amd_fidelityfx_dx12.dll',
+        'ffx_backend_dx12_x64.dll',
+        'ffx_fsr2_api_dx12_x64.dll',
+        'sl.interposer.dll',
+        'nvngx_dlssg.dll'
+    )
+
+    $optiOnlyPaths = New-Object 'System.Collections.Generic.HashSet[string]' ([System.StringComparer]::OrdinalIgnoreCase)
+    $manifestRoot = if (-not [string]::IsNullOrWhiteSpace($GamePath)) { $GamePath } else { $DirectoryPath }
+    $manifest = Read-CompatManifest -GamePath $manifestRoot
+    if ($manifest -and $manifest.layers) {
+        $optiLayer = $manifest.layers | Where-Object { $_.componentId -eq 'optiscaler' } | Select-Object -First 1
+        if ($optiLayer) {
+            $backedUpOrig = New-Object 'System.Collections.Generic.HashSet[string]' ([System.StringComparer]::OrdinalIgnoreCase)
+            foreach ($b in @($optiLayer.backups)) {
+                if ($b.originalPath) { [void]$backedUpOrig.Add([string]$b.originalPath) }
+            }
+            foreach ($lf in @($optiLayer.files)) {
+                if ($lf.path -and -not $backedUpOrig.Contains([string]$lf.path)) {
+                    [void]$optiOnlyPaths.Add([string]$lf.path)
+                }
+            }
+        }
+    }
+
+    foreach ($rel in $dx12RelativeIndicators) {
+        $full = Join-Path -Path $DirectoryPath -ChildPath $rel
+        if ((Test-Path -LiteralPath $full -PathType Leaf) -and -not $optiOnlyPaths.Contains($full)) {
+            return $true
+        }
+    }
+
+    return $false
+}
+
 function Get-GameExecutableInventory {
     [CmdletBinding()]
     param(
@@ -158,6 +206,10 @@ function Get-GameExecutableInventory {
 
     foreach ($exe in $exeList) {
         $pe = Get-PEArchitecture -Path $exe.FullName -IncludeImports
+        $detectedApis = @($pe.DetectedGraphicApi)
+        if (($detectedApis -notcontains 'd3d12') -and (Test-DirectoryDx12Indicator -DirectoryPath $exe.DirectoryName -GamePath $GamePath)) {
+            $detectedApis = @('d3d12') + $detectedApis
+        }
         $vi = $null
         try { $vi = [System.Diagnostics.FileVersionInfo]::GetVersionInfo($exe.FullName) } catch { $vi = $null }
 
@@ -193,7 +245,7 @@ function Get-GameExecutableInventory {
         $reasons = @()
 
         if ($hasOriginalDll) { $score += $weights.originalGraphicDllInDir; $reasons += '+DLL_original' }
-        if ($pe.DetectedGraphicApi.Count -gt 0) { $score += $weights.exeImportsGraphicApi; $reasons += '+Imports_API' }
+        if ($detectedApis.Count -gt 0) { $score += $weights.exeImportsGraphicApi; $reasons += '+Imports_API' }
         if ($null -ne $runningHints -and $runningHints.Contains($exe.FullName)) { $score += $weights.runningProcessMatchesExe; $reasons += '+RunningProcess' }
         if ($engineDetected) { $score += $weights.engineRuntimeAdjacent; $reasons += "+Engine($engineDetected)" }
         if ($null -ne $storeHints -and $storeHints.Contains($exe.FullName)) { $score += $weights.storeMetadataPointsToExe; $reasons += '+StoreMetadata' }
@@ -258,7 +310,7 @@ function Get-GameExecutableInventory {
             OriginalFilename   = $origName
             IsDotNet           = $pe.IsDotNet
             Is32BitRequired    = $pe.Is32BitRequired
-            DetectedGraphicApi = $pe.DetectedGraphicApi
+            DetectedGraphicApi = $detectedApis
             ImportedDlls       = $pe.ImportedDlls
             Engine             = $engineDetected
             HasOriginalDll     = $hasOriginalDll

@@ -72,12 +72,17 @@
         $matched = $candidates | Where-Object { $_.ExePath -eq $resolvedExe } | Select-Object -First 1
         if (-not $matched) {
             $pe = Get-PEArchitecture -Path $resolvedExe -IncludeImports
+            $fallbackApis = @($pe.DetectedGraphicApi)
+            $resolvedDir = Split-Path -Path $resolvedExe -Parent
+            if (($fallbackApis -notcontains 'd3d12') -and (Test-DirectoryDx12Indicator -DirectoryPath $resolvedDir -GamePath $safeGamePath)) {
+                $fallbackApis = @('d3d12') + $fallbackApis
+            }
             $matched = [PSCustomObject]@{
                 ExePath            = $resolvedExe
                 RelativePath       = $resolvedExe
-                TargetDir          = Split-Path -Path $resolvedExe -Parent
+                TargetDir          = $resolvedDir
                 Architecture       = $pe.Architecture
-                DetectedGraphicApi = $pe.DetectedGraphicApi
+                DetectedGraphicApi = $fallbackApis
                 Score              = 100
                 HasOriginalDll     = $false
                 HasWrapperDll      = $false

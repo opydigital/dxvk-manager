@@ -202,6 +202,21 @@ Describe 'OptiScaler Parser, Perfis por Marca e Configuracao (OptiScaler.ini)' {
         catch { $errCombo32 = $_ }
         $errCombo32 | Should -Not -BeNullOrEmpty
         (Get-CompatErrorExitCode -ErrorRecord $errCombo32) | Should -Be 23
+
+        # Bloqueio de DXVK / dxvk+optiscaler em jogo DirectX 12 sem -Force (exit 24)
+        $gameDx12 = Join-Path -Path $TestDrive -ChildPath 'Dx12BlockedGame'
+        New-Item -ItemType Directory -Path $gameDx12 -Force | Out-Null
+        $exeDx12 = Join-Path -Path $gameDx12 -ChildPath 'Game12.exe'
+        [void](New-MockPEFile -Path $exeDx12 -Architecture x64 -ImportedDlls @('dxgi.dll', 'd3d11.dll'))
+        [System.IO.File]::WriteAllBytes((Join-Path -Path $gameDx12 -ChildPath 'amd_fidelityfx_dx12.dll'), [byte[]]@(0x4D, 0x5A, 0x90, 0x00))
+        $errDx12 = $null
+        try {
+            [void](Install-CompatLayer -GamePath $gameDx12 -ExePath $exeDx12 -Component 'dxvk+optiscaler' -NonInteractive -Confirm:$false)
+        }
+        catch { $errDx12 = $_ }
+        $errDx12 | Should -Not -BeNullOrEmpty
+        (Get-CompatErrorExitCode -ErrorRecord $errDx12) | Should -Be 24
+        $errDx12.Exception.Message | Should -Match 'DirectX 12'
     }
 
     It 'disponibiliza presets recomendados para RX580, RDNA2 (FSR4+AMD/XeSS FG e FSR3.1+AMD), RDNA3, RDNA4 e Arc Gen1/2/3' {

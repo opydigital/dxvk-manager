@@ -201,6 +201,12 @@ function Install-CompatLayer {
             Invoke-CompatFailure -ExitCode 23 -Message ("OptiScaler requires a 64-bit (x64) game executable; detected '{0}'." -f $targetArch) -GamePath $safeGamePath
         }
 
+        $wantsDxvk = (($selectedComponents -contains 'dxvk') -or ($selectedComponents -contains 'dxvk-legacy'))
+        $isDx12Game = ($detectedApis -contains 'd3d12') -or (Test-DirectoryDx12Indicator -DirectoryPath $target.TargetDir -GamePath $safeGamePath)
+        if ($wantsDxvk -and $isDx12Game -and -not $Force) {
+            Invoke-CompatFailure -ExitCode 24 -Message ("DirectX 12 game detected in '{0}'. DXVK only supports DirectX 8/9/10/11 and its dxgi.dll will crash DX12 games. Use 'optiscaler' alone for native DX12 upscaling/FG (or 'vkd3d-proton' for DX12-to-Vulkan). Pass -Force to override." -f $target.TargetDir) -GamePath $safeGamePath
+        }
+
         $manifest = Read-CompatManifest -GamePath $safeGamePath
         if (-not $manifest) {
             $manifest = [PSCustomObject]@{
