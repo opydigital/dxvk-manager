@@ -544,7 +544,7 @@ namespace DXVKManager.Native {
                         $st.IsUpdatingOsUi = $true
                         try {
                             $st.Controls['chkOsDxvkCombo'].IsChecked = $false
-                            & $st.OsHelpers.SelectItem $st.Controls['cmbOsProxyDll'] 'dxgi.dll'
+                            & $st.OsHelpers.SelectItem $st.Controls['cmbOsProxyDll'] 'winmm.dll'
                         }
                         finally {
                             $st.IsUpdatingOsUi = $false
@@ -915,7 +915,7 @@ namespace DXVKManager.Native {
         else {
             & $h.SetOpt $secs $flat 'Inputs' 'UseFsr2Dx11Inputs' 'auto'
             if ($CtxObj.ActiveOsPresetId -eq 'vkd3d-optiscaler-combo') {
-                & $h.SetOpt $secs $flat 'FSR' 'UpscalerIndex' '1'
+                & $h.SetOpt $secs $flat 'FSR' 'UpscalerIndex' '0'
                 & $h.SetOpt $secs $flat 'FSR' 'FsrAgilitySDKUpgrade' 'false'
                 & $h.SetOpt $secs $flat 'Inputs' 'UseFsr2Dx11Inputs' 'false'
                 & $h.SetOpt $secs $flat 'NvApi' 'OverrideNvapiDll' 'false'
@@ -1099,7 +1099,7 @@ namespace DXVKManager.Native {
             }
             elseif ($presetId -eq 'vkd3d-optiscaler-combo') {
                 $ctrl['chkOsDxvkCombo'].IsChecked = $false
-                & $h.SelectItem $ctrl['cmbOsProxyDll'] 'dxgi.dll'
+                & $h.SelectItem $ctrl['cmbOsProxyDll'] 'winmm.dll'
             }
         }
         finally {

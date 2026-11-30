@@ -712,13 +712,13 @@ function Get-OptiScalerRecommendedPreset {
             }
         },
         @{
-            Id = 'vkd3d-optiscaler-combo'; Name = 'VKD3D-Proton + OptiScaler (DX12 x64 -> Vulkan - dxgi.dll)'; Vendor = 'AMD'; Tier = 'RDNA3'; FgEnabled = $false; FgMode = 'None'
+            Id = 'vkd3d-optiscaler-combo'; Name = 'VKD3D-Proton + OptiScaler (DX12 x64 -> Vulkan - winmm.dll)'; Vendor = 'AMD'; Tier = 'RDNA3'; FgEnabled = $false; FgMode = 'None'
             Dx12 = 'fsr31'; Dx11 = 'fsr31'; Vk = 'fsr31'
-            DescEn = 'Combined VKD3D-Proton + OptiScaler for 64-bit DX12 games on Vulkan: uses dxgi.dll proxy, disables Agility SDK & NvApi overrides to protect VKD3D-Proton d3d12core.dll, and uses FSR 3.1.5.'
-            DescPt = 'Modo combinado VKD3D-Proton + OptiScaler para jogos DX12 64-bit via Vulkan: usa dxgi.dll, desativa Agility SDK e NvApi override para proteger a d3d12core.dll do VKD3D-Proton e usa FSR 3.1.5.'
-            DescEs = 'Modo combinado VKD3D-Proton + OptiScaler para juegos DX12 64-bit via Vulkan: usa dxgi.dll, desactiva Agility SDK y NvApi override para proteger d3d12core.dll de VKD3D-Proton y usa FSR 3.1.5.'
+            DescEn = 'Combined VKD3D-Proton + OptiScaler for 64-bit DX12 games on Vulkan: uses winmm.dll proxy alongside VKD3D-Proton DXVK dxgi.dll bridge, disables Agility SDK & NvApi overrides, and uses FSR 4/3.1.'
+            DescPt = 'Modo combinado VKD3D-Proton + OptiScaler para jogos DX12 64-bit via Vulkan: usa winmm.dll junto com a ponte dxgi.dll do DXVK para VKD3D-Proton, desativa Agility SDK e NvApi override e usa FSR 4/3.1.'
+            DescEs = 'Modo combinado VKD3D-Proton + OptiScaler para juegos DX12 64-bit via Vulkan: usa winmm.dll junto con el puente dxgi.dll de DXVK para VKD3D-Proton, desactiva Agility SDK y NvApi override y usa FSR 4/3.1.'
             Extras = @{
-                'FSR.UpscalerIndex' = '1'
+                'FSR.UpscalerIndex' = '0'
                 'FSR.FsrAgilitySDKUpgrade' = 'false'
                 'FrameGen.Enabled' = 'false'
                 'Inputs.UseFsr2Dx11Inputs' = 'false'

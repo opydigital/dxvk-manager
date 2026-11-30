@@ -148,8 +148,8 @@
       "redistributable": true,
       "requiresSourceNotice": true,
       "slots": {
-        "x32": ["d3d12.dll", "d3d12core.dll"],
-        "x64": ["d3d12.dll", "d3d12core.dll"]
+        "x32": ["d3d12.dll", "d3d12core.dll", "dxgi.dll"],
+        "x64": ["d3d12.dll", "d3d12core.dll", "dxgi.dll"]
       },
       "discoverDllsAtRuntime": true,
       "requires": {

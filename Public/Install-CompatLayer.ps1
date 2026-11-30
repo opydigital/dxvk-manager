@@ -205,13 +205,14 @@ function Install-CompatLayer {
             Invoke-CompatFailure -ExitCode 23 -Message ("OptiScaler requires a 64-bit (x64) game executable; detected '{0}'." -f $targetArch) -GamePath $safeGamePath
         }
 
+        $manifest = Read-CompatManifest -GamePath $safeGamePath
+        $hasVkd3dPlanned = ($selectedComponents -contains 'vkd3d-proton') -or ($manifest -and ($manifest.layers | Where-Object { $_.componentId -eq 'vkd3d-proton' }).Count -gt 0)
         $wantsDxvk = (($selectedComponents -contains 'dxvk') -or ($selectedComponents -contains 'dxvk-legacy'))
         $isDx12Game = ($detectedApis -contains 'd3d12') -or (Test-DirectoryDx12Indicator -DirectoryPath $target.TargetDir -GamePath $safeGamePath)
-        if ($wantsDxvk -and $isDx12Game -and -not $Force) {
+        if ($wantsDxvk -and $isDx12Game -and -not $hasVkd3dPlanned -and -not $Force) {
             Invoke-CompatFailure -ExitCode 24 -Message ("DirectX 12 game detected in '{0}'. DXVK only supports DirectX 8/9/10/11 and its dxgi.dll will crash DX12 games. Use 'optiscaler' alone for native DX12 upscaling/FG, or 'vkd3d-proton' / 'vkd3d-proton+optiscaler' for DX12-to-Vulkan. Pass -Force to override." -f $target.TargetDir) -GamePath $safeGamePath
         }
 
-        $manifest = Read-CompatManifest -GamePath $safeGamePath
         if (-not $manifest) {
             $manifest = [PSCustomObject]@{
                 schemaVersion    = 2
@@ -337,10 +338,10 @@ function Install-CompatLayer {
                         $dxvkCoInstalled = ($selectedComponents | Where-Object { $_ -in @('dxvk', 'dxvk-legacy', 'd8vk') }).Count -gt 0 -or
                             ($manifest.layers | Where-Object { $_.componentId -in @('dxvk', 'dxvk-legacy', 'd8vk') }).Count -gt 0 -or
                             (Test-Path -LiteralPath $dxgiPath -PathType Leaf)
-                        if ($dxvkCoInstalled) {
+                        if ($dxvkCoInstalled -or $vkd3dCoInstalled) {
                             $winmmPath = Join-Path -Path $target.TargetDir -ChildPath 'winmm.dll'
                             $chosenProxy = if (Test-Path -LiteralPath $winmmPath -PathType Leaf) { 'version.dll' } else { 'winmm.dll' }
-                            Write-Warning ("DXVK/wrapper detected on dxgi.dll; installing OptiScaler in combined mode as '{0}'." -f $chosenProxy)
+                            Write-Warning ("DXVK/VKD3D-Proton/wrapper detected on dxgi.dll; installing OptiScaler in combined mode as '{0}'." -f $chosenProxy)
                         }
                         else {
                             $chosenProxy = 'dxgi.dll'
@@ -390,6 +391,22 @@ function Install-CompatLayer {
                         $leaf = (Split-Path -Path $sp -Leaf).ToLowerInvariant()
                         if ($allowedSlotsForArch.Count -eq 0 -or ($allowedSlotsForArch -contains $leaf)) {
                             [void]$installPlan.Add([PSCustomObject]@{ SourcePath = $sp; TargetSlot = $leaf })
+                        }
+                    }
+                    if ($compId -eq 'vkd3d-proton' -and -not $LocalPackage) {
+                        $hasDxgiInPlan = ($installPlan | Where-Object { $_.TargetSlot -eq 'dxgi.dll' }).Count -gt 0
+                        if (-not $hasDxgiInPlan) {
+                            $dxvkComp = $catalog | Where-Object { $_.id -eq 'dxvk' } | Select-Object -First 1
+                            if ($dxvkComp) {
+                                $dxvkAsset = Get-ComponentAsset -Component $dxvkComp.raw @netParams
+                                $dxvkStaging = Join-Path -Path ([System.IO.Path]::GetTempPath()) -ChildPath ('dxvkmgr_stage_dxgi_' + [guid]::NewGuid().ToString('N'))
+                                [void]$stagingDirs.Add($dxvkStaging)
+                                $dxvkExpanded = Expand-CompatArchive -ArchivePath $dxvkAsset.ArchivePath -DestinationDir $dxvkStaging
+                                $dxgiBridgeSrc = @($dxvkExpanded.DiscoveredDlls[$targetArch]) | Where-Object { (Split-Path -Path $_ -Leaf) -ieq 'dxgi.dll' } | Select-Object -First 1
+                                if ($dxgiBridgeSrc) {
+                                    [void]$installPlan.Add([PSCustomObject]@{ SourcePath = $dxgiBridgeSrc; TargetSlot = 'dxgi.dll' })
+                                }
+                            }
                         }
                     }
                     if ($installPlan.Count -eq 0) {
