@@ -134,6 +134,13 @@
 
     $remainingLayers = @($layers | Where-Object { $targetLayers.componentId -notcontains $_.componentId })
     $manifest.layers = $remainingLayers
+    $remainingLayerIds = @($remainingLayers | Select-Object -ExpandProperty componentId)
+    if ($manifest.slots) {
+        $orphanedSlots = @($manifest.slots.PSObject.Properties | Where-Object { -not $_.Value -or ($remainingLayerIds -notcontains $_.Value.owner) } | Select-Object -ExpandProperty Name)
+        foreach ($osName in $orphanedSlots) {
+            $manifest.slots.PSObject.Properties.Remove($osName)
+        }
+    }
 
     if ($remainingLayers.Count -eq 0) {
         if (-not $KeepConfig -and $manifest.targetDir) {
