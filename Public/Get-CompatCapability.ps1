@@ -29,7 +29,7 @@
     }
 
     if (-not $vk.VulkanPresent) {
-        [void]$warnings.Add('No functional Vulkan ICD detected; DXVK and VKD3D-Proton are blocked (use non-Vulkan track).')
+        [void]$warnings.Add('No functional Vulkan ICD detected; DXVK is blocked (use non-Vulkan track).')
     }
     elseif ($vk.IsSoftwareRasterizer) {
         [void]$warnings.Add('Software Vulkan ICD detected (SwiftShader/Lavapipe); performance will be very low (CPU rendering).')

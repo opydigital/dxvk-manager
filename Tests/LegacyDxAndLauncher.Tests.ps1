@@ -5,8 +5,8 @@
     Import-Module (Join-Path -Path $PSScriptRoot -ChildPath 'TestHelpers.psm1') -Force
 }
 
-Describe 'VKD3D-Proton, Validacao V03/V04 e Launcher Isolado' {
-    It 'instala d3d12 e d3d12core via -LocalPackage e valida VKD3D_* sem alterar env da sessao' {
+Describe 'DXWrapper (DirectX 1-7), Validacao V03 e Launcher Isolado' {
+    It 'instala ddraw, dxwrapper e dxwrapper.ini via -LocalPackage e isola env do launcher' {
         Mock -ModuleName DXVKManager Get-CompatCapability {
             return [PSCustomObject]@{
                 Gpus = @([PSCustomObject]@{ Index = 0; Name = 'AMD RX 7900'; VendorId = '1002'; DeviceId = '744C'; Vendor = 'AMD'; DriverVersion = '31.0'; DriverAgeDays = 10; Generation = 'RDNA3'; WindowsVulkanCeiling = '1.3'; KnownNotes = $null; IsIntegrated = $false })
@@ -18,24 +18,34 @@ Describe 'VKD3D-Proton, Validacao V03/V04 e Launcher Isolado' {
             }
         }
 
-        $game = Join-Path $TestDrive 'GameD3D12'
+        $game = Join-Path $TestDrive 'GameDX7'
         New-Item -ItemType Directory -Path $game -Force | Out-Null
-        $exe = New-MockPEFile -Path (Join-Path $game 'Game12.exe') -Architecture 'x64' -ImportedDlls @('d3d12.dll')
-        $pkg = New-MockZipPackage -ZipPath (Join-Path $TestDrive 'vkd3d.zip') -X32Dlls @('d3d12.dll', 'd3d12core.dll') -X64Dlls @('d3d12.dll', 'd3d12core.dll')
+        $exe = New-MockPEFile -Path (Join-Path $game 'GameDX7.exe') -Architecture 'x32' -ImportedDlls @('ddraw.dll')
 
-        $res = Install-CompatLayer -GamePath $game -ExePath $exe -Component 'vkd3d-proton' -LocalPackage $pkg -Env @{ VKD3D_CONFIG = 'dxr' } -NonInteractive
-        $res.Architecture | Should -Be 'x64'
-        (Test-Path (Join-Path $game 'd3d12.dll')) | Should -Be $true
-        (Test-Path (Join-Path $game 'd3d12core.dll')) | Should -Be $true
+        $pkgStage = Join-Path $TestDrive 'dxw_stage'
+        New-Item -ItemType Directory -Path $pkgStage -Force | Out-Null
+        [void](New-MockPEFile -Path (Join-Path $pkgStage 'ddraw.dll') -Architecture 'x32')
+        [void](New-MockPEFile -Path (Join-Path $pkgStage 'dxwrapper.dll') -Architecture 'x32')
+        Set-Content -LiteralPath (Join-Path $pkgStage 'dxwrapper.ini') -Value "[Compatibility]`r`nDd7to9 = 1" -Encoding ASCII
+        $pkg = Join-Path $TestDrive 'dx7.games.zip'
+        Add-Type -AssemblyName System.IO.Compression.FileSystem -ErrorAction SilentlyContinue
+        [System.IO.Compression.ZipFile]::CreateFromDirectory($pkgStage, $pkg)
+
+        $res = Install-CompatLayer -GamePath $game -ExePath $exe -Component 'dxwrapper' -LocalPackage $pkg -Env @{ DXVK_HUD = 'fps' } -NonInteractive
+        $res.Architecture | Should -Be 'x32'
+        (Test-Path (Join-Path $game 'ddraw.dll')) | Should -Be $true
+        (Test-Path (Join-Path $game 'dxwrapper.dll')) | Should -Be $true
+        (Test-Path (Join-Path $game 'dxwrapper.ini')) | Should -Be $true
+        (Get-Content (Join-Path $game 'dxwrapper.ini') -Raw) | Should -Match 'Dd7to9\s*=\s*1'
         (Test-Path (Join-Path $game '.compat\launch.cmd')) | Should -Be $true
         (Test-Path (Join-Path $game '.compat\launch.ps1')) | Should -Be $true
 
         # Sessao PowerShell nao deve ter sido poluida
-        $env:VKD3D_CONFIG | Should -BeNullOrEmpty
+        $env:DXVK_HUD | Should -BeNullOrEmpty
 
         $dry = Start-CompatGame -GamePath $game -ShowEnv
         $dry.DryRun | Should -Be $true
-        $dry.Env['VKD3D_CONFIG'] | Should -Be 'dxr'
+        $dry.Env['DXVK_HUD'] | Should -Be 'fps'
     }
 
     It 'valida opcoes de dxvk.conf contra o dxvk.conf do release (V03)' {

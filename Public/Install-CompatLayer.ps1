@@ -12,30 +12,28 @@
     switch ($Track) {
         'modern' {
             switch ($apiLower) {
-                'd3d12' { return 'vkd3d-proton' }
-                'ddraw' { return 'dgvoodoo2' }
+                'd3d12' { return 'optiscaler' }
+                'ddraw' { return 'dxwrapper' }
                 'glide' { return 'dgvoodoo2' }
                 default { return 'dxvk' }
             }
         }
         'legacy' {
             switch ($apiLower) {
-                'd3d12' {
-                    Invoke-CompatFailure -ExitCode 24 -Message 'VKD3D-Proton exige Vulkan 1.3; bloqueado no trilho legacy (Vulkan 1.1).'
-                }
+                'd3d12' { return 'optiscaler' }
                 'd3d8' { return 'd8vk' }
-                'ddraw' { return 'dgvoodoo2' }
+                'ddraw' { return 'dxwrapper' }
                 'glide' { return 'dgvoodoo2' }
                 default { return 'dxvk-legacy' }
             }
         }
         'novulkan' {
             switch ($apiLower) {
-                'ddraw' { return 'ddrawcompat' }
+                'ddraw' { return 'dxwrapper' }
                 'glide' { return 'nglide' }
                 'd3d8' { return 'dgvoodoo2' }
                 'd3d12' {
-                    Invoke-CompatFailure -ExitCode 24 -Message 'D3D12 sem Vulkan deve usar o driver nativo do Windows; VKD3D-Proton bloqueado.'
+                    Invoke-CompatFailure -ExitCode 24 -Message 'DirectX 12 games on Windows should use the native D3D12 driver (or install optiscaler for x64 upscaling/FG).'
                 }
                 default { return 'wined3d-win' }
             }
@@ -188,10 +186,6 @@ function Install-CompatLayer {
                 $dxvkVariant
                 'optiscaler'
             }
-            elseif ($cItem -ieq 'vkd3d-proton+optiscaler') {
-                'vkd3d-proton'
-                'optiscaler'
-            }
             else {
                 $cItem
             }
@@ -206,11 +200,10 @@ function Install-CompatLayer {
         }
 
         $manifest = Read-CompatManifest -GamePath $safeGamePath
-        $hasVkd3dPlanned = ($selectedComponents -contains 'vkd3d-proton') -or ($manifest -and ($manifest.layers | Where-Object { $_.componentId -eq 'vkd3d-proton' }).Count -gt 0)
         $wantsDxvk = (($selectedComponents -contains 'dxvk') -or ($selectedComponents -contains 'dxvk-legacy'))
         $isDx12Game = ($detectedApis -contains 'd3d12') -or (Test-DirectoryDx12Indicator -DirectoryPath $target.TargetDir -GamePath $safeGamePath)
-        if ($wantsDxvk -and $isDx12Game -and -not $hasVkd3dPlanned -and -not $Force) {
-            Invoke-CompatFailure -ExitCode 24 -Message ("DirectX 12 game detected in '{0}'. DXVK only supports DirectX 8/9/10/11 and its dxgi.dll will crash DX12 games. Use 'optiscaler' alone for native DX12 upscaling/FG, or 'vkd3d-proton' / 'vkd3d-proton+optiscaler' for DX12-to-Vulkan. Pass -Force to override." -f $target.TargetDir) -GamePath $safeGamePath
+        if ($wantsDxvk -and $isDx12Game -and -not $Force) {
+            Invoke-CompatFailure -ExitCode 24 -Message ("DirectX 12 game detected in '{0}'. DXVK only supports DirectX 8/9/10/11 and its dxgi.dll will crash DX12 games. Use 'optiscaler' alone for native DX12 upscaling/FG. Pass -Force to override." -f $target.TargetDir) -GamePath $safeGamePath
         }
 
         if (-not $manifest) {
@@ -280,14 +273,6 @@ function Install-CompatLayer {
                     }
                 }
 
-                # Agility SDK warning for vkd3d-proton
-                if ($compId -eq 'vkd3d-proton') {
-                    $agility = Test-AgilitySdkPresence -TargetDir $target.TargetDir
-                    if ($agility.Detected) {
-                        Write-Warning ("Agility SDK detected at '{0}'. Verify compatibility with vkd3d-proton D3D12Core.dll." -f $agility.Path)
-                    }
-                }
-
                 # Resolver asset (rede com retry/cache ou -LocalPackage)
                 $netParams = @{}
                 if ($Proxy) { $netParams['Proxy'] = $Proxy }
@@ -331,17 +316,15 @@ function Install-CompatLayer {
                     }
 
                     $chosenProxy = $OptiScalerProxyDll.ToLowerInvariant()
-                    $vkd3dCoInstalled = ($selectedComponents -contains 'vkd3d-proton') -or
-                        ($manifest.layers | Where-Object { $_.componentId -eq 'vkd3d-proton' }).Count -gt 0
                     if ($chosenProxy -eq 'auto') {
                         $dxgiPath = Join-Path -Path $target.TargetDir -ChildPath 'dxgi.dll'
                         $dxvkCoInstalled = ($selectedComponents | Where-Object { $_ -in @('dxvk', 'dxvk-legacy', 'd8vk') }).Count -gt 0 -or
                             ($manifest.layers | Where-Object { $_.componentId -in @('dxvk', 'dxvk-legacy', 'd8vk') }).Count -gt 0 -or
                             (Test-Path -LiteralPath $dxgiPath -PathType Leaf)
-                        if ($dxvkCoInstalled -or $vkd3dCoInstalled) {
+                        if ($dxvkCoInstalled) {
                             $winmmPath = Join-Path -Path $target.TargetDir -ChildPath 'winmm.dll'
                             $chosenProxy = if (Test-Path -LiteralPath $winmmPath -PathType Leaf) { 'version.dll' } else { 'winmm.dll' }
-                            Write-Warning ("DXVK/VKD3D-Proton/wrapper detected on dxgi.dll; installing OptiScaler in combined mode as '{0}'." -f $chosenProxy)
+                            Write-Warning ("DXVK/wrapper detected on dxgi.dll; installing OptiScaler in combined mode as '{0}'." -f $chosenProxy)
                         }
                         else {
                             $chosenProxy = 'dxgi.dll'
@@ -368,9 +351,6 @@ function Install-CompatLayer {
                         if ([string]::IsNullOrWhiteSpace($relPath) -or ($relPath -match '^(?i)Licenses[\\/]')) {
                             continue
                         }
-                        if ($vkd3dCoInstalled -and ($relPath -match '^(?i)D3D12_Optiscaler[\\/]')) {
-                            continue
-                        }
                         $isCompanionDll = ($of.Extension -ieq '.dll' -and $of.Name -ine 'OptiScaler.dll')
                         $isCompanionIni = ($of.Name -ieq 'fakenvapi.ini')
                         if (-not $isCompanionDll -and -not $isCompanionIni) {
@@ -393,20 +373,14 @@ function Install-CompatLayer {
                             [void]$installPlan.Add([PSCustomObject]@{ SourcePath = $sp; TargetSlot = $leaf })
                         }
                     }
-                    if ($compId -eq 'vkd3d-proton' -and -not $LocalPackage) {
-                        $hasDxgiInPlan = ($installPlan | Where-Object { $_.TargetSlot -eq 'dxgi.dll' }).Count -gt 0
-                        if (-not $hasDxgiInPlan) {
-                            $dxvkComp = $catalog | Where-Object { $_.id -eq 'dxvk' } | Select-Object -First 1
-                            if ($dxvkComp) {
-                                $dxvkAsset = Get-ComponentAsset -Component $dxvkComp.raw @netParams
-                                $dxvkStaging = Join-Path -Path ([System.IO.Path]::GetTempPath()) -ChildPath ('dxvkmgr_stage_dxgi_' + [guid]::NewGuid().ToString('N'))
-                                [void]$stagingDirs.Add($dxvkStaging)
-                                $dxvkExpanded = Expand-CompatArchive -ArchivePath $dxvkAsset.ArchivePath -DestinationDir $dxvkStaging
-                                $dxgiBridgeSrc = @($dxvkExpanded.DiscoveredDlls[$targetArch]) | Where-Object { (Split-Path -Path $_ -Leaf) -ieq 'dxgi.dll' } | Select-Object -First 1
-                                if ($dxgiBridgeSrc) {
-                                    [void]$installPlan.Add([PSCustomObject]@{ SourcePath = $dxgiBridgeSrc; TargetSlot = 'dxgi.dll' })
-                                }
-                            }
+                    if ($compId -eq 'dxwrapper') {
+                        $dxwSearchDir = if ($assetInfo.LocalDir) { $assetInfo.LocalDir } else { $staging }
+                        $dxwIni = Get-ChildItem -LiteralPath $dxwSearchDir -Filter 'dxwrapper.ini' -Recurse -File -ErrorAction SilentlyContinue | Select-Object -First 1
+                        if ($dxwIni) {
+                            [void]$companionPlan.Add([PSCustomObject]@{
+                                SourcePath   = $dxwIni.FullName
+                                RelativePath = 'dxwrapper.ini'
+                            })
                         }
                     }
                     if ($installPlan.Count -eq 0) {
@@ -492,15 +466,9 @@ function Install-CompatLayer {
                 # Config
                 $configApplied = @{}
                 if (($Config -and $Config.Count -gt 0) -or $Preset) {
-                    if ($compRaw.configModel -eq 'file') {
+                    if ($compRaw.configModel -eq 'file' -and ($compId -in @('dxvk', 'dxvk-legacy', 'd8vk', 'optiscaler'))) {
                         $cfgRes = New-CompatConfig -GamePath $safeGamePath -Component $compId -Preset $Preset -Settings $Config -TargetDir $target.TargetDir -ReleaseConfPath $releaseConfPath
                         if ($cfgRes) { $configApplied = $cfgRes.Applied }
-                    }
-                    elseif ($compRaw.configModel -eq 'env') {
-                        $vCheck = Test-Vkd3dEnvOption -Env $Config
-                        foreach ($vkKey in $vCheck.Accepted.Keys) {
-                            $Env[$vkKey] = $vCheck.Accepted[$vkKey]
-                        }
                     }
                 }
 

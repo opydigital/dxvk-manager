@@ -4,7 +4,7 @@
         Seleciona o adaptador de GPU preferencial para configuracao por jogo.
     .DESCRIPTION
         Lista as GPUs detectadas e retorna parametros de filtro de dispositivo
-        para DXVK, VKD3D-Proton e loader Vulkan sem alterar o sistema globalmente.
+        para DXVK e loader Vulkan sem alterar o sistema globalmente.
     .EXAMPLE
         Select-CompatAdapter -Gpu 0
     #>
@@ -25,8 +25,7 @@
 
     $selected = $cap.Gpus[$Gpu]
     $envHints = @{
-        DXVK_FILTER_DEVICE_NAME  = $selected.Name
-        VKD3D_FILTER_DEVICE_NAME = $selected.Name
+        DXVK_FILTER_DEVICE_NAME = $selected.Name
     }
 
     return [PSCustomObject]@{

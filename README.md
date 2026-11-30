@@ -8,13 +8,13 @@
 
 **DXVKManager** is a modular PowerShell toolkit (`5.1` and `7+`) that lets you manage graphics translation, upscaling, frame generation, audio, input, and presentation compatibility layers **on a per-game basis** on native Windows 10/11 — without modifying system directories, global environment variables, or the Windows registry.
 
-Inspired by how Steam Proton bundles translation layers (`DXVK`, `VKD3D-Proton`, `FAudio`, game quirks, and isolated prefixes), DXVKManager brings a clean, reversible workflow to native Windows games: every game keeps its own `.compat\` profile containing backups, SHA256 manifests, isolated launch scripts, and optional A/B benchmark reports.
+Inspired by how Steam Proton bundles translation layers (`DXVK`, `DXWrapper`, `FAudio`, game quirks, and isolated prefixes), DXVKManager brings a clean, reversible workflow to native Windows games: every game keeps its own `.compat\` profile containing backups, SHA256 manifests, isolated launch scripts, and optional A/B benchmark reports.
 
 ## Key Features
 
 ### DirectX & Legacy Translation Layers
-- **Translate DirectX 8/9/10/11/12 safely**: install **DXVK**, **DXVK Legacy (1.10.3)**, **d8vk**, or **VKD3D-Proton** (D3D12) in the exact executable directory and architecture (`x32` or `x64`, detected via PE/COFF headers).
-- **Automatic GPU & Vulkan capability probing**: runs a mandatory capability check (`vulkan-1.dll` P/Invoke) before picking a layer. GPUs without Windows Vulkan drivers are blocked from DXVK/VKD3D and routed to non-Vulkan alternatives (**WineD3D for Windows**, **dgVoodoo2**, **DDrawCompat**, **cnc-ddraw**, **nGlide**).
+- **Translate DirectX 1–11 safely**: install **DXVK** (D3D8/9/10/11), **DXVK Legacy (1.10.3)**, **d8vk** (D3D8), or **DXWrapper** (`elishacloud/dxwrapper`, DirectDraw / DirectX 1–7 -> D3D9) in the exact executable directory and architecture (`x32` or `x64`, detected via PE/COFF headers). Native DirectX 12 games keep Windows' native D3D12 driver and can use **OptiScaler** directly for upscaling and Frame Generation.
+- **Automatic GPU & Vulkan capability probing**: runs a mandatory capability check (`vulkan-1.dll` P/Invoke) before picking a layer. GPUs without Windows Vulkan drivers are blocked from DXVK and routed to non-Vulkan alternatives (**DXWrapper**, **WineD3D for Windows**, **dgVoodoo2**, **DDrawCompat**, **cnc-ddraw**, **nGlide**).
 
 ### OptiScaler (`v0.9.5+`) Upscaling & Frame Generation
 - **Guided 3-step UX in the WPF GUI**:
@@ -30,7 +30,7 @@ Inspired by how Steam Proton bundles translation layers (`DXVK`, `VKD3D-Proton`,
 ### Vendor DXVK Optimizations, Safety & Benchmarking
 - **Vendor DXVK Optimization Profiles**: dedicated **Intel**, **AMD**, and **NVIDIA** `dxvk.conf` presets with GPL, compiler threads, and FrameGen-friendly FPS caps (`30`, `45`, `60+`), plus live preview.
 - **DLL slot protection & mod loader safety**: inspects occupied DLL slots (`dxgi.dll`, `d3d9.dll`, `d3d11.dll`, `d3d12.dll`, `dsound.dll`, `dinput8.dll`, `winmm.dll`, `version.dll`) and protects mod loaders like **Ultimate ASI Loader** from accidental overwrite.
-- **Isolated per-game launcher**: generates `.compat\launch.cmd` and `.compat\launch.ps1` using `System.Diagnostics.ProcessStartInfo` so environment variables like `VKD3D_CONFIG` or `DXVK_HUD` apply only to the game process.
+- **Isolated per-game launcher**: generates `.compat\launch.cmd` and `.compat\launch.ps1` using `System.Diagnostics.ProcessStartInfo` so environment variables like `DXVK_HUD` or `__COMPAT_LAYER` apply only to the game process.
 - **A/B Performance Benchmarking**: integrates with **Intel PresentMon** to compare baseline vs. layered frametimes (FPS average, 1% low, 0.1% low, and statistical verdict).
 - **Atomic backup & byte-for-byte restore**: every overwritten file is backed up with SHA256 verification and automatic rollback on failure.
 - **Multilingual UI (`en-us` / `pt-br` / `es-es`)**: available in both the dark-theme WPF GUI and PowerShell console menu.
@@ -39,11 +39,14 @@ Inspired by how Steam Proton bundles translation layers (`DXVK`, `VKD3D-Proton`,
 
 - **OS**: Windows 10 (1803 / Build 17134+, or 2004 / Build 19041+ for OptiScaler) or Windows 11
 - **PowerShell**: Windows PowerShell `5.1` or PowerShell `7+`
-- **Privileges**: Standard user (no Administrator privileges required)
+- **Privileges**: Standard user for games outside protected system folders (for example `D:\Games` or `C:\Games`). **If the game is installed inside `C:\Program Files` or `C:\Program Files (x86)`, PowerShell must be run as Administrator (elevated)** so DXVKManager can write compatibility DLLs and backups into the game directory.
 
 ## How to Install
 
-### Option 1: One-Line Bootstrap (Recommended, Official GUI, No Admin)
+> [!IMPORTANT]
+> **Games inside Program Files:** If your game is installed under `C:\Program Files` or `C:\Program Files (x86)`, right-click PowerShell and choose **Run as Administrator** (elevated) before running DXVKManager; otherwise Windows UAC will deny write access to the game's folder. For games in `D:\Games`, secondary drives, or user folders, standard user permissions work without elevation.
+
+### Option 1: One-Line Bootstrap (Recommended, Official GUI)
 
 Run this command in PowerShell to download the latest `manifest.json`, verify the package SHA256, install the module into your user `Modules` folder, and automatically launch the **DXVKManager GUI**:
 

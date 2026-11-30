@@ -28,7 +28,7 @@
     $reason = ''
     if (-not $vulkanPresent -or $null -eq $vkVer) {
         $track = 'novulkan'
-        $reason = 'No functional Vulkan ICD detected on system; DXVK and VKD3D-Proton require a Vulkan driver.'
+        $reason = 'No functional Vulkan ICD detected on system; DXVK requires a Vulkan driver.'
     }
     elseif ($vkVer -ge [version]'1.3.0') {
         $track = 'modern'
@@ -58,7 +58,7 @@
         $comp = $catalog.components | Where-Object { $_.id -eq $RequestedComponent } | Select-Object -First 1
         if ($comp -and $comp.targetApi -eq 'vulkan') {
             if (-not $vulkanPresent -or $null -eq $vkVer) {
-                Invoke-CompatFailure -ExitCode 24 -Message ("Component '{0}' blocked: {1} Use a non-Vulkan route (wined3d-win, dgvoodoo2, ddrawcompat, or cnc-ddraw)." -f $RequestedComponent, $reason)
+                Invoke-CompatFailure -ExitCode 24 -Message ("Component '{0}' blocked: {1} Use a non-Vulkan route (wined3d-win, dxwrapper, dgvoodoo2, ddrawcompat, or cnc-ddraw)." -f $RequestedComponent, $reason)
             }
             if ($comp.requires -and $comp.requires.vulkanMinVersion) {
                 $minReq = [version]$comp.requires.vulkanMinVersion

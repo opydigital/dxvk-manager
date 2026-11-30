@@ -204,14 +204,6 @@ Describe 'OptiScaler Parser, Perfis por Marca e Configuracao (OptiScaler.ini)' {
         $errCombo32 | Should -Not -BeNullOrEmpty
         (Get-CompatErrorExitCode -ErrorRecord $errCombo32) | Should -Be 23
 
-        $errVkdCombo32 = $null
-        try {
-            [void](Install-CompatLayer -GamePath $game32 -ExePath $exe32 -Component 'vkd3d-proton+optiscaler' -NonInteractive -Force -Confirm:$false)
-        }
-        catch { $errVkdCombo32 = $_ }
-        $errVkdCombo32 | Should -Not -BeNullOrEmpty
-        (Get-CompatErrorExitCode -ErrorRecord $errVkdCombo32) | Should -Be 23
-
         # Bloqueio de DXVK / dxvk+optiscaler em jogo DirectX 12 sem -Force (exit 24)
         $gameDx12 = Join-Path -Path $TestDrive -ChildPath 'Dx12BlockedGame'
         New-Item -ItemType Directory -Path $gameDx12 -Force | Out-Null
@@ -231,7 +223,7 @@ Describe 'OptiScaler Parser, Perfis por Marca e Configuracao (OptiScaler.ini)' {
     It 'disponibiliza presets recomendados para RX580, RDNA2 (FSR4+AMD/XeSS FG e FSR3.1+AMD), RDNA3, RDNA4 e Arc Gen1/2/3' {
         InModuleScope DXVKManager {
             $all = Get-OptiScalerRecommendedPreset
-            $all.Count | Should -Be 14
+            $all.Count | Should -Be 13
 
             (Resolve-OptiScalerRecommendedPresetForGpu -Vendor AMD -GpuName 'Radeon RX 9070 XT' -Generation 'RDNA4') | Should -Be 'rdna4-fsr4-fg-amd'
             (Resolve-OptiScalerRecommendedPresetForGpu -Vendor AMD -GpuName 'Radeon RX 7900 XTX' -Generation 'RDNA3') | Should -Be 'rdna3-fsr4-fg-amd'
@@ -279,14 +271,6 @@ Describe 'OptiScaler Parser, Perfis por Marca e Configuracao (OptiScaler.ini)' {
                 $arcP.Sections['FrameGen']['FGOutput'] | Should -Be 'xefg'
                 $arcP.Sections['Spoofing']['UEIntelAtomics'] | Should -Be 'true'
             }
-
-            $vkdCombo = Get-OptiScalerRecommendedPreset -PresetId 'vkd3d-optiscaler-combo'
-            $vkdCombo.Sections['Upscalers']['Dx12Upscaler'] | Should -Be 'fsr31'
-            $vkdCombo.Sections['FSR']['UpscalerIndex'] | Should -Be '0'
-            $vkdCombo.Sections['FSR']['FsrAgilitySDKUpgrade'] | Should -Be 'false'
-            $vkdCombo.Sections['FrameGen']['Enabled'] | Should -Be 'false'
-            $vkdCombo.Sections['Inputs']['UseFsr2Dx11Inputs'] | Should -Be 'false'
-            $vkdCombo.Sections['NvApi']['OverrideNvapiDll'] | Should -Be 'false'
         }
     }
 

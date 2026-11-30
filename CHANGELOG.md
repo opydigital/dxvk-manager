@@ -9,6 +9,10 @@
 - Expanded Pester test suite to 54 tests across 13 suites (`OptiScaler.Tests.ps1`, `Gui.Tests.ps1`, `MenuAndI18n.Tests.ps1`, and `Quality.Tests.ps1`) and updated `README.md` and project metadata.
 - Full Spanish (`es-es`) localization across the WPF GUI, interactive console menu, and OptiScaler preset descriptions (`Data/i18n/es-es.json`).
 
+- **DXWrapper** (`elishacloud/dxwrapper`) support for legacy DirectX 1–7 titles (`ddraw.dll`, `dxwrapper.dll`, and preconfigured `dxwrapper.ini`).
+- Expanded Quick Setup component help panel and descriptions across all three languages (`en-us`, `pt-br`, `es-es`).
+- Removed experimental `vkd3d-proton` (D3D12-to-Vulkan) layer and combinations in favor of native Windows D3D12 + standalone `optiscaler`.
+
 ## [0.0.2] - 2026-11-29
 
 ### Added

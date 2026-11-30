@@ -8,7 +8,7 @@ This file lists the verified licenses and obligations for third-party components
 |---|---|---|---|
 | **DXVK** & **DXVK Legacy (1.10.3)** | https://github.com/doitsujin/dxvk | Zlib | Retain copyright and Zlib license notice. |
 | **d8vk** | https://github.com/AlpyneDreams/d8vk | Zlib | Retain copyright and Zlib license notice. |
-| **VKD3D-Proton** | https://github.com/HansKristian-Work/vkd3d-proton | LGPL-2.1 | **LGPL-2.1**: corresponding source code available at https://github.com/HansKristian-Work/vkd3d-proton. |
+| **DXWrapper** | https://github.com/elishacloud/dxwrapper | Zlib | Retain copyright and Zlib license notice. |
 | **DXVK-NVAPI** | https://github.com/jp7677/dxvk-nvapi | MIT | Retain copyright and MIT license notice. |
 | **DDrawCompat** | https://github.com/narzoul/DDrawCompat | 0BSD | Permissive 0BSD license. |
 | **cnc-ddraw** | https://github.com/FunkyFr3sh/cnc-ddraw | MIT | Retain copyright and MIT license notice. |

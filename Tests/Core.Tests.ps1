@@ -83,7 +83,7 @@ Describe 'Nucleo Privado (Caminhos, PE, Hash, Rede, Extracao)' {
 
     It 'falha com exit 28 quando .tar.zst nao possui extractor disponivel' {
         InModuleScope DXVKManager {
-            $zst = Join-Path $TestDrive 'vkd3d.tar.zst'
+            $zst = Join-Path $TestDrive 'sample.tar.zst'
             [System.IO.File]::WriteAllBytes($zst, [byte[]]@(0x28, 0xB5, 0x2F, 0xFD, 0x00, 0x00))
             Mock Get-Command { return $null }
 

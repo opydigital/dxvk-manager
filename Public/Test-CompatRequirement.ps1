@@ -9,7 +9,7 @@
     .EXAMPLE
         Test-CompatRequirement
     .EXAMPLE
-        Test-CompatRequirement -GamePath "C:\Games\MyGame" -Component "vkd3d-proton"
+        Test-CompatRequirement -GamePath "C:\Games\MyGame" -Component "dxvk"
     #>
     [CmdletBinding()]
     param(

@@ -1,18 +1,15 @@
 ﻿function New-CompatConfig {
     <#
     .SYNOPSIS
-        Gera configuracao validada para DXVK (dxvk.conf), OptiScaler (OptiScaler.ini) ou VKD3D-Proton (env).
+        Gera configuracao validada para DXVK (dxvk.conf) ou OptiScaler (OptiScaler.ini).
     .DESCRIPTION
         Aplica preset de Data\presets.json e/ou settings customizados, validando
-        opcoes do DXVK contra o dxvk.conf do release (V03), opcoes do OptiScaler
-        contra o schema de OptiScaler.ini, e variaveis do VKD3D-Proton contra o
-        catalogo verificado (V04). Faz backup se existir.
+        opcoes do DXVK contra o dxvk.conf do release (V03) e opcoes do OptiScaler
+        contra o schema de OptiScaler.ini. Faz backup se existir.
     .EXAMPLE
         New-CompatConfig -GamePath "C:\Games\MyGame" -Component dxvk -Preset amd-legacy
     .EXAMPLE
         New-CompatConfig -GamePath "C:\Games\MyGame" -Component optiscaler -Preset optiscaler-amd
-    .EXAMPLE
-        New-CompatConfig -GamePath "C:\Games\MyGame" -Component vkd3d-proton -Settings @{ VKD3D_CONFIG = "dxr" }
     #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     param(
@@ -20,7 +17,7 @@
         [string]$GamePath,
 
         [Parameter()]
-        [ValidateSet('dxvk', 'dxvk-legacy', 'd8vk', 'vkd3d-proton', 'optiscaler')]
+        [ValidateSet('dxvk', 'dxvk-legacy', 'd8vk', 'optiscaler')]
         [string]$Component = 'dxvk',
 
         [Parameter()]
@@ -56,22 +53,6 @@
         foreach ($k in $Settings.Keys) {
             $merged[$k] = [string]$Settings[$k]
         }
-    }
-
-    if ($Component -eq 'vkd3d-proton') {
-        $vCheck = Test-Vkd3dEnvOption -Env $merged
-        if ($PSCmdlet.ShouldProcess($safeGamePath, 'Atualizar variaveis VKD3D-Proton no launcher')) {
-            $launcherRes = New-CompatLauncher -GamePath $safeGamePath -Env $vCheck.Accepted -NoLaunch
-            return [PSCustomObject]@{
-                PSTypeName    = 'DXVKManager.ConfigResult'
-                Component     = $Component
-                ConfigModel   = 'env'
-                ConfigPath    = $launcherRes.CmdPath
-                Applied       = $vCheck.Accepted
-                Rejected      = $vCheck.Unknown
-            }
-        }
-        return $null
     }
 
     if ($Component -eq 'optiscaler') {

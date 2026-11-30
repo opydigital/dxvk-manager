@@ -6,7 +6,7 @@
 }
 
 Describe 'Capability Probe e Gate Vulkan' {
-    It 'bloqueia dxvk e vkd3d-proton sem Vulkan e oferece rota novulkan (exit 24 se forcado)' {
+    It 'bloqueia dxvk sem Vulkan e oferece rota novulkan (exit 24 se forcado)' {
         Mock -ModuleName DXVKManager Get-GpuIdentity {
             return @([PSCustomObject]@{
                 Index = 0; Name = 'Intel(R) HD Graphics 4600'; VendorId = '8086'; DeviceId = '0412'
@@ -46,13 +46,27 @@ Describe 'Capability Probe e Gate Vulkan' {
         }
     }
 
-    It 'Vulkan 1.3 sem extensoes exigidas bloqueia vkd3d-proton com motivo' {
+    It 'Vulkan 1.3 sem extensoes exigidas bloqueia componente com motivo' {
+        Mock -ModuleName DXVKManager Get-CompatDataFile {
+            return [PSCustomObject]@{
+                components = @(
+                    [PSCustomObject]@{
+                        id        = 'mock-vk13-ext'
+                        targetApi = 'vulkan'
+                        requires  = [PSCustomObject]@{
+                            vulkanMinVersion = '1.3.0'
+                            vulkanExtensions = @('VK_KHR_timeline_semaphore', 'VK_EXT_robustness2')
+                        }
+                    }
+                )
+            }
+        }
         InModuleScope DXVKManager {
             $capNoExt = [PSCustomObject]@{
                 VulkanPresent = $true; VulkanApiVersionMax = '1.3.250'; Extensions = @('VK_KHR_swapchain')
             }
             $err = $null
-            try { Resolve-CompatTrack -Capability $capNoExt -RequestedComponent 'vkd3d-proton' } catch { $err = $_ }
+            try { Resolve-CompatTrack -Capability $capNoExt -RequestedComponent 'mock-vk13-ext' } catch { $err = $_ }
             (Get-CompatErrorExitCode -ErrorRecord $err) | Should -Be 24
             $err.Exception.Message | Should -Match 'missing Vulkan extensions'
         }

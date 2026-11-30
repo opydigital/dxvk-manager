@@ -7,6 +7,7 @@
     "d3d12.dll",
     "d3d12core.dll",
     "ddraw.dll",
+    "dxwrapper.dll",
     "dsound.dll",
     "dinput.dll",
     "dinput8.dll",
@@ -35,11 +36,11 @@
       "protectedModLoader": false
     },
     {
-      "ownerId": "vkd3d-proton",
+      "ownerId": "dxwrapper",
       "classification": "wrapper",
-      "productPatterns": ["vkd3d-proton", "vkd3d"],
-      "descriptionPatterns": ["vkd3d-proton"],
-      "companyPatterns": ["HansKristian"],
+      "productPatterns": ["dxwrapper", "DXWrapper"],
+      "descriptionPatterns": ["dxwrapper", "DXWrapper"],
+      "companyPatterns": ["Elisha"],
       "protectedModLoader": false
     },
     {

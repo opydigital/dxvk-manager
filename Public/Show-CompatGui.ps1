@@ -133,7 +133,7 @@ namespace DXVKManager.Native {
         'lblPreset', 'cmbPreset', 'lblLocalPackage', 'txtLocalPackage', 'btnBrowsePackage',
         'chkDeepScan', 'chkReplaceSlots', 'chkAcceptBanRisk',
         'dgCandidates', 'lblInstalledStack', 'dgSlots',
-        'txtDxvkHud', 'txtVkd3dConfig', 'txtCompatLayer', 'lblEnvVars', 'txtCustomEnv',
+        'txtDxvkHud', 'txtCompatLayer', 'lblEnvVars', 'txtCustomEnv',
         'btnGenLauncher', 'btnPreviewEnv', 'btnLaunchGame',
         'txtBenchDuration', 'cmbBenchMode', 'btnRunBench', 'txtBenchResult',
         'btnRefreshCap', 'lblGpuList', 'dgGpus', 'lblWarnings', 'txtCapWarnings',
@@ -157,9 +157,6 @@ namespace DXVKManager.Native {
         if ($comp.id -eq 'dxvk') {
             [void]$controls['cmbComponent'].Items.Add('dxvk+optiscaler')
         }
-        elseif ($comp.id -eq 'vkd3d-proton') {
-            [void]$controls['cmbComponent'].Items.Add('vkd3d-proton+optiscaler')
-        }
     }
     $controls['cmbComponent'].SelectedIndex = 0
 
@@ -175,25 +172,35 @@ namespace DXVKManager.Native {
     $getCompHelpText = {
         param([string]$CompId, [string]$Lang)
         $key = switch ($CompId) {
-            '(auto)'      { 'gui_comp_help_auto' }
-            'dxvk'        { 'gui_comp_help_dxvk' }
-            'dxvk-legacy' { 'gui_comp_help_dxvk_legacy' }
-            'd8vk'        { 'gui_comp_help_d8vk' }
-            'vkd3d-proton'{ 'gui_comp_help_vkd3d' }
-            'ddrawcompat' { 'gui_comp_help_ddraw' }
-            'cnc-ddraw'   { 'gui_comp_help_cnc' }
-            'wined3d-win' { 'gui_comp_help_novulkan' }
-            'dgvoodoo2'   { 'gui_comp_help_novulkan' }
-            'nglide'      { 'gui_comp_help_novulkan' }
-            'dsoal'       { 'gui_comp_help_audio' }
-            'openal-soft' { 'gui_comp_help_audio' }
-            'faudio'      { 'gui_comp_help_audio' }
-            'dinputto8'   { 'gui_comp_help_input' }
-            'xinput-plus' { 'gui_comp_help_input' }
-            'optiscaler'              { 'gui_comp_help_optiscaler' }
-            'dxvk+optiscaler'         { 'gui_comp_help_dxvk_optiscaler' }
-            'vkd3d-proton+optiscaler' { 'gui_comp_help_vkd3d_optiscaler' }
-            default                   { 'gui_comp_help_default' }
+            '(auto)'          { 'gui_comp_help_auto' }
+            'dxvk'            { 'gui_comp_help_dxvk' }
+            'dxvk+optiscaler' { 'gui_comp_help_dxvk_optiscaler' }
+            'dxvk-legacy'     { 'gui_comp_help_dxvk_legacy' }
+            'd8vk'            { 'gui_comp_help_d8vk' }
+            'dxwrapper'       { 'gui_comp_help_dxwrapper' }
+            'ddrawcompat'     { 'gui_comp_help_ddraw' }
+            'cnc-ddraw'       { 'gui_comp_help_cnc' }
+            'dgvoodoo2'       { 'gui_comp_help_dgvoodoo2' }
+            'wined3d-win'     { 'gui_comp_help_wined3d' }
+            'nglide'          { 'gui_comp_help_nglide' }
+            'dxvk-nvapi'      { 'gui_comp_help_dxvk_nvapi' }
+            'dxvk-gplasync'   { 'gui_comp_help_dxvk_gplasync' }
+            'mesa-dist-win'   { 'gui_comp_help_mesa' }
+            'lavapipe'        { 'gui_comp_help_lavapipe' }
+            'dsoal'           { 'gui_comp_help_dsoal' }
+            'openal-soft'     { 'gui_comp_help_openal' }
+            'indirectsound'   { 'gui_comp_help_indirectsound' }
+            'faudio'          { 'gui_comp_help_faudio' }
+            'winmm-cdaudio'   { 'gui_comp_help_cdaudio' }
+            'dinputto8'       { 'gui_comp_help_dinputto8' }
+            'xinput-plus'     { 'gui_comp_help_xinput' }
+            'reshade'         { 'gui_comp_help_reshade' }
+            'special-k'       { 'gui_comp_help_specialk' }
+            'magpie'          { 'gui_comp_help_magpie' }
+            'dxwnd'           { 'gui_comp_help_dxwnd' }
+            'optiscaler'      { 'gui_comp_help_optiscaler' }
+            'presentmon'      { 'gui_comp_help_presentmon' }
+            default           { 'gui_comp_help_default' }
         }
         return (Get-CompatText -Key $key -Language $Lang)
     }
@@ -519,10 +526,9 @@ namespace DXVKManager.Native {
 
                     $st.Controls['dgSlots'].ItemsSource = @($data.Slots)
 
-                    # Combined DXVK + OptiScaler or VKD3D-Proton + OptiScaler detection notice
+                    # Combined DXVK + OptiScaler detection notice
                     $topArch = if ($rows.Count -gt 0) { $rows[0].Architecture } else { '' }
                     $hasDxvk = ($stackObj.Installed -and ($stackObj.Layers | Where-Object { $_.componentId -in @('dxvk', 'dxvk-legacy') }).Count -gt 0)
-                    $hasVkd3d = ($stackObj.Installed -and ($stackObj.Layers | Where-Object { $_.componentId -eq 'vkd3d-proton' }).Count -gt 0)
                     if ($topArch -eq 'x32') {
                         $st.Controls['txtOsComboNotice'].Text = Get-CompatText -Key 'gui_os_notice_x32'
                         $st.Controls['txtOsComboNotice'].Visibility = [System.Windows.Visibility]::Visible
@@ -538,18 +544,6 @@ namespace DXVKManager.Native {
                         }
                         $st.Controls['txtOsComboNotice'].Text = Get-CompatText -Key 'gui_os_notice_dxvk_x64'
                         $st.Controls['txtOsComboNotice'].Visibility = [System.Windows.Visibility]::Visible
-                        & $st.OsHelpers.Refresh $st
-                    }
-                    elseif ($topArch -eq 'x64' -and $hasVkd3d) {
-                        $st.IsUpdatingOsUi = $true
-                        try {
-                            $st.Controls['chkOsDxvkCombo'].IsChecked = $false
-                            & $st.OsHelpers.SelectItem $st.Controls['cmbOsProxyDll'] 'winmm.dll'
-                        }
-                        finally {
-                            $st.IsUpdatingOsUi = $false
-                        }
-                        $st.Controls['txtOsComboNotice'].Visibility = [System.Windows.Visibility]::Collapsed
                         & $st.OsHelpers.Refresh $st
                     }
                     else {
@@ -914,18 +908,6 @@ namespace DXVKManager.Native {
         }
         else {
             & $h.SetOpt $secs $flat 'Inputs' 'UseFsr2Dx11Inputs' 'auto'
-            if ($CtxObj.ActiveOsPresetId -eq 'vkd3d-optiscaler-combo') {
-                & $h.SetOpt $secs $flat 'FSR' 'UpscalerIndex' '0'
-                & $h.SetOpt $secs $flat 'FSR' 'FsrAgilitySDKUpgrade' 'false'
-                & $h.SetOpt $secs $flat 'Inputs' 'UseFsr2Dx11Inputs' 'false'
-                & $h.SetOpt $secs $flat 'NvApi' 'OverrideNvapiDll' 'false'
-                foreach ($rmKey in @('FGIndex', 'Fsr4Update', 'Fsr4ForceEnableInt8')) {
-                    if ($secs.Contains('FSR') -and $secs['FSR'].Contains($rmKey)) {
-                        $secs['FSR'].Remove($rmKey)
-                    }
-                    $flat.Remove("FSR.$rmKey")
-                }
-            }
         }
 
         return [PSCustomObject]@{
@@ -1095,10 +1077,6 @@ namespace DXVKManager.Native {
             & $h.SelectItem $ctrl['cmbOsSpoofDxgi'] $(if ($secs.Contains('Spoofing') -and $secs['Spoofing'].Contains('Dxgi')) { $secs['Spoofing']['Dxgi'] } else { 'auto' })
             if ($presetId -eq 'dxvk-optiscaler-combo') {
                 $ctrl['chkOsDxvkCombo'].IsChecked = $true
-                & $h.SelectItem $ctrl['cmbOsProxyDll'] 'winmm.dll'
-            }
-            elseif ($presetId -eq 'vkd3d-optiscaler-combo') {
-                $ctrl['chkOsDxvkCombo'].IsChecked = $false
                 & $h.SelectItem $ctrl['cmbOsProxyDll'] 'winmm.dll'
             }
         }
@@ -1662,11 +1640,6 @@ namespace DXVKManager.Native {
             $osProxy = if ($ctrl['cmbOsProxyDll'].SelectedItem) { [string]$ctrl['cmbOsProxyDll'].SelectedItem.Content } else { '' }
             $installParams['OptiScalerProxyDll'] = if ($osProxy -and $osProxy -ne 'dxgi.dll') { $osProxy } else { 'auto' }
         }
-        elseif ($compSel -eq 'vkd3d-proton+optiscaler') {
-            $installParams['Component'] = @('vkd3d-proton+optiscaler')
-            $osProxy = if ($ctrl['cmbOsProxyDll'].SelectedItem) { [string]$ctrl['cmbOsProxyDll'].SelectedItem.Content } else { '' }
-            $installParams['OptiScalerProxyDll'] = if ([string]::IsNullOrWhiteSpace($osProxy) -or $osProxy -eq 'dxgi.dll') { 'auto' } else { $osProxy }
-        }
         elseif ($compSel -and $compSel -ne '(auto)') {
             $installParams['Component'] = @($compSel)
         }
@@ -1742,7 +1715,6 @@ namespace DXVKManager.Native {
         $ctrl = $CtxObj.Controls
         $envMap = @{}
         if (-not [string]::IsNullOrWhiteSpace($ctrl['txtDxvkHud'].Text)) { $envMap['DXVK_HUD'] = $ctrl['txtDxvkHud'].Text.Trim() }
-        if (-not [string]::IsNullOrWhiteSpace($ctrl['txtVkd3dConfig'].Text)) { $envMap['VKD3D_CONFIG'] = $ctrl['txtVkd3dConfig'].Text.Trim() }
         foreach ($line in ($ctrl['txtCustomEnv'].Text -split "`r?`n")) {
             if ($line -match '^\s*([^=]+?)\s*=\s*(.+?)\s*$') {
                 $envMap[$Matches[1]] = $Matches[2]
