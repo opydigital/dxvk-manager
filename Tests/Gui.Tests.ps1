@@ -49,8 +49,11 @@ Describe 'WPF GUI (Show-CompatGui) e Console Maximizer Seguro' {
             $gui.Controls['dgGpus'] | Should -Not -BeNullOrEmpty
             $gui.Controls['cmbComponent'].Items.Count | Should -BeGreaterThan 1
             $gui.Controls['cmbComponent'].Items | Should -Contain 'dxvk+optiscaler'
+            $gui.Controls['cmbComponent'].Items | Should -Contain 'vkd3d-proton+optiscaler'
             $gui.Controls['cmbComponent'].SelectedItem = 'dxvk+optiscaler'
             $gui.Controls['txtComponentHelp'].Text | Should -Match 'Combined Mode'
+            $gui.Controls['cmbComponent'].SelectedItem = 'vkd3d-proton+optiscaler'
+            $gui.Controls['txtComponentHelp'].Text | Should -Match 'DX12 -> Vulkan'
             $gui.Controls['cmbComponent'].SelectedIndex = 0
             $gui.Controls['cmbPreset'].Items.Count | Should -BeGreaterThan 1
             $gui.Controls['pbBusy'].Visibility.ToString() | Should -Be 'Collapsed'
@@ -75,7 +78,7 @@ Describe 'WPF GUI (Show-CompatGui) e Console Maximizer Seguro' {
             $gui.Controls['pnlOsTabUpscaling'].Visibility.ToString() | Should -Be 'Collapsed'
             $gui.Controls['btnOsTabUpscaling'].RaiseEvent((New-Object System.Windows.RoutedEventArgs ([System.Windows.Controls.Primitives.ButtonBase]::ClickEvent)))
 
-            $gui.Controls['cmbOsRecommendedPreset'].Items.Count | Should -Be 13
+            $gui.Controls['cmbOsRecommendedPreset'].Items.Count | Should -Be 14
             $gui.Controls['pnlOsAdvancedWrap'].Visibility.ToString() | Should -Be 'Collapsed'
             $gui.Controls['btnOsToggleAdvanced'].RaiseEvent((New-Object System.Windows.RoutedEventArgs ([System.Windows.Controls.Primitives.ButtonBase]::ClickEvent)))
             $gui.Controls['pnlOsAdvancedWrap'].Visibility.ToString() | Should -Be 'Visible'

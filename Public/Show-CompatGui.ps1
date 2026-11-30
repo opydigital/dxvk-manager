@@ -157,6 +157,9 @@ namespace DXVKManager.Native {
         if ($comp.id -eq 'dxvk') {
             [void]$controls['cmbComponent'].Items.Add('dxvk+optiscaler')
         }
+        elseif ($comp.id -eq 'vkd3d-proton') {
+            [void]$controls['cmbComponent'].Items.Add('vkd3d-proton+optiscaler')
+        }
     }
     $controls['cmbComponent'].SelectedIndex = 0
 
@@ -187,9 +190,10 @@ namespace DXVKManager.Native {
             'faudio'      { 'gui_comp_help_audio' }
             'dinputto8'   { 'gui_comp_help_input' }
             'xinput-plus' { 'gui_comp_help_input' }
-            'optiscaler'      { 'gui_comp_help_optiscaler' }
-            'dxvk+optiscaler' { 'gui_comp_help_dxvk_optiscaler' }
-            default           { 'gui_comp_help_default' }
+            'optiscaler'              { 'gui_comp_help_optiscaler' }
+            'dxvk+optiscaler'         { 'gui_comp_help_dxvk_optiscaler' }
+            'vkd3d-proton+optiscaler' { 'gui_comp_help_vkd3d_optiscaler' }
+            default                   { 'gui_comp_help_default' }
         }
         return (Get-CompatText -Key $key -Language $Lang)
     }
@@ -563,8 +567,9 @@ namespace DXVKManager.Native {
         HasScannedGame = $false
         CandidateRows  = @()
         LastCapability = $null
-        ActiveOsVendor = 'AMD'
-        IsUpdatingOsUi = $false
+        ActiveOsVendor   = 'AMD'
+        ActiveOsPresetId = ''
+        IsUpdatingOsUi   = $false
         SetBusy        = $setBusy
         WriteLog       = $writeGuiLog
         ApplyLanguage  = $applyLanguage
@@ -896,6 +901,16 @@ namespace DXVKManager.Native {
         }
         else {
             & $h.SetOpt $secs $flat 'Inputs' 'UseFsr2Dx11Inputs' 'auto'
+            if ($CtxObj.ActiveOsPresetId -eq 'vkd3d-optiscaler-combo') {
+                & $h.SetOpt $secs $flat 'FSR' 'UpscalerIndex' '1'
+                & $h.SetOpt $secs $flat 'FSR' 'FsrAgilitySDKUpgrade' 'false'
+                foreach ($rmKey in @('FGIndex', 'Fsr4Update', 'Fsr4ForceEnableInt8')) {
+                    if ($secs.Contains('FSR') -and $secs['FSR'].Contains($rmKey)) {
+                        $secs['FSR'].Remove($rmKey)
+                    }
+                    $flat.Remove("FSR.$rmKey")
+                }
+            }
         }
 
         return [PSCustomObject]@{
@@ -1026,6 +1041,7 @@ namespace DXVKManager.Native {
         $CtxObj.IsUpdatingOsUi = $true
         try {
             $CtxObj.ActiveOsVendor = $preset.Vendor
+            $CtxObj.ActiveOsPresetId = $presetId
             if ($preset.Vendor -eq 'AMD') {
                 $uiTier = if ($preset.Tier -eq 'RDNA1') { 'GCN' } else { $preset.Tier }
                 & $h.SelectItem $ctrl['cmbOsAmdTier'] $uiTier
@@ -1064,6 +1080,10 @@ namespace DXVKManager.Native {
             & $h.SelectItem $ctrl['cmbOsSpoofDxgi'] $(if ($secs.Contains('Spoofing') -and $secs['Spoofing'].Contains('Dxgi')) { $secs['Spoofing']['Dxgi'] } else { 'auto' })
             if ($presetId -eq 'dxvk-optiscaler-combo') {
                 $ctrl['chkOsDxvkCombo'].IsChecked = $true
+                & $h.SelectItem $ctrl['cmbOsProxyDll'] 'winmm.dll'
+            }
+            elseif ($presetId -eq 'vkd3d-optiscaler-combo') {
+                $ctrl['chkOsDxvkCombo'].IsChecked = $false
                 & $h.SelectItem $ctrl['cmbOsProxyDll'] 'winmm.dll'
             }
         }
@@ -1213,6 +1233,7 @@ namespace DXVKManager.Native {
         $CtxObj.IsUpdatingOsUi = $true
         try {
             $CtxObj.ActiveOsVendor = $Vendor
+            $CtxObj.ActiveOsPresetId = ''
             $shortcut = & $h.GetVal $ctrl['cmbOsShortcutKey'] '0x24'
 
             $prof = Get-OptiScalerVendorProfile `
@@ -1621,8 +1642,8 @@ namespace DXVKManager.Native {
             IAcceptBanRisk = $banRisk
         }
         if ($exeArg) { $installParams['ExePath'] = $exeArg }
-        if ($compSel -eq 'dxvk+optiscaler') {
-            $installParams['Component'] = @('dxvk+optiscaler')
+        if ($compSel -in @('dxvk+optiscaler', 'vkd3d-proton+optiscaler')) {
+            $installParams['Component'] = @($compSel)
             $osProxy = if ($ctrl['cmbOsProxyDll'].SelectedItem) { [string]$ctrl['cmbOsProxyDll'].SelectedItem.Content } else { '' }
             $installParams['OptiScalerProxyDll'] = if ($osProxy -and $osProxy -ne 'dxgi.dll') { $osProxy } else { 'auto' }
         }

@@ -6,7 +6,7 @@
     "channel":  "stable",
     "minPS":  "5.1",
     "url":  "https://github.com/opydigital/dxvk-manager/releases/download/v0.0.3/DXVKManager-0.0.3.zip",
-    "sha256":  "709be24a67cd6c3cca3ff587254cfb2c8c8184d07e6bf721346f85dff095e540",
+    "sha256":  "827e8da6fe55027def5d4f33424071d6804b564ef776419ebde5765dc63fecf6",
     "releaseDate":  "2026-11-29",
     "changelog":  "DXVKManager v0.0.3: OptiScaler v0.9.5+ integration (FSR4/XeSS/DLSS, RX 580/RDNA2-4/Arc presets, 60-165Hz targets), Combined DXVK+OptiScaler mode (winmm.dll/version.dll proxy + DX11 sanitization), and full en-us / pt-br / es-es localization."
 }
