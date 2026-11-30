@@ -1081,6 +1081,10 @@ namespace DXVKManager.Native {
                 $ctrl['chkOsDxvkCombo'].IsChecked = $true
                 & $h.SelectItem $ctrl['cmbOsProxyDll'] 'winmm.dll'
             }
+            else {
+                $ctrl['chkOsDxvkCombo'].IsChecked = $false
+                & $h.SelectItem $ctrl['cmbOsProxyDll'] 'auto'
+            }
         }
         finally {
             $CtxObj.IsUpdatingOsUi = $false
@@ -1252,6 +1256,8 @@ namespace DXVKManager.Native {
             $ctrl['chkOsUseFakenvapi'].IsChecked = ($Vendor -in @('AMD', 'Intel'))
             $ctrl['chkOsUeIntelAtomics'].IsChecked = ($Vendor -eq 'Intel')
             & $h.SelectItem $ctrl['cmbOsSpoofDxgi'] $(if ($Vendor -eq 'NVIDIA') { 'false' } else { 'auto' })
+            $ctrl['chkOsDxvkCombo'].IsChecked = $false
+            & $h.SelectItem $ctrl['cmbOsProxyDll'] 'auto'
         }
         finally {
             $CtxObj.IsUpdatingOsUi = $false

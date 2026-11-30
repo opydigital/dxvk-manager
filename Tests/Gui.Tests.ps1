@@ -116,6 +116,18 @@ Describe 'WPF GUI (Show-CompatGui) e Console Maximizer Seguro' {
             $gui.Controls['txtOsPreview'].Text | Should -Match 'UseFsr2Dx11Inputs=true'
             $gui.Controls['chkOsDxvkCombo'].IsChecked = $false
 
+            # Selecionar preset combinado e depois trocar para outro preset deve desmarcar chkOsDxvkCombo
+            $idxCombo = for ($i = 0; $i -lt $gui.Controls['cmbOsRecommendedPreset'].Items.Count; $i++) {
+                if ($gui.Controls['cmbOsRecommendedPreset'].Items[$i].Tag -eq 'dxvk-optiscaler-combo') { $i; break }
+            }
+            $gui.Controls['cmbOsRecommendedPreset'].SelectedIndex = $idxCombo
+            $gui.Controls['chkOsDxvkCombo'].IsChecked | Should -Be $true
+            $gui.Controls['cmbOsProxyDll'].SelectedItem.Content | Should -Be 'winmm.dll'
+
+            $gui.Controls['cmbOsRecommendedPreset'].SelectedIndex = $idxR3
+            $gui.Controls['chkOsDxvkCombo'].IsChecked | Should -Be $false
+            $gui.Controls['cmbOsProxyDll'].SelectedItem.Content | Should -Be 'auto'
+
             # Alternar idioma para pt-br via ComboBox
             $gui.Controls['cmbLanguage'].SelectedIndex = 1
             $gui.Controls['btnPurgeAll'].Content | Should -Be 'Remocao Completa'
