@@ -156,8 +156,7 @@
         "Upscalers.VulkanUpscaler": "fsr31",
         "FSR.UpscalerIndex": "1",
         "FSR.FGIndex": "1",
-        "fakenvapi.UseFakenvapi": "true",
-        "fakenvapi.LowLatencyOutput": "2",
+        "NvApi.OverrideNvapiDll": "true",
         "Menu.OverlayMenu": "true",
         "Menu.ShortcutKey": "0x24"
       },
@@ -183,8 +182,7 @@
         "FrameGen.FGOutput": "fsrfg",
         "FrameGen.DrawUIOverFG": "true",
         "OptiFG.HUDFix": "true",
-        "fakenvapi.UseFakenvapi": "true",
-        "fakenvapi.LowLatencyOutput": "2",
+        "NvApi.OverrideNvapiDll": "true",
         "Menu.OverlayMenu": "true",
         "Menu.ShortcutKey": "0x24"
       },
@@ -214,8 +212,7 @@
         "FrameGen.DrawUIOverFG": "true",
         "FSRFG.AllowAsync": "true",
         "OptiFG.HUDFix": "true",
-        "fakenvapi.UseFakenvapi": "true",
-        "fakenvapi.LowLatencyOutput": "3",
+        "NvApi.OverrideNvapiDll": "true",
         "Menu.OverlayMenu": "true",
         "Menu.ShortcutKey": "0x24"
       },
@@ -241,8 +238,7 @@
         "FrameGen.Enabled": "true",
         "FrameGen.FGInput": "upscaler",
         "FrameGen.FGOutput": "xefg",
-        "fakenvapi.UseFakenvapi": "true",
-        "fakenvapi.LowLatencyOutput": "4",
+        "NvApi.OverrideNvapiDll": "true",
         "Menu.OverlayMenu": "true",
         "Menu.ShortcutKey": "0x24"
       },
@@ -269,8 +265,7 @@
         "FrameGen.DrawUIOverFG": "true",
         "FSRFG.AllowAsync": "true",
         "OptiFG.HUDFix": "true",
-        "fakenvapi.UseFakenvapi": "true",
-        "fakenvapi.LowLatencyOutput": "3",
+        "NvApi.OverrideNvapiDll": "true",
         "Menu.OverlayMenu": "true",
         "Menu.ShortcutKey": "0x24"
       },
@@ -300,8 +295,7 @@
         "FrameGen.DrawUIOverFG": "true",
         "FSRFG.AllowAsync": "true",
         "OptiFG.HUDFix": "true",
-        "fakenvapi.UseFakenvapi": "true",
-        "fakenvapi.LowLatencyOutput": "3",
+        "NvApi.OverrideNvapiDll": "true",
         "Menu.OverlayMenu": "true",
         "Menu.ShortcutKey": "0x24"
       },
@@ -327,8 +321,7 @@
         "FrameGen.Enabled": "true",
         "FrameGen.FGInput": "upscaler",
         "FrameGen.FGOutput": "xefg",
-        "fakenvapi.UseFakenvapi": "true",
-        "fakenvapi.LowLatencyOutput": "4",
+        "NvApi.OverrideNvapiDll": "true",
         "Menu.OverlayMenu": "true",
         "Menu.ShortcutKey": "0x24"
       },
@@ -356,8 +349,7 @@
         "FrameGen.FGInput": "upscaler",
         "FrameGen.FGOutput": "fsrfg",
         "OptiFG.DisableHUDFix": "true",
-        "fakenvapi.UseFakenvapi": "true",
-        "fakenvapi.LowLatencyOutput": "3",
+        "NvApi.OverrideNvapiDll": "true",
         "Menu.OverlayMenu": "true",
         "Menu.ShortcutKey": "0x24"
       },
@@ -381,8 +373,7 @@
         "FrameGen.Enabled": "true",
         "FrameGen.FGInput": "upscaler",
         "FrameGen.FGOutput": "xefg",
-        "fakenvapi.UseFakenvapi": "true",
-        "fakenvapi.LowLatencyOutput": "4",
+        "NvApi.OverrideNvapiDll": "true",
         "Spoofing.UEIntelAtomics": "true",
         "Menu.OverlayMenu": "true",
         "Menu.ShortcutKey": "0x24"
@@ -407,8 +398,7 @@
         "FrameGen.Enabled": "true",
         "FrameGen.FGInput": "upscaler",
         "FrameGen.FGOutput": "xefg",
-        "fakenvapi.UseFakenvapi": "true",
-        "fakenvapi.LowLatencyOutput": "4",
+        "NvApi.OverrideNvapiDll": "true",
         "Spoofing.UEIntelAtomics": "true",
         "Menu.OverlayMenu": "true",
         "Menu.ShortcutKey": "0x24"
@@ -433,8 +423,7 @@
         "FrameGen.Enabled": "true",
         "FrameGen.FGInput": "upscaler",
         "FrameGen.FGOutput": "xefg",
-        "fakenvapi.UseFakenvapi": "true",
-        "fakenvapi.LowLatencyOutput": "4",
+        "NvApi.OverrideNvapiDll": "true",
         "Spoofing.UEIntelAtomics": "true",
         "Menu.OverlayMenu": "true",
         "Menu.ShortcutKey": "0x24"

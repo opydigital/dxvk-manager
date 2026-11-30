@@ -176,8 +176,8 @@ function Get-OptiScalerVendorProfile {
                     $label = 'FSR Auto (FSR 4 RDNA 3/4 / FSR 3.1.5)'
                 }
             }
-            $sections['fakenvapi'] = [ordered]@{
-                UseFakenvapi = 'true'
+            $sections['NvApi'] = [ordered]@{
+                OverrideNvapiDll = 'true'
             }
         }
         'Intel' {
@@ -202,8 +202,8 @@ function Get-OptiScalerVendorProfile {
                 BuildPipelines = 'true'
                 CreateHeaps    = 'true'
             }
-            $sections['fakenvapi'] = [ordered]@{
-                UseFakenvapi = 'true'
+            $sections['NvApi'] = [ordered]@{
+                OverrideNvapiDll = 'true'
             }
             $sections['Spoofing'] = [ordered]@{
                 UEIntelAtomics = 'true'
@@ -331,6 +331,7 @@ function Test-OptiScalerConfigOption {
         'Spoofing'      = @('SpoofedVendorId', 'SpoofedDeviceId', 'SpoofedGPUName', 'StreamlineSpoofing', 'Dxgi', 'DxgiFactoryWrapping', 'DxgiVRAM', 'Vulkan', 'VulkanExtensionSpoofing', 'VulkanVRAM', 'SpoofHAGS', 'D3DFeatureLevel', 'UEIntelAtomics', 'Registry', 'User32')
         'Plugins'       = @('Path', 'LoadAsiPlugins', 'LateAsiPluginsDelay', 'LoadSpecialK', 'LoadReshade', 'LoadCustomAmdxc64OnRdna2')
         'Menu'          = @('OverlayMenu', 'ShortcutKey', 'FGShortcutKey', 'FpsShortcutKey', 'FpsCycleShortcutKey', 'Scale', 'Height', 'ExtendedLimits', 'UseHQFont', 'FontSize', 'DisableSplash', 'ShowFps', 'FpsScale', 'FpsOverlayPos', 'FpsOverlayType', 'FpsOverlayHorizontal', 'FpsOverlayShowRatio', 'FpsOverlayCompactLabels', 'FpsOverlayHideAverages', 'LightTheme', 'Blur', 'BlurStrength')
+        'NvApi'         = @('OverrideNvapiDll', 'DisableFlipMetering', 'DontUseFakenvapiForXeLLOnNvidia')
         'Log'           = @('LogLevel', 'LogToFile', 'LogToConsole')
     }
     $keybindKeys = @('ShortcutKey', 'FGShortcutKey', 'FpsShortcutKey', 'FpsCycleShortcutKey')
@@ -341,7 +342,8 @@ function Test-OptiScalerConfigOption {
         'LoadAsiPlugins', 'LoadReshade', 'LoadSpecialK', 'EnableHotSwapping', 'UseFakenvapi',
         'OverrideVsync', 'ForceVsync', 'MipmapBiasFixedOverride', 'MipmapBiasOverrideAll',
         'DrawUIOverFG', 'HUDFix', 'DisableHUDFix', 'FpsOverlayHorizontal', 'FpsOverlayShowRatio', 'LightTheme',
-        'Fsr4Update', 'FsrAgilitySDKUpgrade', 'Fsr4EnableDebugView'
+        'Fsr4Update', 'FsrAgilitySDKUpgrade', 'Fsr4EnableDebugView',
+        'OverrideNvapiDll', 'DisableFlipMetering', 'DontUseFakenvapiForXeLLOnNvidia', 'UseFsr2Dx11Inputs'
     )
 
     $accepted = [ordered]@{}
@@ -555,7 +557,7 @@ function Get-OptiScalerRecommendedPreset {
             DescEs = 'Equilibrado para RX 580 clasica: reescalado FSR 3.1.5/2.2 con LatencyFlex y sin carga extra de Frame Gen.'
             Extras = @{
                 'FSR.UpscalerIndex' = '1'; 'FSR.FGIndex' = '1'
-                'fakenvapi.UseFakenvapi' = 'true'; 'fakenvapi.LowLatencyOutput' = '2'
+                'NvApi.OverrideNvapiDll' = 'true'
             }
         },
         @{
@@ -568,7 +570,7 @@ function Get-OptiScalerRecommendedPreset {
                 'FSR.UpscalerIndex' = '1'; 'FSR.FGIndex' = '1'
                 'FrameGen.Enabled' = 'true'; 'FrameGen.FGInput' = 'upscaler'; 'FrameGen.FGOutput' = 'fsrfg'; 'FrameGen.DrawUIOverFG' = 'true'
                 'OptiFG.HUDFix' = 'true'
-                'fakenvapi.UseFakenvapi' = 'true'; 'fakenvapi.LowLatencyOutput' = '2'
+                'NvApi.OverrideNvapiDll' = 'true'
             }
         },
         @{
@@ -581,7 +583,7 @@ function Get-OptiScalerRecommendedPreset {
                 'FSR.UpscalerIndex' = '0'; 'FSR.FGIndex' = '1'; 'FSR.Fsr4Update' = 'true'; 'FSR.Fsr4ForceEnableInt8' = '2'; 'FSR.FsrAgilitySDKUpgrade' = 'true'
                 'FrameGen.Enabled' = 'true'; 'FrameGen.FGInput' = 'upscaler'; 'FrameGen.FGOutput' = 'fsrfg'; 'FrameGen.DrawUIOverFG' = 'true'
                 'FSRFG.AllowAsync' = 'true'; 'OptiFG.HUDFix' = 'true'
-                'fakenvapi.UseFakenvapi' = 'true'; 'fakenvapi.LowLatencyOutput' = '3'
+                'NvApi.OverrideNvapiDll' = 'true'
             }
         },
         @{
@@ -593,7 +595,7 @@ function Get-OptiScalerRecommendedPreset {
             Extras = @{
                 'FSR.UpscalerIndex' = '0'; 'FSR.Fsr4Update' = 'true'; 'FSR.Fsr4ForceEnableInt8' = '2'; 'FSR.FsrAgilitySDKUpgrade' = 'true'
                 'FrameGen.Enabled' = 'true'; 'FrameGen.FGInput' = 'upscaler'; 'FrameGen.FGOutput' = 'xefg'
-                'fakenvapi.UseFakenvapi' = 'true'; 'fakenvapi.LowLatencyOutput' = '4'
+                'NvApi.OverrideNvapiDll' = 'true'
             }
         },
         @{
@@ -606,7 +608,7 @@ function Get-OptiScalerRecommendedPreset {
                 'FSR.UpscalerIndex' = '1'; 'FSR.FGIndex' = '1'
                 'FrameGen.Enabled' = 'true'; 'FrameGen.FGInput' = 'upscaler'; 'FrameGen.FGOutput' = 'fsrfg'; 'FrameGen.DrawUIOverFG' = 'true'
                 'FSRFG.AllowAsync' = 'true'; 'OptiFG.HUDFix' = 'true'
-                'fakenvapi.UseFakenvapi' = 'true'; 'fakenvapi.LowLatencyOutput' = '3'
+                'NvApi.OverrideNvapiDll' = 'true'
             }
         },
         @{
@@ -619,7 +621,7 @@ function Get-OptiScalerRecommendedPreset {
                 'FSR.UpscalerIndex' = '0'; 'FSR.FGIndex' = '1'; 'FSR.Fsr4Update' = 'true'; 'FSR.Fsr4ForceEnableInt8' = '1'; 'FSR.FsrAgilitySDKUpgrade' = 'true'
                 'FrameGen.Enabled' = 'true'; 'FrameGen.FGInput' = 'upscaler'; 'FrameGen.FGOutput' = 'fsrfg'; 'FrameGen.DrawUIOverFG' = 'true'
                 'FSRFG.AllowAsync' = 'true'; 'OptiFG.HUDFix' = 'true'
-                'fakenvapi.UseFakenvapi' = 'true'; 'fakenvapi.LowLatencyOutput' = '3'
+                'NvApi.OverrideNvapiDll' = 'true'
             }
         },
         @{
@@ -631,7 +633,7 @@ function Get-OptiScalerRecommendedPreset {
             Extras = @{
                 'FSR.UpscalerIndex' = '0'; 'FSR.Fsr4Update' = 'true'; 'FSR.Fsr4ForceEnableInt8' = '1'; 'FSR.FsrAgilitySDKUpgrade' = 'true'
                 'FrameGen.Enabled' = 'true'; 'FrameGen.FGInput' = 'upscaler'; 'FrameGen.FGOutput' = 'xefg'
-                'fakenvapi.UseFakenvapi' = 'true'; 'fakenvapi.LowLatencyOutput' = '4'
+                'NvApi.OverrideNvapiDll' = 'true'
             }
         },
         @{
@@ -644,7 +646,7 @@ function Get-OptiScalerRecommendedPreset {
                 'FSR.UpscalerIndex' = '0'; 'FSR.FGIndex' = '0'; 'FSR.Fsr4Update' = 'true'; 'FSR.Fsr4ForceEnableInt8' = '0'; 'FSR.FsrAgilitySDKUpgrade' = 'true'
                 'FrameGen.Enabled' = 'true'; 'FrameGen.FGInput' = 'upscaler'; 'FrameGen.FGOutput' = 'fsrfg'
                 'OptiFG.DisableHUDFix' = 'true'
-                'fakenvapi.UseFakenvapi' = 'true'; 'fakenvapi.LowLatencyOutput' = '3'
+                'NvApi.OverrideNvapiDll' = 'true'
             }
         },
         @{
@@ -656,7 +658,7 @@ function Get-OptiScalerRecommendedPreset {
             Extras = @{
                 'XeSS.BuildPipelines' = 'true'; 'XeSS.CreateHeaps' = 'true'
                 'FrameGen.Enabled' = 'true'; 'FrameGen.FGInput' = 'upscaler'; 'FrameGen.FGOutput' = 'xefg'
-                'fakenvapi.UseFakenvapi' = 'true'; 'fakenvapi.LowLatencyOutput' = '4'
+                'NvApi.OverrideNvapiDll' = 'true'
                 'Spoofing.UEIntelAtomics' = 'true'
             }
         },
@@ -669,7 +671,7 @@ function Get-OptiScalerRecommendedPreset {
             Extras = @{
                 'XeSS.BuildPipelines' = 'true'; 'XeSS.CreateHeaps' = 'true'
                 'FrameGen.Enabled' = 'true'; 'FrameGen.FGInput' = 'upscaler'; 'FrameGen.FGOutput' = 'xefg'
-                'fakenvapi.UseFakenvapi' = 'true'; 'fakenvapi.LowLatencyOutput' = '4'
+                'NvApi.OverrideNvapiDll' = 'true'
                 'Spoofing.UEIntelAtomics' = 'true'
             }
         },
@@ -682,7 +684,7 @@ function Get-OptiScalerRecommendedPreset {
             Extras = @{
                 'XeSS.BuildPipelines' = 'true'; 'XeSS.CreateHeaps' = 'true'
                 'FrameGen.Enabled' = 'true'; 'FrameGen.FGInput' = 'upscaler'; 'FrameGen.FGOutput' = 'xefg'
-                'fakenvapi.UseFakenvapi' = 'true'; 'fakenvapi.LowLatencyOutput' = '4'
+                'NvApi.OverrideNvapiDll' = 'true'
                 'Spoofing.UEIntelAtomics' = 'true'
             }
         },

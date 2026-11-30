@@ -71,27 +71,28 @@ Describe 'OptiScaler Parser, Perfis por Marca e Configuracao (OptiScaler.ini)' {
     It 'valida opcoes oficiais v0.9.5 em todas as secoes e aponta components.json para OptiScaler/OptiScaler' {
         InModuleScope DXVKManager {
             $check = Test-OptiScalerConfigOption -Settings ([ordered]@{
-                'FrameGen.Enabled'            = 'true'
-                'FrameGen.FGInput'            = 'upscaler'
-                'FrameGen.FGOutput'           = 'fsrfg'
-                'OptiFG.HUDFix'               = 'true'
-                'Framerate.FramerateLimit'    = '45'
-                'fakenvapi.UseFakenvapi'      = 'true'
-                'fakenvapi.LowLatencyOutput'  = '3'
-                'V-Sync.OverrideVsync'        = 'true'
-                'V-Sync.VulkanPresentMode'    = '1'
+                'FrameGen.Enabled'              = 'true'
+                'FrameGen.FGInput'              = 'upscaler'
+                'FrameGen.FGOutput'             = 'fsrfg'
+                'OptiFG.HUDFix'                 = 'true'
+                'Framerate.FramerateLimit'      = '45'
+                'NvApi.OverrideNvapiDll'        = 'true'
+                'FSR.Fsr4Update'                = 'true'
+                'FSR.Fsr4ForceEnableInt8'       = '1'
+                'FSR.FsrAgilitySDKUpgrade'      = 'true'
+                'V-Sync.OverrideVsync'          = 'true'
                 'Anisotropy.AnisotropyOverride' = '16'
-                'Mipmap.MipmapBiasOverride'   = '-1.0'
-                'Sharpness.Shader'            = 'rcas'
-                'OutputScaling.Enabled'       = 'true'
-                'CAS.Enabled'                 = 'true'
-                'Spoofing.SpoofHAGS'          = 'true'
-                'Inputs.EnableHotSwapping'    = 'true'
-                'Plugins.LoadAsiPlugins'      = 'true'
-                'Menu.FGShortcutKey'          = '0x24'
+                'Mipmap.MipmapBiasOverride'     = '-1.0'
+                'Sharpness.OverrideSharpness'   = 'true'
+                'OutputScaling.Enabled'         = 'true'
+                'CAS.Enabled'                   = 'true'
+                'Spoofing.SpoofHAGS'            = 'true'
+                'Inputs.EnableHotSwapping'      = 'true'
+                'Plugins.LoadAsiPlugins'        = 'true'
+                'Menu.FGShortcutKey'            = '0x24'
             })
             $check.Rejected.Count | Should -Be 0
-            $check.Accepted.Count | Should -Be 18
+            $check.Accepted.Count | Should -Be 19
         }
 
         $comp = Get-CompatComponent | Where-Object { $_.id -eq 'optiscaler' } | Select-Object -First 1
@@ -234,7 +235,7 @@ Describe 'OptiScaler Parser, Perfis por Marca e Configuracao (OptiScaler.ini)' {
 
             $rx580 = Get-OptiScalerRecommendedPreset -PresetId 'rx580-fsr31-balanced'
             $rx580.Sections['Upscalers']['Dx11Upscaler'] | Should -Be 'fsr22'
-            $rx580.Sections['fakenvapi']['LowLatencyOutput'] | Should -Be '2'
+            $rx580.Sections['NvApi']['OverrideNvapiDll'] | Should -Be 'true'
 
             $r2Amd = Get-OptiScalerRecommendedPreset -PresetId 'rdna2-fsr4-fg-amd'
             $r2Amd.Sections['FSR']['Fsr4Update'] | Should -Be 'true'
