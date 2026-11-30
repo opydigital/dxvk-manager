@@ -18,12 +18,18 @@ Describe 'WPF GUI (Show-CompatGui) e Console Maximizer Seguro' {
         }
     }
 
-    It 'Start-DXVKManager.cmd nao usa ponto-e-virgula no wt.exe' {
+    It 'Start-DXVKManager.cmd nao usa ponto-e-virgula no wt.exe e nao maximiza o console' {
         $cmdPath = Join-Path -Path $script:RepoRoot -ChildPath 'Start-DXVKManager.cmd'
         $rawCmd = Get-Content -LiteralPath $cmdPath -Raw
         $wtLine = ($rawCmd -split "`r?`n" | Where-Object { $_ -match 'wt\.exe' } | Select-Object -First 1)
         $wtLine | Should -Not -BeNullOrEmpty
         $wtLine | Should -Not -Match ';'
+        $rawCmd | Should -Not -Match 'wt\.exe\s+-M'
+        $rawCmd | Should -Not -Match 'start\s+""\s+/max'
+
+        $menuPath = Join-Path -Path (Join-Path -Path $script:RepoRoot -ChildPath 'Public') -ChildPath 'Show-CompatMenu.ps1'
+        $menuRaw = Get-Content -LiteralPath $menuPath -Raw -Encoding UTF8
+        $menuRaw | Should -Not -Match 'Set-CompatConsoleMaximized'
     }
 
     It 'carrega nova GUI com sidebar, otimizacoes Intel/AMD/NVIDIA e troca de idioma en-us e pt-br' {

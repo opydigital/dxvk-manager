@@ -1,7 +1,7 @@
 ﻿function Show-CompatMenu {
     <#
     .SYNOPSIS
-        Displays the interactive ASCII menu for DXVKManager (maximized PowerShell).
+        Displays the interactive ASCII menu for DXVKManager.
     .DESCRIPTION
         Interactive console layer for game discovery, GPU/Vulkan diagnostics,
         layer installation/removal, isolated launcher, A/B benchmarks, and
@@ -21,8 +21,6 @@
         [ValidateSet('en-us', 'pt-br', 'es-es')]
         [string]$Language
     )
-
-    [void](Set-CompatConsoleMaximized)
 
     if (-not [string]::IsNullOrWhiteSpace($Language)) {
         [void](Set-CompatLanguage -Language $Language)

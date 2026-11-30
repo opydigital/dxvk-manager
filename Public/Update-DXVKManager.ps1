@@ -91,6 +91,25 @@
         Get-ChildItem -LiteralPath $sourceRoot -Force | ForEach-Object {
             Copy-Item -LiteralPath $_.FullName -Destination $script:ModuleRoot -Recurse -Force
         }
+        if ($env:OS -eq 'Windows_NT') {
+            try {
+                Get-ChildItem -LiteralPath $script:ModuleRoot -Recurse -File -ErrorAction SilentlyContinue |
+                    Unblock-File -ErrorAction SilentlyContinue
+            }
+            catch {
+                Write-Verbose ('Could not unblock updated module files: {0}' -f $_.Exception.Message)
+            }
+
+            $currentPolicy = Get-ExecutionPolicy
+            if ($currentPolicy -notin @('Bypass', 'Unrestricted')) {
+                try {
+                    Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force -ErrorAction Stop
+                }
+                catch {
+                    Write-Verbose ('Could not adjust process ExecutionPolicy: {0}' -f $_.Exception.Message)
+                }
+            }
+        }
         Import-Module -Name (Join-Path -Path $script:ModuleRoot -ChildPath 'DXVKManager.psd1') -Force
 
         return [PSCustomObject]@{

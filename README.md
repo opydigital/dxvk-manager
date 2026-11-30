@@ -33,7 +33,7 @@ Inspired by how Steam Proton bundles translation layers (`DXVK`, `VKD3D-Proton`,
 - **Isolated per-game launcher**: generates `.compat\launch.cmd` and `.compat\launch.ps1` using `System.Diagnostics.ProcessStartInfo` so environment variables like `VKD3D_CONFIG` or `DXVK_HUD` apply only to the game process.
 - **A/B Performance Benchmarking**: integrates with **Intel PresentMon** to compare baseline vs. layered frametimes (FPS average, 1% low, 0.1% low, and statistical verdict).
 - **Atomic backup & byte-for-byte restore**: every overwritten file is backed up with SHA256 verification and automatic rollback on failure.
-- **Multilingual UI (`en-us` / `pt-br` / `es-es`)**: available in both the dark-theme WPF GUI and maximized PowerShell console menu.
+- **Multilingual UI (`en-us` / `pt-br` / `es-es`)**: available in both the dark-theme WPF GUI and PowerShell console menu.
 
 ## Requirements
 
@@ -69,7 +69,7 @@ Show-CompatMenu
    git clone https://github.com/opydigital/dxvk-manager.git
    cd dxvk-manager
    ```
-2. Double-click **`Start-DXVKManager-GUI.cmd`** (launches the WPF GUI) or **`Start-DXVKManager.cmd`** (opens PowerShell maximized with the console menu), or run:
+2. Double-click **`Start-DXVKManager-GUI.cmd`** (launches the WPF GUI) or **`Start-DXVKManager.cmd`** (opens PowerShell with the console menu), or run:
    ```powershell
    Import-Module .\DXVKManager.psd1 -Force
    Show-CompatGui

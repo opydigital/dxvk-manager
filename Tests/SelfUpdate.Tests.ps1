@@ -69,4 +69,15 @@ Describe 'Autoatualizacao via Manifesto SHA256' {
         [void][System.Management.Automation.Language.Parser]::ParseInput($bootstrapRaw, [ref]$tokens, [ref]$parseErrors)
         $parseErrors.Count | Should -Be 0
     }
+
+    It 'bootstrap.ps1 desbloqueia arquivos e usa ExecutionPolicy Process sem alterar escopos persistentes nem maximizar console' {
+        $root = Split-Path -Path $PSScriptRoot -Parent
+        $bootstrapPath = Join-Path -Path $root -ChildPath 'bootstrap.ps1'
+        $bootstrapRaw = Get-Content -LiteralPath $bootstrapPath -Raw -Encoding UTF8
+
+        $bootstrapRaw | Should -Match 'Set-ExecutionPolicy\s+-Scope\s+Process\s+-ExecutionPolicy\s+Bypass'
+        $bootstrapRaw | Should -Match 'Unblock-File'
+        $bootstrapRaw | Should -Not -Match '-Scope\s+(CurrentUser|LocalMachine)'
+        $bootstrapRaw | Should -Not -Match 'ShowWindow|ConsoleWindowV3'
+    }
 }

@@ -13,66 +13,6 @@ function Invoke-DXVKManagerBootstrap {
 
     $ErrorActionPreference = 'Stop'
 
-    # Maximize PowerShell console window safely (never touch hidden ConPTY PseudoConsoleWindow)
-    if (-not $env:CI -and $env:DXVKMANAGER_NO_MAXIMIZE -ne '1' -and [Environment]::UserInteractive -and $env:OS -eq 'Windows_NT') {
-        if (-not ('DXVKManager.Bootstrap.ConsoleWindowV3' -as [type])) {
-            try {
-                Add-Type -TypeDefinition @'
-using System;
-using System.Text;
-using System.Runtime.InteropServices;
-namespace DXVKManager.Bootstrap {
-    public static class ConsoleWindowV3 {
-        [DllImport("kernel32.dll", ExactSpelling = true)]
-        public static extern IntPtr GetConsoleWindow();
-        [DllImport("user32.dll", ExactSpelling = true)]
-        public static extern IntPtr GetForegroundWindow();
-        [DllImport("user32.dll", ExactSpelling = true)]
-        [return: MarshalAs(UnmanagedType.Bool)]
-        public static extern bool IsWindowVisible(IntPtr hWnd);
-        [DllImport("user32.dll", ExactSpelling = true)]
-        [return: MarshalAs(UnmanagedType.Bool)]
-        public static extern bool IsZoomed(IntPtr hWnd);
-        [DllImport("user32.dll", CharSet = CharSet.Auto)]
-        private static extern int GetClassName(IntPtr hWnd, StringBuilder lpClassName, int nMaxCount);
-        [DllImport("user32.dll", ExactSpelling = true)]
-        [return: MarshalAs(UnmanagedType.Bool)]
-        public static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);
-        public static string GetWindowClassName(IntPtr hWnd) {
-            if (hWnd == IntPtr.Zero) { return string.Empty; }
-            StringBuilder sb = new StringBuilder(256);
-            int len = GetClassName(hWnd, sb, sb.Capacity);
-            return len > 0 ? sb.ToString() : string.Empty;
-        }
-    }
-}
-'@ -ErrorAction SilentlyContinue | Out-Null
-            }
-            catch {
-                Write-Verbose 'Could not register console window helper.'
-            }
-        }
-        if ('DXVKManager.Bootstrap.ConsoleWindowV3' -as [type]) {
-            $cHwnd = [DXVKManager.Bootstrap.ConsoleWindowV3]::GetConsoleWindow()
-            $cClass = [DXVKManager.Bootstrap.ConsoleWindowV3]::GetWindowClassName($cHwnd)
-            $target = [IntPtr]::Zero
-            if ($cClass -eq 'ConsoleWindowClass') {
-                $target = $cHwnd
-            }
-            else {
-                $fg = [DXVKManager.Bootstrap.ConsoleWindowV3]::GetForegroundWindow()
-                if ([DXVKManager.Bootstrap.ConsoleWindowV3]::GetWindowClassName($fg) -eq 'CASCADIA_HOSTING_WINDOW_CLASS') {
-                    $target = $fg
-                }
-            }
-            if ($target -ne [IntPtr]::Zero -and
-                [DXVKManager.Bootstrap.ConsoleWindowV3]::IsWindowVisible($target) -and
-                -not [DXVKManager.Bootstrap.ConsoleWindowV3]::IsZoomed($target)) {
-                [void][DXVKManager.Bootstrap.ConsoleWindowV3]::ShowWindow($target, 3)
-            }
-        }
-    }
-
     try {
         [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
     }
@@ -114,6 +54,26 @@ namespace DXVKManager.Bootstrap {
         New-Item -ItemType Directory -Path $InstallBaseDir -Force | Out-Null
         Get-ChildItem -LiteralPath $srcDir -Force | ForEach-Object {
             Copy-Item -LiteralPath $_.FullName -Destination $InstallBaseDir -Recurse -Force
+        }
+
+        if ($env:OS -eq 'Windows_NT') {
+            try {
+                Get-ChildItem -LiteralPath $InstallBaseDir -Recurse -File -ErrorAction SilentlyContinue |
+                    Unblock-File -ErrorAction SilentlyContinue
+            }
+            catch {
+                Write-Verbose ('Could not unblock installed module files: {0}' -f $_.Exception.Message)
+            }
+
+            $currentPolicy = Get-ExecutionPolicy
+            if ($currentPolicy -notin @('Bypass', 'Unrestricted')) {
+                try {
+                    Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force -ErrorAction Stop
+                }
+                catch {
+                    Write-Verbose ('Could not adjust process ExecutionPolicy: {0}' -f $_.Exception.Message)
+                }
+            }
         }
 
         Import-Module -Name (Join-Path -Path $InstallBaseDir -ChildPath 'DXVKManager.psd1') -Force
