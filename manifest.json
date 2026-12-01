@@ -6,7 +6,7 @@
     "channel":  "stable",
     "minPS":  "5.1",
     "url":  "https://github.com/opydigital/dxvk-manager/releases/download/v0.0.3/DXVKManager-0.0.3.zip",
-    "sha256":  "00497cfa467b9d21aa6a1762ba7c35e0497674dd252a49d90f26f131b97161c2",
+    "sha256":  "46019f8057f975409a83fcbc10354ce77a8ef7b55300f4a855a7b51b7c140edf",
     "releaseDate":  "2026-12-01",
     "changelog":  "DXVKManager v0.0.3: OptiScaler v0.9.5+ integration (FSR4/XeSS/DLSS, RX 580/RDNA2-4/Arc presets, 60-165Hz targets), Combined DXVK+OptiScaler mode, DXWrapper (DirectX 1-7 -\u003e D3D9), official dgVoodoo2 (x32/x64) GitHub download, expanded Quick Setup help, Full Cleanup purge button, and full en-us / pt-br / es-es localization."
 }

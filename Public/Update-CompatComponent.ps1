@@ -36,7 +36,7 @@
     }
 
     if ($PSCmdlet.ShouldProcess($safeGamePath, ("Atualizar componente '{0}'" -f $targetComp))) {
-        $res = Install-CompatLayer -GamePath $safeGamePath -Component $targetComp -ExePath $manifest.exePath -Architecture $manifest.architecture -Version $Version -LocalPackage $LocalPackage -SlotConflict replace -NonInteractive -Force
+        $res = Install-CompatLayer -GamePath $safeGamePath -Component $targetComp -ExePath $manifest.exePath -Architecture $manifest.architecture -Version $Version -LocalPackage $LocalPackage -SlotConflict replace -NonInteractive -Force -BypassCache
         return [PSCustomObject]@{
             PSTypeName = 'DXVKManager.UpdateResult'
             GamePath   = $safeGamePath

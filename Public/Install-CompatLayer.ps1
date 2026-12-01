@@ -126,6 +126,9 @@ function Install-CompatLayer {
         [switch]$ProxyUseDefaultCredentials,
 
         [Parameter()]
+        [switch]$BypassCache,
+
+        [Parameter()]
         [ValidateSet('auto', 'dxgi.dll', 'winmm.dll', 'version.dll', 'dbghelp.dll', 'd3d12.dll', 'wininet.dll', 'winhttp.dll')]
         [string]$OptiScalerProxyDll = 'auto'
     )
@@ -278,6 +281,7 @@ function Install-CompatLayer {
                 if ($Proxy) { $netParams['Proxy'] = $Proxy }
                 if ($ProxyCredential) { $netParams['ProxyCredential'] = $ProxyCredential }
                 if ($ProxyUseDefaultCredentials) { $netParams['ProxyUseDefaultCredentials'] = $true }
+                if ($BypassCache) { $netParams['BypassCache'] = $true }
 
                 $assetInfo = Get-ComponentAsset -Component $compRaw -Version $Version -LocalPackage $LocalPackage @netParams
 

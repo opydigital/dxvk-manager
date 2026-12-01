@@ -98,4 +98,79 @@ Describe 'Nucleo Privado (Caminhos, PE, Hash, Rede, Extracao)' {
             (Get-CompatErrorExitCode -ErrorRecord $err) | Should -Be 28
         }
     }
+
+    It 'isola cache de pacotes por componente e tag e baixa nova versao mesmo quando o asset tem nome fixo' {
+        InModuleScope DXVKManager {
+            $mockUserRoot = Join-Path $TestDrive 'pkgcache_root'
+            Mock Get-CompatUserRoot { return $mockUserRoot }.GetNewClosure()
+
+            $comp = [PSCustomObject]@{
+                id                      = 'cnc-ddraw'
+                repo                    = 'FunkyFr3sh/cnc-ddraw'
+                sourceType              = 'github-release'
+                redistributable         = $true
+                tagFilter               = $null
+                allowPrereleaseFallback = $false
+                assetPattern            = '^cnc-ddraw\.zip$'
+                sourceUrl               = 'https://github.com/FunkyFr3sh/cnc-ddraw'
+            }
+
+            $script:currentMockTag = 'v7.1.0.0'
+            $script:mockDownloadCount = 0
+            Mock Invoke-DownloadWithRetry {
+                param($Uri, $OutFile, [switch]$AsJson)
+                $null = $Uri
+                if ($AsJson) {
+                    return [PSCustomObject]@{
+                        tag_name = $script:currentMockTag
+                        assets   = @(
+                            [PSCustomObject]@{
+                                name                 = 'cnc-ddraw.zip'
+                                browser_download_url = ('https://example.com/{0}/cnc-ddraw.zip' -f $script:currentMockTag)
+                                digest               = $null
+                            }
+                        )
+                    }
+                }
+                $script:mockDownloadCount++
+                Set-Content -LiteralPath $OutFile -Value ('payload-' + $script:currentMockTag) -Encoding ASCII
+                return $OutFile
+            }
+
+            $r1 = Get-ComponentAsset -Component $comp
+            $r1.Version | Should -Be 'v7.1.0.0'
+            $r1.ArchivePath | Should -Match ([regex]::Escape((Join-Path 'cnc-ddraw' 'v7.1.0.0')))
+            (Get-Content -LiteralPath $r1.ArchivePath -Raw).Trim() | Should -Be 'payload-v7.1.0.0'
+
+            $script:currentMockTag = 'v7.2.0.0'
+            $r2 = Get-ComponentAsset -Component $comp -BypassCache
+            $r2.Version | Should -Be 'v7.2.0.0'
+            $r2.ArchivePath | Should -Match ([regex]::Escape((Join-Path 'cnc-ddraw' 'v7.2.0.0')))
+            (Get-Content -LiteralPath $r2.ArchivePath -Raw).Trim() | Should -Be 'payload-v7.2.0.0'
+            $script:mockDownloadCount | Should -Be 2
+        }
+    }
+
+    It 'Invoke-DownloadWithRetry -BypassCache ignora cache JSON fresco e reconsulta endpoint' {
+        InModuleScope DXVKManager {
+            $mockUserRoot = Join-Path $TestDrive 'apicache_root'
+            Mock Get-CompatUserRoot { return $mockUserRoot }.GetNewClosure()
+
+            $script:apiCalls = 0
+            Mock Invoke-RestMethod {
+                $script:apiCalls++
+                return [PSCustomObject]@{ tag_name = ('v1.0.' + $script:apiCalls) }
+            }
+
+            $uri = 'https://api.github.com/repos/example/repo/releases/latest'
+            $first = Invoke-DownloadWithRetry -Uri $uri -AsJson -CacheKey 'test_bypass' -CacheTtlMinutes 30
+            $cached = Invoke-DownloadWithRetry -Uri $uri -AsJson -CacheKey 'test_bypass' -CacheTtlMinutes 30
+            $fresh = Invoke-DownloadWithRetry -Uri $uri -AsJson -CacheKey 'test_bypass' -CacheTtlMinutes 30 -BypassCache
+
+            $first.tag_name | Should -Be 'v1.0.1'
+            $cached.tag_name | Should -Be 'v1.0.1'
+            $fresh.tag_name | Should -Be 'v1.0.2'
+            $script:apiCalls | Should -Be 2
+        }
+    }
 }

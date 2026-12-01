@@ -29,7 +29,10 @@
         [string]$CacheKey,
 
         [Parameter()]
-        [int]$CacheTtlMinutes = 30
+        [int]$CacheTtlMinutes = 30,
+
+        [Parameter()]
+        [switch]$BypassCache
     )
 
     try {
@@ -47,7 +50,7 @@
         }
         $safeKey = ($CacheKey -replace '[^A-Za-z0-9_.-]', '_')
         $cacheFile = Join-Path -Path $apiCacheDir -ChildPath ($safeKey + '.json')
-        if (Test-Path -LiteralPath $cacheFile -PathType Leaf) {
+        if (-not $BypassCache -and (Test-Path -LiteralPath $cacheFile -PathType Leaf)) {
             $age = (Get-Date) - (Get-Item -LiteralPath $cacheFile).LastWriteTime
             if ($age.TotalMinutes -le $CacheTtlMinutes) {
                 $cachedRaw = Get-Content -LiteralPath $cacheFile -Raw -Encoding UTF8

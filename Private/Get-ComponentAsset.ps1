@@ -20,7 +20,10 @@
         [System.Management.Automation.PSCredential]$ProxyCredential,
 
         [Parameter()]
-        [switch]$ProxyUseDefaultCredentials
+        [switch]$ProxyUseDefaultCredentials,
+
+        [Parameter()]
+        [switch]$BypassCache
     )
 
     if (-not [string]::IsNullOrWhiteSpace($LocalPackage)) {
@@ -74,6 +77,7 @@
     if ($Proxy) { $netParams['Proxy'] = $Proxy }
     if ($ProxyCredential) { $netParams['ProxyCredential'] = $ProxyCredential }
     if ($ProxyUseDefaultCredentials) { $netParams['ProxyUseDefaultCredentials'] = $true }
+    if ($BypassCache) { $netParams['BypassCache'] = $true }
 
     $targetTag = if ($Version) { $Version } elseif ($Component.tagFilter) { $Component.tagFilter } else { $null }
     $release = $null
@@ -109,12 +113,22 @@
         Invoke-CompatFailure -ExitCode 26 -Message ("Nenhum asset correspondente a '{0}' encontrado no release '{1}' de '{2}'." -f $Component.assetPattern, $release.tag_name, $Component.repo)
     }
 
-    $pkgCacheDir = Join-Path -Path (Join-Path -Path (Get-CompatUserRoot) -ChildPath 'cache') -ChildPath 'packages'
+    $safeCompId = ($Component.id -replace '[^A-Za-z0-9_.-]', '_')
+    $rawTag = if ($release.tag_name) { [string]$release.tag_name } else { 'latest' }
+    $safeTag = ($rawTag -replace '[^A-Za-z0-9_.-]', '_')
+    $pkgCacheDir = Join-Path -Path (Join-Path -Path (Join-Path -Path (Get-CompatUserRoot) -ChildPath 'cache') -ChildPath 'packages') -ChildPath (Join-Path -Path $safeCompId -ChildPath $safeTag)
     if (-not (Test-Path -LiteralPath $pkgCacheDir)) {
         New-Item -ItemType Directory -Path $pkgCacheDir -Force | Out-Null
     }
 
     $destPath = Join-Path -Path $pkgCacheDir -ChildPath $asset.name
+    if ((Test-Path -LiteralPath $destPath -PathType Leaf) -and $asset.digest -and $asset.digest -match '^sha256:([a-fA-F0-9]{64})$') {
+        $officialCachedSha = $Matches[1].ToLowerInvariant()
+        $cachedSha = Get-FileSha256 -Path $destPath
+        if ($cachedSha -ne $officialCachedSha) {
+            Remove-Item -LiteralPath $destPath -Force -ErrorAction SilentlyContinue
+        }
+    }
     if (-not (Test-Path -LiteralPath $destPath -PathType Leaf)) {
         Invoke-DownloadWithRetry -Uri $asset.browser_download_url -OutFile $destPath @netParams | Out-Null
     }
