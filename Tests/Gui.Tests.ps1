@@ -163,6 +163,186 @@ Describe 'WPF GUI (Show-CompatGui) e Console Maximizer Seguro' {
         }
     }
 
+    It 'atualiza o preview e faz round-trip save/load para todos os controles das 6 abas avancadas do OptiScaler e fakenvapi.ini' {
+        if ([System.Threading.Thread]::CurrentThread.ApartmentState -ne [System.Threading.ApartmentState]::STA) {
+            Set-ItResult -Skipped -Because 'WPF requer thread STA'
+            return
+        }
+
+        $roundTripDir = Join-Path -Path $TestDrive -ChildPath 'OptiGuiRoundTrip'
+        New-Item -ItemType Directory -Path $roundTripDir -Force | Out-Null
+
+        $selectTag = {
+            param($Combo, [string]$Val)
+            for ($i = 0; $i -lt $Combo.Items.Count; $i++) {
+                $item = $Combo.Items[$i]
+                $t = if ($item.Tag) { [string]$item.Tag } else { '' }
+                $c = if ($item.Content) { [string]$item.Content } else { [string]$item }
+                if ($t -ieq $Val -or $c -ieq $Val) {
+                    $Combo.SelectedIndex = $i
+                    return
+                }
+            }
+            throw ("Item '{0}' not found in ComboBox '{1}'" -f $Val, $Combo.Name)
+        }
+
+        $gui = Show-CompatGui -GamePath $roundTripDir -Language 'en-us' -NoShow
+        try {
+            $c = $gui.Controls
+            $c['btnOsToggleAdvanced'].RaiseEvent((New-Object System.Windows.RoutedEventArgs ([System.Windows.Controls.Primitives.ButtonBase]::ClickEvent)))
+
+            # Tab 1: Upscaling + CAS Sharpening
+            & $selectTag $c['cmbOsAmdTier'] 'RDNA2'
+            & $selectTag $c['cmbOsDx12'] 'xess'
+            & $selectTag $c['cmbOsDx11'] 'fsr22'
+            & $selectTag $c['cmbOsVulkan'] 'dlss'
+            & $selectTag $c['cmbOsSharpShader'] 'da'
+            & $selectTag $c['cmbOsSharpStrength'] '0.7'
+            & $selectTag $c['cmbOsOutputMult'] '1.5'
+            & $selectTag $c['cmbOsDownscaler'] '3'
+            $c['chkOsOverrideSharpness'].IsChecked = $true
+            $c['chkOsCasEnabled'].IsChecked = $true
+            $c['chkOsOutputScaling'].IsChecked = $true
+            $c['txtOsPreview'].Text | Should -Match 'Dx12Upscaler=xess'
+            $c['txtOsPreview'].Text | Should -Match 'Dx11Upscaler=fsr22'
+            $c['txtOsPreview'].Text | Should -Match 'VulkanUpscaler=dlss'
+            $c['txtOsPreview'].Text | Should -Match 'UseDepthAwareSharpen=true'
+            $c['txtOsPreview'].Text | Should -Match 'Sharpness=0\.7'
+            $c['txtOsPreview'].Text | Should -Match 'OverrideSharpness=true'
+            $c['txtOsPreview'].Text | Should -Match 'Multiplier=1\.5'
+            $c['txtOsPreview'].Text | Should -Match 'Downscaler=3'
+
+            # Tab 2: Frame Gen
+            & $selectTag $c['cmbOsFgEnabled'] 'true'
+            & $selectTag $c['cmbOsFgInput'] 'nukems'
+            & $selectTag $c['cmbOsFgOutput'] 'nukems'
+            & $selectTag $c['cmbOsFgModel'] '1'
+            $c['chkOsFgAllowAsync'].IsChecked = $true
+            $c['chkOsFgDrawUi'].IsChecked = $true
+            $c['chkOsOptiFgHudFix'].IsChecked = $true
+            $c['chkOsOptiFgDisableHudFix'].IsChecked = $true
+            $c['txtOsPreview'].Text | Should -Match 'FGInput=nukems'
+            $c['txtOsPreview'].Text | Should -Match 'FGOutput=nukems'
+            $c['txtOsPreview'].Text | Should -Match 'FGIndex=1'
+            $c['txtOsPreview'].Text | Should -Match 'AllowAsync=true'
+            $c['txtOsPreview'].Text | Should -Match 'DrawUIOverFG=true'
+            $c['txtOsPreview'].Text | Should -Match 'HUDFix=true'
+            $c['txtOsPreview'].Text | Should -Match 'DisableHUDFix=true'
+
+            # Tab 3: Latency & Framerate (Anti-Lag 2 / Reflex / XeLL / LatencyFlex / V-Sync)
+            & $selectTag $c['cmbOsFpsLimit'] '120'
+            & $selectTag $c['cmbOsLowLatencyOut'] 'lfx1'
+            & $selectTag $c['cmbOsForceReflex'] '2'
+            & $selectTag $c['cmbOsVsyncOverride'] 'true'
+            & $selectTag $c['cmbOsVsyncInterval'] '1'
+            & $selectTag $c['cmbOsForceVsync'] 'true'
+            $c['chkOsDisableFlipMetering'].IsChecked = $true
+            $c['chkOsNoXellOnNvidia'].IsChecked = $true
+            $c['txtOsPreview'].Text | Should -Match 'FramerateLimit=120'
+            $c['txtOsPreview'].Text | Should -Match 'force_latencyflex=1'
+            $c['txtOsPreview'].Text | Should -Match 'latencyflex_mode=1'
+            $c['txtOsPreview'].Text | Should -Match 'force_reflex=2'
+            $c['txtOsPreview'].Text | Should -Match 'OverrideVsync=true'
+            $c['txtOsPreview'].Text | Should -Match 'SyncInterval=1'
+            $c['txtOsPreview'].Text | Should -Match 'ForceVsync=true'
+            $c['txtOsPreview'].Text | Should -Match 'DisableFlipMetering=true'
+            $c['txtOsPreview'].Text | Should -Match 'DontUseFakenvapiForXeLLOnNvidia=true'
+
+            # Native NVIDIA Reflex preview check when fakenvapi disabled and custom fields reset
+            & $selectTag $c['cmbOsLowLatencyOut'] 'auto'
+            & $selectTag $c['cmbOsForceReflex'] 'auto'
+            $c['chkOsUseFakenvapi'].IsChecked = $false
+            $c['txtOsPreview'].Text | Should -Match 'OverrideNvapiDll=false'
+            $c['txtOsPreview'].Text | Should -Match 'Native NVIDIA Reflex'
+
+            # Re-enable fakenvapi + custom LatencyFlex for save/load round-trip
+            $c['chkOsUseFakenvapi'].IsChecked = $true
+            & $selectTag $c['cmbOsLowLatencyOut'] 'lfx1'
+            & $selectTag $c['cmbOsForceReflex'] '2'
+
+            # Tab 4: Textures
+            & $selectTag $c['cmbOsAniso'] '16'
+            & $selectTag $c['cmbOsMipmapBias'] '-1.5'
+            $c['chkOsMipmapFixed'].IsChecked = $true
+            $c['chkOsMipmapAll'].IsChecked = $true
+            $c['txtOsPreview'].Text | Should -Match 'AnisotropyOverride=16'
+            $c['txtOsPreview'].Text | Should -Match 'MipmapBiasOverride=-1\.5'
+            $c['txtOsPreview'].Text | Should -Match 'MipmapBiasFixedOverride=true'
+            $c['txtOsPreview'].Text | Should -Match 'MipmapBiasOverrideAll=true'
+
+            # Tab 5: Compatibility
+            & $selectTag $c['cmbOsSpoofDxgi'] 'false'
+            $c['chkOsSpoofStreamline'].IsChecked = $true
+            $c['chkOsSpoofHags'].IsChecked = $true
+            $c['chkOsSpoofVulkan'].IsChecked = $true
+            $c['chkOsUeIntelAtomics'].IsChecked = $true
+            $c['chkOsHotSwap'].IsChecked = $true
+            $c['chkOsLoadAsi'].IsChecked = $true
+            $c['chkOsLoadReshade'].IsChecked = $true
+            $c['chkOsLoadSpecialK'].IsChecked = $true
+            $c['txtOsPreview'].Text | Should -Match 'Dxgi=false'
+            $c['txtOsPreview'].Text | Should -Match 'StreamlineSpoofing=true'
+            $c['txtOsPreview'].Text | Should -Match 'SpoofHAGS=true'
+            $c['txtOsPreview'].Text | Should -Match 'Vulkan=true'
+            $c['txtOsPreview'].Text | Should -Match 'UEIntelAtomics=true'
+            $c['txtOsPreview'].Text | Should -Match 'EnableHotSwapping=true'
+            $c['txtOsPreview'].Text | Should -Match 'LoadAsiPlugins=true'
+            $c['txtOsPreview'].Text | Should -Match 'LoadReshade=true'
+            $c['txtOsPreview'].Text | Should -Match 'LoadSpecialK=true'
+
+            # Tab 6: Menu & Keybinds
+            & $selectTag $c['cmbOsShortcutKey'] '0x2D'
+            & $selectTag $c['cmbOsFgShortcutKey'] '0x79'
+            & $selectTag $c['cmbOsFpsShortcutKey'] '0x78'
+            & $selectTag $c['cmbOsFpsOverlayType'] '6'
+            & $selectTag $c['cmbOsMenuScale'] '1.25'
+            $c['chkOsOverlayMenu'].IsChecked = $false
+            $c['chkOsShowFps'].IsChecked = $true
+            $c['chkOsDisableSplash'].IsChecked = $true
+            $c['chkOsFpsHorizontal'].IsChecked = $true
+            $c['chkOsExtendedLimits'].IsChecked = $true
+            $c['chkOsLightTheme'].IsChecked = $true
+            $c['txtOsPreview'].Text | Should -Match 'ShortcutKey=0x2D'
+            $c['txtOsPreview'].Text | Should -Match 'FGShortcutKey=0x79'
+            $c['txtOsPreview'].Text | Should -Match 'FpsShortcutKey=0x78'
+            $c['txtOsPreview'].Text | Should -Match 'FpsOverlayType=6'
+            $c['txtOsPreview'].Text | Should -Match 'Scale=1\.25'
+            $c['txtOsPreview'].Text | Should -Match 'OverlayMenu=false'
+            $c['txtOsPreview'].Text | Should -Match 'ShowFps=true'
+            $c['txtOsPreview'].Text | Should -Match 'DisableSplash=true'
+            $c['txtOsPreview'].Text | Should -Match 'FpsOverlayHorizontal=true'
+            $c['txtOsPreview'].Text | Should -Match 'ExtendedLimits=true'
+            $c['txtOsPreview'].Text | Should -Match 'LightTheme=true'
+
+            # Save OptiScaler.ini + fakenvapi.ini, reset UI to NVIDIA preset, then Load Existing and verify restore
+            $c['btnOsApply'].RaiseEvent((New-Object System.Windows.RoutedEventArgs ([System.Windows.Controls.Primitives.ButtonBase]::ClickEvent)))
+            Test-Path -LiteralPath (Join-Path $roundTripDir 'OptiScaler.ini') | Should -Be $true
+            Test-Path -LiteralPath (Join-Path $roundTripDir 'fakenvapi.ini') | Should -Be $true
+
+            $c['btnOsLoadNvidia'].RaiseEvent((New-Object System.Windows.RoutedEventArgs ([System.Windows.Controls.Primitives.ButtonBase]::ClickEvent)))
+            $c['chkOsUseFakenvapi'].IsChecked | Should -Be $false
+            $c['cmbOsLowLatencyOut'].SelectedItem.Tag | Should -Be 'auto'
+
+            $c['btnOsLoadExisting'].RaiseEvent((New-Object System.Windows.RoutedEventArgs ([System.Windows.Controls.Primitives.ButtonBase]::ClickEvent)))
+            $c['cmbOsSharpShader'].SelectedItem.Tag | Should -Be 'da'
+            $c['cmbOsFgInput'].SelectedItem.Content | Should -Be 'nukems'
+            $c['cmbOsFgOutput'].SelectedItem.Content | Should -Be 'nukems'
+            $c['cmbOsFgModel'].SelectedItem.Tag | Should -Be '1'
+            $c['cmbOsLowLatencyOut'].SelectedItem.Tag | Should -Be 'lfx1'
+            $c['cmbOsForceReflex'].SelectedItem.Tag | Should -Be '2'
+            $c['cmbOsForceVsync'].SelectedItem.Content | Should -Be 'true'
+            $c['chkOsUseFakenvapi'].IsChecked | Should -Be $true
+            $c['chkOsDisableFlipMetering'].IsChecked | Should -Be $true
+            $c['chkOsNoXellOnNvidia'].IsChecked | Should -Be $true
+            $c['chkOsExtendedLimits'].IsChecked | Should -Be $true
+        }
+        finally {
+            if ($gui -and $gui.Window) {
+                $gui.Window.Close()
+            }
+        }
+    }
+
     It 'executa probe assincrono ao abrir (SoftwareOnly, nao-modal), reabilita botoes e oculta pbBusy' {
         if ([System.Threading.Thread]::CurrentThread.ApartmentState -ne [System.Threading.ApartmentState]::STA) {
             Set-ItResult -Skipped -Because 'WPF requer thread STA'

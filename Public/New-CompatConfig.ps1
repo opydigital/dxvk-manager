@@ -24,7 +24,7 @@
         [string]$Preset,
 
         [Parameter()]
-        [hashtable]$Settings = @{},
+        [System.Collections.IDictionary]$Settings = @{},
 
         [Parameter()]
         [string]$TargetDir,

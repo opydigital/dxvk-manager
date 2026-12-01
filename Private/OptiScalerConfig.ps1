@@ -219,6 +219,9 @@ function Get-OptiScalerVendorProfile {
             $sections['DLSS'] = [ordered]@{
                 Enabled = 'true'
             }
+            $sections['NvApi'] = [ordered]@{
+                OverrideNvapiDll = 'false'
+            }
             $sections['Spoofing'] = [ordered]@{
                 Dxgi = 'false'
             }
@@ -313,24 +316,23 @@ function Test-OptiScalerConfigOption {
 
     $allowedSchema = @{
         'Upscalers'     = @('Dx11Upscaler', 'Dx12Upscaler', 'VulkanUpscaler', 'RRUpscaler', 'RRAllowRegularUpscalers')
-        'FSR'           = @('UpscalerIndex', 'FGIndex', 'Fsr4Update', 'Fsr4ForceEnableInt8', 'Fsr4EnableDebugView', 'Fsr4GpuSupport', 'Fsr4Preset', 'Fsr4Model', 'UseFsrInputValues', 'VelocityFactor', 'ReactiveScale', 'ShadingScale', 'AccAddPerFrame', 'MinDisOccAcc', 'UseReactiveMaskForTransparency', 'DlssReactiveMaskBias', 'Fsr4EnableWatermark', 'Fsr4DoNotLoadAmdxc64', 'FsrNonLinearColorSpace', 'FsrNonLinearSRGB', 'FsrNonLinearPQ', 'FsrAgilitySDKUpgrade')
+        'FSR'           = @('UpscalerIndex', 'FGIndex', 'Fsr4Update', 'Fsr4ForceEnableInt8', 'Fsr4EnableDebugView', 'Fsr4Preset', 'UseFsrInputValues', 'VelocityFactor', 'ReactiveScale', 'ShadingScale', 'AccAddPerFrame', 'MinDisOccAcc', 'UseReactiveMaskForTransparency', 'DlssReactiveMaskBias', 'Fsr4EnableWatermark', 'Fsr4DoNotLoadAmdxc64', 'FsrNonLinearColorSpace', 'FsrNonLinearSRGB', 'FsrNonLinearPQ', 'FsrAgilitySDKUpgrade')
         'XeSS'          = @('BuildPipelines', 'CreateHeaps', 'NetworkModel')
         'DLSS'          = @('Enabled', 'RenderPresetOverride', 'RenderPresetForAll', 'RenderPresetDLAA', 'RenderPresetUltraQuality', 'RenderPresetQuality', 'RenderPresetBalanced', 'RenderPresetPerformance', 'RenderPresetUltraPerformance', 'UseGenericAppIdWithDlss')
-        'FrameGen'      = @('Enabled', 'FGInput', 'FGOutput', 'FGNvngxReplacement', 'FTInput', 'DebugView', 'DrawUIOverFG', 'UIPremultipliedAlpha', 'DisableHudless', 'DisableUI', 'SkipReset', 'AllowedFrameAhead', 'PreserveSwapChain', 'SkipResizeBuffers', 'HudCutoff')
+        'FrameGen'      = @('Enabled', 'FGInput', 'FGOutput', 'FTInput', 'DebugView', 'DrawUIOverFG', 'UIPremultipliedAlpha', 'DisableHudless', 'DisableUI', 'SkipReset', 'AllowedFrameAhead', 'PreserveSwapChain', 'SkipResizeBuffers', 'HudCutoff')
         'FSRFG'         = @('AllowAsync', 'UseMutexForSwapchain', 'DisableFlipMetering', 'Provider', 'FramePacingTuning')
         'OptiFG'        = @('DisableHUDFix', 'HUDFix', 'HUDLimit', 'HUDFixExtended', 'HUDFixUITexture', 'HUDFixUIUnblend')
         'Framerate'     = @('FramerateLimit')
-        'fakenvapi'     = @('UseFakenvapi', 'ForceXeLL', 'ForceLatencyFlex', 'LatencyFlexMode', 'ForceReflex', 'LowLatencyInput', 'LowLatencyOutput')
-        'V-Sync'        = @('OverrideVsync', 'ForceVsync', 'SyncInterval', 'VulkanPresentMode')
+        'V-Sync'        = @('OverrideVsync', 'ForceVsync', 'SyncInterval')
         'Anisotropy'    = @('AnisotropyOverride', 'ModifyComparison', 'ModifyMinMax', 'SkipPointFilter')
         'Mipmap'        = @('MipmapBiasOverride', 'MipmapBiasFixedOverride', 'MipmapBiasScaleOverride', 'MipmapBiasOverrideAll')
-        'Sharpness'     = @('Shader', 'OverrideSharpness', 'Sharpness')
+        'Sharpness'     = @('OverrideSharpness', 'Sharpness')
         'OutputScaling' = @('Enabled', 'Multiplier', 'Downscaler')
-        'CAS'           = @('Enabled', 'MotionSharpnessEnabled', 'MotionSharpness', 'ContrastEnabled', 'Contrast')
+        'CAS'           = @('Enabled', 'UseDepthAwareSharpen', 'UseDASDepthAwareSharpen', 'MotionSharpnessEnabled', 'MotionSharpness', 'ContrastEnabled', 'Contrast')
         'Inputs'        = @('EnableDlssInputs', 'EnableXeSSInputs', 'EnableFsr2Inputs', 'UseFsr2Dx11Inputs', 'UseFsr2VulkanInputs', 'UseFsr2Inputs', 'Fsr2Pattern', 'EnableFsr3Inputs', 'UseFsr3Inputs', 'Fsr3Pattern', 'EnableFfxInputs', 'UseFfxInputs', 'EnableHotSwapping')
         'Spoofing'      = @('SpoofedVendorId', 'SpoofedDeviceId', 'SpoofedGPUName', 'StreamlineSpoofing', 'Dxgi', 'DxgiFactoryWrapping', 'DxgiVRAM', 'Vulkan', 'VulkanExtensionSpoofing', 'VulkanVRAM', 'SpoofHAGS', 'D3DFeatureLevel', 'UEIntelAtomics', 'Registry', 'User32')
         'Plugins'       = @('Path', 'LoadAsiPlugins', 'LateAsiPluginsDelay', 'LoadSpecialK', 'LoadReshade', 'LoadCustomAmdxc64OnRdna2')
-        'Menu'          = @('OverlayMenu', 'ShortcutKey', 'FGShortcutKey', 'FpsShortcutKey', 'FpsCycleShortcutKey', 'Scale', 'Height', 'ExtendedLimits', 'UseHQFont', 'FontSize', 'DisableSplash', 'ShowFps', 'FpsScale', 'FpsOverlayPos', 'FpsOverlayType', 'FpsOverlayHorizontal', 'FpsOverlayShowRatio', 'FpsOverlayCompactLabels', 'FpsOverlayHideAverages', 'LightTheme', 'Blur', 'BlurStrength')
+        'Menu'          = @('OverlayMenu', 'ShortcutKey', 'FGShortcutKey', 'FpsShortcutKey', 'FpsCycleShortcutKey', 'Scale', 'Height', 'ExtendedLimits', 'UseHQFont', 'FontSize', 'DisableSplash', 'ShowFps', 'FpsScale', 'FpsOverlayPos', 'FpsOverlayType', 'FpsOverlayHorizontal', 'FpsOverlayCompactLabels', 'FpsOverlayHideAverages', 'LightTheme', 'Blur', 'BlurStrength')
         'NvApi'         = @('OverrideNvapiDll', 'DisableFlipMetering', 'DontUseFakenvapiForXeLLOnNvidia')
         'Log'           = @('LogLevel', 'LogToFile', 'LogToConsole')
     }
@@ -339,9 +341,10 @@ function Test-OptiScalerConfigOption {
         'OverlayMenu', 'ShowFps', 'DisableSplash', 'BuildPipelines', 'CreateHeaps', 'Enabled',
         'ExtendedLimits', 'UseHQFont', 'AllowAsync', 'OverrideSharpness', 'LogToFile', 'LogToConsole',
         'Dxgi', 'Vulkan', 'StreamlineSpoofing', 'SpoofHAGS', 'UEIntelAtomics',
-        'LoadAsiPlugins', 'LoadReshade', 'LoadSpecialK', 'EnableHotSwapping', 'UseFakenvapi',
+        'LoadAsiPlugins', 'LoadReshade', 'LoadSpecialK', 'EnableHotSwapping',
         'OverrideVsync', 'ForceVsync', 'MipmapBiasFixedOverride', 'MipmapBiasOverrideAll',
-        'DrawUIOverFG', 'HUDFix', 'DisableHUDFix', 'FpsOverlayHorizontal', 'FpsOverlayShowRatio', 'LightTheme',
+        'DrawUIOverFG', 'HUDFix', 'DisableHUDFix', 'FpsOverlayHorizontal', 'LightTheme',
+        'UseDepthAwareSharpen', 'UseDASDepthAwareSharpen', 'MotionSharpnessEnabled', 'ContrastEnabled',
         'Fsr4Update', 'FsrAgilitySDKUpgrade', 'Fsr4EnableDebugView',
         'OverrideNvapiDll', 'DisableFlipMetering', 'DontUseFakenvapiForXeLLOnNvidia', 'UseFsr2Dx11Inputs'
     )
@@ -489,6 +492,68 @@ function Merge-OptiScalerIniContent {
     }
 
     return ($outLines.ToArray() -join "`r`n")
+}
+
+function Set-FakeNvapiConfig {
+    [CmdletBinding(SupportsShouldProcess = $true)]
+    param(
+        [Parameter(Mandatory = $true)]
+        [string]$GamePath,
+
+        [Parameter()]
+        [string]$TargetDir,
+
+        [Parameter(Mandatory = $true)]
+        [System.Collections.IDictionary]$Settings
+    )
+
+    $safeGamePath = Test-SafeGamePath -GamePath $GamePath -RequireWritable
+    $destDir = if (-not [string]::IsNullOrWhiteSpace($TargetDir)) { $TargetDir } else { $safeGamePath }
+    $fakeIniPath = Join-Path -Path $destDir -ChildPath 'fakenvapi.ini'
+
+    $orderedKeys = [ordered]@{}
+    foreach ($k in @('force_latencyflex', 'latencyflex_mode', 'force_reflex')) {
+        if ($Settings.Contains($k)) {
+            $val = [string]$Settings[$k]
+            if ($k -eq 'force_latencyflex' -and $val -notmatch '^(0|1)$') {
+                throw [System.ArgumentException]::new(("Invalid fakenvapi value for {0}: '{1}'." -f $k, $val))
+            }
+            if ($k -in @('latencyflex_mode', 'force_reflex') -and $val -notmatch '^(0|1|2)$') {
+                throw [System.ArgumentException]::new(("Invalid fakenvapi value for {0}: '{1}'." -f $k, $val))
+            }
+            $orderedKeys[$k] = $val
+        }
+    }
+
+    if ($PSCmdlet.ShouldProcess($fakeIniPath, 'Write fakenvapi.ini')) {
+        $existing = ''
+        $sectionsToWrite = [ordered]@{}
+        if (Test-Path -LiteralPath $fakeIniPath -PathType Leaf) {
+            $existing = [System.IO.File]::ReadAllText($fakeIniPath, [System.Text.Encoding]::UTF8)
+            [void](Backup-CompatFile -SourcePath $fakeIniPath -GamePath $safeGamePath -PreviousOwner 'config')
+            $sectionsToWrite['fakenvapi'] = $orderedKeys
+        }
+        else {
+            $defaultSec = [ordered]@{
+                enable_logs       = '1'
+                enable_trace_logs = '0'
+            }
+            foreach ($k in $orderedKeys.Keys) {
+                $defaultSec[$k] = $orderedKeys[$k]
+            }
+            $sectionsToWrite['fakenvapi'] = $defaultSec
+        }
+        $mergedIni = Merge-OptiScalerIniContent -ExistingContent $existing -Sections $sectionsToWrite
+        $tmpConf = Join-Path -Path $destDir -ChildPath ('.tmp_fakenvapi_' + [guid]::NewGuid().ToString('N') + '.ini')
+        $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+        [System.IO.File]::WriteAllText($tmpConf, $mergedIni, $utf8NoBom)
+        Move-Item -LiteralPath $tmpConf -Destination $fakeIniPath -Force
+    }
+
+    return [PSCustomObject]@{
+        ConfigPath = $fakeIniPath
+        Settings   = $orderedKeys
+    }
 }
 
 function Resolve-OptiScalerMonitorTarget {
@@ -696,6 +761,7 @@ function Get-OptiScalerRecommendedPreset {
             DescEs = 'NVIDIA DLSS nativo en DX12/DX11/Vulkan sin spoofing DXGI.'
             Extras = @{
                 'DLSS.Enabled' = 'true'
+                'NvApi.OverrideNvapiDll' = 'false'
                 'Spoofing.Dxgi' = 'false'
             }
         },

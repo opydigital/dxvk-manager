@@ -109,12 +109,12 @@ namespace DXVKManager.Native {
         'lblOsOutputMult', 'cmbOsOutputMult', 'lblOsDownscaler', 'cmbOsDownscaler',
         'chkOsOverrideSharpness', 'chkOsCasEnabled', 'chkOsOutputScaling',
         'lblOsFgEnabled', 'cmbOsFgEnabled', 'lblOsFgInput', 'cmbOsFgInput',
-        'lblOsFgOutput', 'cmbOsFgOutput', 'lblOsFgNvngx', 'cmbOsFgNvngx',
+        'lblOsFgOutput', 'cmbOsFgOutput', 'lblOsFgModel', 'cmbOsFgModel',
         'chkOsFgAllowAsync', 'chkOsFgDrawUi', 'chkOsOptiFgHudFix', 'chkOsOptiFgDisableHudFix',
         'lblOsFpsLimit', 'cmbOsFpsLimit', 'lblOsLowLatencyOut', 'cmbOsLowLatencyOut',
         'lblOsForceReflex', 'cmbOsForceReflex', 'lblOsVsyncOverride', 'cmbOsVsyncOverride',
-        'lblOsVsyncInterval', 'cmbOsVsyncInterval', 'lblOsVkPresentMode', 'cmbOsVkPresentMode',
-        'chkOsUseFakenvapi',
+        'lblOsVsyncInterval', 'cmbOsVsyncInterval', 'lblOsForceVsync', 'cmbOsForceVsync',
+        'chkOsUseFakenvapi', 'chkOsDisableFlipMetering', 'chkOsNoXellOnNvidia',
         'lblOsAniso', 'cmbOsAniso', 'lblOsMipmapBias', 'cmbOsMipmapBias',
         'chkOsMipmapFixed', 'chkOsMipmapAll',
         'lblOsSpoofDxgi', 'cmbOsSpoofDxgi',
@@ -124,7 +124,7 @@ namespace DXVKManager.Native {
         'lblOsFpsShortcut', 'cmbOsFpsShortcutKey', 'lblOsFpsOverlayType', 'cmbOsFpsOverlayType',
         'lblOsMenuScale', 'cmbOsMenuScale',
         'chkOsOverlayMenu', 'chkOsShowFps', 'chkOsDisableSplash',
-        'chkOsFpsHorizontal', 'chkOsFpsShowRatio', 'chkOsLightTheme',
+        'chkOsFpsHorizontal', 'chkOsExtendedLimits', 'chkOsLightTheme',
         'btnOsApply', 'btnOsLoadExisting', 'lblOsPreview', 'txtOsPreview',
         'lblStep1Title', 'lblStep1Desc', 'txtGamePath', 'btnBrowseGame', 'btnScanGame',
         'lblStep2Title', 'bdStatusPill', 'lblGameStatusPill', 'txtDiscoveryBanner', 'lblTargetExe', 'cmbTargetExe',
@@ -323,7 +323,7 @@ namespace DXVKManager.Native {
         $c['lblOsFgEnabled'].Text = Get-CompatText -Key 'gui_os_fg_enabled' -Language $Lang
         $c['lblOsFgInput'].Text = Get-CompatText -Key 'gui_os_fg_input' -Language $Lang
         $c['lblOsFgOutput'].Text = Get-CompatText -Key 'gui_os_fg_output' -Language $Lang
-        $c['lblOsFgNvngx'].Text = Get-CompatText -Key 'gui_os_fg_nvngx' -Language $Lang
+        $c['lblOsFgModel'].Text = Get-CompatText -Key 'gui_os_fg_model' -Language $Lang
         $c['chkOsFgAllowAsync'].Content = Get-CompatText -Key 'gui_os_fg_async' -Language $Lang
         $c['chkOsFgDrawUi'].Content = Get-CompatText -Key 'gui_os_fg_draw_ui' -Language $Lang
         $c['chkOsOptiFgHudFix'].Content = Get-CompatText -Key 'gui_os_optifg_hudfix' -Language $Lang
@@ -333,8 +333,10 @@ namespace DXVKManager.Native {
         $c['lblOsForceReflex'].Text = Get-CompatText -Key 'gui_os_force_reflex' -Language $Lang
         $c['lblOsVsyncOverride'].Text = Get-CompatText -Key 'gui_os_vsync_override' -Language $Lang
         $c['lblOsVsyncInterval'].Text = Get-CompatText -Key 'gui_os_vsync_interval' -Language $Lang
-        $c['lblOsVkPresentMode'].Text = Get-CompatText -Key 'gui_os_vk_present' -Language $Lang
+        $c['lblOsForceVsync'].Text = Get-CompatText -Key 'gui_os_force_vsync' -Language $Lang
         $c['chkOsUseFakenvapi'].Content = Get-CompatText -Key 'gui_os_use_fakenvapi' -Language $Lang
+        $c['chkOsDisableFlipMetering'].Content = Get-CompatText -Key 'gui_os_disable_flip_metering' -Language $Lang
+        $c['chkOsNoXellOnNvidia'].Content = Get-CompatText -Key 'gui_os_no_xell_nvidia' -Language $Lang
         $c['lblOsAniso'].Text = Get-CompatText -Key 'gui_os_aniso' -Language $Lang
         $c['lblOsMipmapBias'].Text = Get-CompatText -Key 'gui_os_mipmap_bias' -Language $Lang
         $c['chkOsMipmapFixed'].Content = Get-CompatText -Key 'gui_os_mipmap_fixed' -Language $Lang
@@ -357,7 +359,7 @@ namespace DXVKManager.Native {
         $c['chkOsShowFps'].Content = Get-CompatText -Key 'gui_os_show_fps' -Language $Lang
         $c['chkOsDisableSplash'].Content = Get-CompatText -Key 'gui_os_disable_splash' -Language $Lang
         $c['chkOsFpsHorizontal'].Content = Get-CompatText -Key 'gui_os_fps_horiz' -Language $Lang
-        $c['chkOsFpsShowRatio'].Content = Get-CompatText -Key 'gui_os_fps_ratio' -Language $Lang
+        $c['chkOsExtendedLimits'].Content = Get-CompatText -Key 'gui_os_extended_limits' -Language $Lang
         $c['chkOsLightTheme'].Content = Get-CompatText -Key 'gui_os_light_theme' -Language $Lang
         $c['lblOsPreview'].Text = Get-CompatText -Key 'gui_os_preview' -Language $Lang
         $c['btnOsApply'].Content = Get-CompatText -Key 'gui_os_apply_btn' -Language $Lang
@@ -827,6 +829,14 @@ namespace DXVKManager.Native {
         & $h.SetOpt $secs $flat 'Upscalers' 'VulkanUpscaler' (& $h.GetVal $ctrl['cmbOsVulkan'] 'auto')
 
         # Upscaling extras (CAS / Sharpness / OutputScaling)
+        $casMode = & $h.GetVal $ctrl['cmbOsSharpShader'] 'auto'
+        switch ($casMode) {
+            'rcas'     { & $h.SetOpt $secs $flat 'CAS' 'Enabled' 'true' }
+            'da'       { & $h.SetOpt $secs $flat 'CAS' 'Enabled' 'true'; & $h.SetOpt $secs $flat 'CAS' 'UseDepthAwareSharpen' 'true' }
+            'das'      { & $h.SetOpt $secs $flat 'CAS' 'Enabled' 'true'; & $h.SetOpt $secs $flat 'CAS' 'UseDASDepthAwareSharpen' 'true' }
+            'motion'   { & $h.SetOpt $secs $flat 'CAS' 'Enabled' 'true'; & $h.SetOpt $secs $flat 'CAS' 'MotionSharpnessEnabled' 'true' }
+            'contrast' { & $h.SetOpt $secs $flat 'CAS' 'Enabled' 'true'; & $h.SetOpt $secs $flat 'CAS' 'ContrastEnabled' 'true' }
+        }
         $sharpVal = & $h.GetVal $ctrl['cmbOsSharpStrength'] 'auto'
         if ($sharpVal -ne 'auto') { & $h.SetOpt $secs $flat 'Sharpness' 'Sharpness' $sharpVal }
         if ($ctrl['chkOsOverrideSharpness'].IsChecked) { & $h.SetOpt $secs $flat 'Sharpness' 'OverrideSharpness' 'true' }
@@ -841,22 +851,46 @@ namespace DXVKManager.Native {
         $fgEn = & $h.GetVal $ctrl['cmbOsFgEnabled'] 'auto'
         $fgIn = & $h.GetVal $ctrl['cmbOsFgInput'] 'auto'
         $fgOut = & $h.GetVal $ctrl['cmbOsFgOutput'] 'auto'
+        $fgModel = & $h.GetVal $ctrl['cmbOsFgModel'] 'auto'
         if ($fgEn -ne 'auto') { & $h.SetOpt $secs $flat 'FrameGen' 'Enabled' $fgEn }
         if ($fgIn -ne 'auto') { & $h.SetOpt $secs $flat 'FrameGen' 'FGInput' $fgIn }
         if ($fgOut -ne 'auto') { & $h.SetOpt $secs $flat 'FrameGen' 'FGOutput' $fgOut }
+        if ($fgModel -ne 'auto') { & $h.SetOpt $secs $flat 'FSR' 'FGIndex' $fgModel }
         if ($ctrl['chkOsFgAllowAsync'].IsChecked) { & $h.SetOpt $secs $flat 'FSRFG' 'AllowAsync' 'true' }
         if ($ctrl['chkOsFgDrawUi'].IsChecked) { & $h.SetOpt $secs $flat 'FrameGen' 'DrawUIOverFG' 'true' }
         if ($ctrl['chkOsOptiFgHudFix'].IsChecked) { & $h.SetOpt $secs $flat 'OptiFG' 'HUDFix' 'true' }
         if ($ctrl['chkOsOptiFgDisableHudFix'].IsChecked) { & $h.SetOpt $secs $flat 'OptiFG' 'DisableHUDFix' 'true' }
 
-        # Latency & Framerate
+        # Latency, NvApi & V-Sync (OptiScaler.ini + fakenvapi.ini)
         $fpsLim = & $h.GetVal $ctrl['cmbOsFpsLimit'] 'auto'
         $vsOv = & $h.GetVal $ctrl['cmbOsVsyncOverride'] 'auto'
         $vsInt = & $h.GetVal $ctrl['cmbOsVsyncInterval'] 'auto'
+        $vsForce = & $h.GetVal $ctrl['cmbOsForceVsync'] 'auto'
         if ($fpsLim -ne 'auto') { & $h.SetOpt $secs $flat 'Framerate' 'FramerateLimit' $fpsLim }
         & $h.SetOpt $secs $flat 'NvApi' 'OverrideNvapiDll' $(if ($ctrl['chkOsUseFakenvapi'].IsChecked) { 'true' } else { 'false' })
+        if ($ctrl['chkOsDisableFlipMetering'].IsChecked) { & $h.SetOpt $secs $flat 'NvApi' 'DisableFlipMetering' 'true' }
+        if ($ctrl['chkOsNoXellOnNvidia'].IsChecked) { & $h.SetOpt $secs $flat 'NvApi' 'DontUseFakenvapiForXeLLOnNvidia' 'true' }
         if ($vsOv -ne 'auto') { & $h.SetOpt $secs $flat 'V-Sync' 'OverrideVsync' $vsOv }
         if ($vsInt -ne 'auto') { & $h.SetOpt $secs $flat 'V-Sync' 'SyncInterval' $vsInt }
+        if ($vsForce -ne 'auto') { & $h.SetOpt $secs $flat 'V-Sync' 'ForceVsync' $vsForce }
+
+        $llMode = & $h.GetVal $ctrl['cmbOsLowLatencyOut'] 'auto'
+        $forceRef = & $h.GetVal $ctrl['cmbOsForceReflex'] 'auto'
+        $fakeLfxForce = '0'
+        $fakeLfxMode = '0'
+        switch ($llMode) {
+            'lfx0' { $fakeLfxForce = '1'; $fakeLfxMode = '0' }
+            'lfx1' { $fakeLfxForce = '1'; $fakeLfxMode = '1' }
+            'lfx2' { $fakeLfxForce = '1'; $fakeLfxMode = '2' }
+        }
+        $fakeForceReflex = if ($forceRef -in @('0', '1', '2')) { $forceRef } else { '0' }
+        $fakeNvapi = [ordered]@{
+            force_latencyflex = $fakeLfxForce
+            latencyflex_mode  = $fakeLfxMode
+            force_reflex      = $fakeForceReflex
+        }
+        $fakeNvapiCustom = ($llMode -ne 'auto' -or $forceRef -ne 'auto')
+        $fakeNvapiActive = ([bool]$ctrl['chkOsUseFakenvapi'].IsChecked -or $fakeNvapiCustom)
 
         # Textures
         $aniso = & $h.GetVal $ctrl['cmbOsAniso'] 'auto'
@@ -888,6 +922,7 @@ namespace DXVKManager.Native {
         if ($fpsType -ne 'auto') { & $h.SetOpt $secs $flat 'Menu' 'FpsOverlayType' $fpsType }
         if ($mScale -ne 'auto') { & $h.SetOpt $secs $flat 'Menu' 'Scale' $mScale }
         if ($ctrl['chkOsFpsHorizontal'].IsChecked) { & $h.SetOpt $secs $flat 'Menu' 'FpsOverlayHorizontal' 'true' }
+        if ($ctrl['chkOsExtendedLimits'].IsChecked) { & $h.SetOpt $secs $flat 'Menu' 'ExtendedLimits' 'true' }
         if ($ctrl['chkOsLightTheme'].IsChecked) { & $h.SetOpt $secs $flat 'Menu' 'LightTheme' 'true' }
 
         if ($ctrl['chkOsDxvkCombo'].IsChecked) {
@@ -913,8 +948,11 @@ namespace DXVKManager.Native {
         }
 
         return [PSCustomObject]@{
-            Sections     = $secs
-            FlatSettings = $flat
+            Sections        = $secs
+            FlatSettings    = $flat
+            FakeNvapi       = $fakeNvapi
+            FakeNvapiActive = $fakeNvapiActive
+            FakeNvapiCustom = $fakeNvapiCustom
         }
     }
 
@@ -958,7 +996,15 @@ namespace DXVKManager.Native {
         $h = $CtxObj.OsHelpers
         $c = $CtxObj.Controls
         $res = & $h.Build $CtxObj
-        $c['txtOsPreview'].Text = Merge-OptiScalerIniContent -ExistingContent '' -Sections $res.Sections
+        $preview = Merge-OptiScalerIniContent -ExistingContent '' -Sections $res.Sections
+        if ($res.FakeNvapiActive) {
+            $preview += ("`r`n`r`n; === fakenvapi.ini (AMD Anti-Lag 2 / Intel XeLL / LatencyFlex) ===`r`n[fakenvapi]`r`nforce_latencyflex={0}`r`nlatencyflex_mode={1}`r`nforce_reflex={2}" -f `
+                $res.FakeNvapi['force_latencyflex'], $res.FakeNvapi['latencyflex_mode'], $res.FakeNvapi['force_reflex'])
+        }
+        else {
+            $preview += "`r`n`r`n; === Low Latency: Native NVIDIA Reflex (OverrideNvapiDll=false, fakenvapi bypassed) ==="
+        }
+        $c['txtOsPreview'].Text = $preview
         & $h.SyncHzPills $CtxObj
         & $h.SyncKeyPills $CtxObj
 
@@ -1065,6 +1111,7 @@ namespace DXVKManager.Native {
             $ctrl['chkOsFgAllowAsync'].IsChecked = ($secs.Contains('FSRFG') -and $secs['FSRFG']['AllowAsync'] -eq 'true')
             $ctrl['chkOsOptiFgHudFix'].IsChecked = ($secs.Contains('OptiFG') -and $secs['OptiFG']['HUDFix'] -eq 'true')
             $ctrl['chkOsOptiFgDisableHudFix'].IsChecked = ($secs.Contains('OptiFG') -and $secs['OptiFG']['DisableHUDFix'] -eq 'true')
+            & $h.SelectItem $ctrl['cmbOsFgModel'] $(if ($secs.Contains('FSR') -and $secs['FSR'].Contains('FGIndex')) { $secs['FSR']['FGIndex'] } else { 'auto' })
 
             if ($secs.Contains('Framerate') -and $secs['Framerate'].Contains('FramerateLimit')) {
                 & $h.SelectItem $ctrl['cmbOsFpsLimit'] $secs['Framerate']['FramerateLimit']
@@ -1073,8 +1120,17 @@ namespace DXVKManager.Native {
                 & $h.SelectItem $ctrl['cmbOsFpsLimit'] 'auto'
             }
 
-            $ctrl['chkOsUseFakenvapi'].IsChecked = ($secs.Contains('NvApi') -and $secs['NvApi']['OverrideNvapiDll'] -eq 'true')
+            if ($secs.Contains('NvApi') -and $secs['NvApi'].Contains('OverrideNvapiDll')) {
+                $ctrl['chkOsUseFakenvapi'].IsChecked = ($secs['NvApi']['OverrideNvapiDll'] -eq 'true')
+            }
+            else {
+                $ctrl['chkOsUseFakenvapi'].IsChecked = ($preset.Vendor -in @('AMD', 'Intel'))
+            }
+            $ctrl['chkOsDisableFlipMetering'].IsChecked = $false
+            $ctrl['chkOsNoXellOnNvidia'].IsChecked = $false
             & $h.SelectItem $ctrl['cmbOsLowLatencyOut'] 'auto'
+            & $h.SelectItem $ctrl['cmbOsForceReflex'] 'auto'
+            & $h.SelectItem $ctrl['cmbOsForceVsync'] 'auto'
             $ctrl['chkOsUeIntelAtomics'].IsChecked = ($secs.Contains('Spoofing') -and $secs['Spoofing']['UEIntelAtomics'] -eq 'true')
             & $h.SelectItem $ctrl['cmbOsSpoofDxgi'] $(if ($secs.Contains('Spoofing') -and $secs['Spoofing'].Contains('Dxgi')) { $secs['Spoofing']['Dxgi'] } else { 'auto' })
             if ($presetId -eq 'dxvk-optiscaler-combo') {
@@ -1252,8 +1308,14 @@ namespace DXVKManager.Native {
             & $h.SelectItem $ctrl['cmbOsDx12'] $prof.Sections['Upscalers']['Dx12Upscaler']
             & $h.SelectItem $ctrl['cmbOsDx11'] $prof.Sections['Upscalers']['Dx11Upscaler']
             & $h.SelectItem $ctrl['cmbOsVulkan'] $prof.Sections['Upscalers']['VulkanUpscaler']
+            & $h.SelectItem $ctrl['cmbOsFgModel'] $(if ($prof.Sections.Contains('FSR') -and $prof.Sections['FSR'].Contains('FGIndex')) { $prof.Sections['FSR']['FGIndex'] } else { 'auto' })
 
             $ctrl['chkOsUseFakenvapi'].IsChecked = ($Vendor -in @('AMD', 'Intel'))
+            $ctrl['chkOsDisableFlipMetering'].IsChecked = $false
+            $ctrl['chkOsNoXellOnNvidia'].IsChecked = $false
+            & $h.SelectItem $ctrl['cmbOsLowLatencyOut'] 'auto'
+            & $h.SelectItem $ctrl['cmbOsForceReflex'] 'auto'
+            & $h.SelectItem $ctrl['cmbOsForceVsync'] 'auto'
             $ctrl['chkOsUeIntelAtomics'].IsChecked = ($Vendor -eq 'Intel')
             & $h.SelectItem $ctrl['cmbOsSpoofDxgi'] $(if ($Vendor -eq 'NVIDIA') { 'false' } else { 'auto' })
             $ctrl['chkOsDxvkCombo'].IsChecked = $false
@@ -1329,9 +1391,9 @@ namespace DXVKManager.Native {
     foreach ($osCtrlName in @(
         'cmbOsDx12', 'cmbOsDx11', 'cmbOsVulkan',
         'cmbOsSharpShader', 'cmbOsSharpStrength', 'cmbOsOutputMult', 'cmbOsDownscaler',
-        'cmbOsFgEnabled', 'cmbOsFgInput', 'cmbOsFgOutput', 'cmbOsFgNvngx',
+        'cmbOsFgEnabled', 'cmbOsFgInput', 'cmbOsFgOutput', 'cmbOsFgModel',
         'cmbOsFpsLimit', 'cmbOsLowLatencyOut', 'cmbOsForceReflex',
-        'cmbOsVsyncOverride', 'cmbOsVsyncInterval', 'cmbOsVkPresentMode',
+        'cmbOsVsyncOverride', 'cmbOsVsyncInterval', 'cmbOsForceVsync',
         'cmbOsAniso', 'cmbOsMipmapBias', 'cmbOsSpoofDxgi',
         'cmbOsShortcutKey', 'cmbOsFgShortcutKey', 'cmbOsFpsShortcutKey', 'cmbOsFpsOverlayType', 'cmbOsMenuScale'
     )) {
@@ -1346,11 +1408,12 @@ namespace DXVKManager.Native {
     foreach ($osChkName in @(
         'chkOsOverrideSharpness', 'chkOsCasEnabled', 'chkOsOutputScaling',
         'chkOsFgAllowAsync', 'chkOsFgDrawUi', 'chkOsOptiFgHudFix', 'chkOsOptiFgDisableHudFix',
-        'chkOsUseFakenvapi', 'chkOsMipmapFixed', 'chkOsMipmapAll',
+        'chkOsUseFakenvapi', 'chkOsDisableFlipMetering', 'chkOsNoXellOnNvidia',
+        'chkOsMipmapFixed', 'chkOsMipmapAll',
         'chkOsSpoofStreamline', 'chkOsSpoofHags', 'chkOsSpoofVulkan', 'chkOsUeIntelAtomics',
         'chkOsHotSwap', 'chkOsLoadAsi', 'chkOsLoadReshade', 'chkOsLoadSpecialK',
         'chkOsOverlayMenu', 'chkOsShowFps', 'chkOsDisableSplash',
-        'chkOsFpsHorizontal', 'chkOsFpsShowRatio', 'chkOsLightTheme'
+        'chkOsFpsHorizontal', 'chkOsExtendedLimits', 'chkOsLightTheme'
     )) {
         $controls[$osChkName].Tag = @{ Ctx = $ctx; Refresh = $refreshOsPreview }
         $controls[$osChkName].Add_Checked({
@@ -1390,23 +1453,39 @@ namespace DXVKManager.Native {
                     if ($parsed['Upscalers'].Contains('VulkanUpscaler')) { & $t.SelectItem $ctrl['cmbOsVulkan'] $parsed['Upscalers']['VulkanUpscaler'] }
                 }
                 if ($parsed.Contains('Sharpness')) {
-                    if ($parsed['Sharpness'].Contains('Shader')) { & $t.SelectItem $ctrl['cmbOsSharpShader'] $parsed['Sharpness']['Shader'] }
                     if ($parsed['Sharpness'].Contains('Sharpness')) { & $t.SelectItem $ctrl['cmbOsSharpStrength'] $parsed['Sharpness']['Sharpness'] }
                     if ($parsed['Sharpness'].Contains('OverrideSharpness')) { $ctrl['chkOsOverrideSharpness'].IsChecked = ($parsed['Sharpness']['OverrideSharpness'] -eq 'true') }
                 }
-                if ($parsed.Contains('CAS') -and $parsed['CAS'].Contains('Enabled')) {
-                    $ctrl['chkOsCasEnabled'].IsChecked = ($parsed['CAS']['Enabled'] -eq 'true')
+                if ($parsed.Contains('CAS')) {
+                    $cas = $parsed['CAS']
+                    $ctrl['chkOsCasEnabled'].IsChecked = ($cas.Contains('Enabled') -and $cas['Enabled'] -eq 'true')
+                    $casModeTag = if ($cas.Contains('UseDASDepthAwareSharpen') -and $cas['UseDASDepthAwareSharpen'] -eq 'true') { 'das' }
+                    elseif ($cas.Contains('UseDepthAwareSharpen') -and $cas['UseDepthAwareSharpen'] -eq 'true') { 'da' }
+                    elseif ($cas.Contains('MotionSharpnessEnabled') -and $cas['MotionSharpnessEnabled'] -eq 'true') { 'motion' }
+                    elseif ($cas.Contains('ContrastEnabled') -and $cas['ContrastEnabled'] -eq 'true') { 'contrast' }
+                    elseif ($cas.Contains('Enabled') -and $cas['Enabled'] -eq 'true') { 'rcas' }
+                    else { 'auto' }
+                    & $t.SelectItem $ctrl['cmbOsSharpShader'] $casModeTag
+                }
+                else {
+                    $ctrl['chkOsCasEnabled'].IsChecked = $false
+                    & $t.SelectItem $ctrl['cmbOsSharpShader'] 'auto'
                 }
                 if ($parsed.Contains('OutputScaling')) {
                     if ($parsed['OutputScaling'].Contains('Enabled')) { $ctrl['chkOsOutputScaling'].IsChecked = ($parsed['OutputScaling']['Enabled'] -eq 'true') }
                     if ($parsed['OutputScaling'].Contains('Multiplier')) { & $t.SelectItem $ctrl['cmbOsOutputMult'] $parsed['OutputScaling']['Multiplier'] }
                     if ($parsed['OutputScaling'].Contains('Downscaler')) { & $t.SelectItem $ctrl['cmbOsDownscaler'] $parsed['OutputScaling']['Downscaler'] }
                 }
+                if ($parsed.Contains('FSR') -and $parsed['FSR'].Contains('FGIndex')) {
+                    & $t.SelectItem $ctrl['cmbOsFgModel'] $parsed['FSR']['FGIndex']
+                }
+                else {
+                    & $t.SelectItem $ctrl['cmbOsFgModel'] 'auto'
+                }
                 if ($parsed.Contains('FrameGen')) {
                     if ($parsed['FrameGen'].Contains('Enabled')) { & $t.SelectItem $ctrl['cmbOsFgEnabled'] $parsed['FrameGen']['Enabled'] }
                     if ($parsed['FrameGen'].Contains('FGInput')) { & $t.SelectItem $ctrl['cmbOsFgInput'] $parsed['FrameGen']['FGInput'] }
                     if ($parsed['FrameGen'].Contains('FGOutput')) { & $t.SelectItem $ctrl['cmbOsFgOutput'] $parsed['FrameGen']['FGOutput'] }
-                    if ($parsed['FrameGen'].Contains('FGNvngxReplacement')) { & $t.SelectItem $ctrl['cmbOsFgNvngx'] $parsed['FrameGen']['FGNvngxReplacement'] }
                     if ($parsed['FrameGen'].Contains('DrawUIOverFG')) { $ctrl['chkOsFgDrawUi'].IsChecked = ($parsed['FrameGen']['DrawUIOverFG'] -eq 'true') }
                 }
                 if ($parsed.Contains('FSRFG') -and $parsed['FSRFG'].Contains('AllowAsync')) {
@@ -1419,18 +1498,45 @@ namespace DXVKManager.Native {
                 if ($parsed.Contains('Framerate') -and $parsed['Framerate'].Contains('FramerateLimit')) {
                     & $t.SelectItem $ctrl['cmbOsFpsLimit'] $parsed['Framerate']['FramerateLimit']
                 }
-                if ($parsed.Contains('NvApi') -and $parsed['NvApi'].Contains('OverrideNvapiDll')) {
-                    $ctrl['chkOsUseFakenvapi'].IsChecked = ($parsed['NvApi']['OverrideNvapiDll'] -ne 'false')
+                if ($parsed.Contains('NvApi')) {
+                    if ($parsed['NvApi'].Contains('OverrideNvapiDll')) { $ctrl['chkOsUseFakenvapi'].IsChecked = ($parsed['NvApi']['OverrideNvapiDll'] -ne 'false') }
+                    $ctrl['chkOsDisableFlipMetering'].IsChecked = ($parsed['NvApi'].Contains('DisableFlipMetering') -and $parsed['NvApi']['DisableFlipMetering'] -eq 'true')
+                    $ctrl['chkOsNoXellOnNvidia'].IsChecked = ($parsed['NvApi'].Contains('DontUseFakenvapiForXeLLOnNvidia') -and $parsed['NvApi']['DontUseFakenvapiForXeLLOnNvidia'] -eq 'true')
                 }
-                elseif ($parsed.Contains('fakenvapi')) {
-                    if ($parsed['fakenvapi'].Contains('UseFakenvapi')) { $ctrl['chkOsUseFakenvapi'].IsChecked = ($parsed['fakenvapi']['UseFakenvapi'] -ne 'false') }
-                    if ($parsed['fakenvapi'].Contains('LowLatencyOutput')) { & $t.SelectItem $ctrl['cmbOsLowLatencyOut'] $parsed['fakenvapi']['LowLatencyOutput'] }
-                    if ($parsed['fakenvapi'].Contains('ForceReflex')) { & $t.SelectItem $ctrl['cmbOsForceReflex'] $parsed['fakenvapi']['ForceReflex'] }
+                else {
+                    $ctrl['chkOsDisableFlipMetering'].IsChecked = $false
+                    $ctrl['chkOsNoXellOnNvidia'].IsChecked = $false
+                }
+                & $t.SelectItem $ctrl['cmbOsLowLatencyOut'] 'auto'
+                & $t.SelectItem $ctrl['cmbOsForceReflex'] 'auto'
+                $fakeIniPath = Join-Path -Path $dir -ChildPath 'fakenvapi.ini'
+                if (Test-Path -LiteralPath $fakeIniPath -PathType Leaf) {
+                    $fakeParsed = ConvertFrom-OptiScalerIni -Path $fakeIniPath
+                    if ($fakeParsed.Contains('fakenvapi')) {
+                        $fn = $fakeParsed['fakenvapi']
+                        $lfxForce = if ($fn.Contains('force_latencyflex')) { [string]$fn['force_latencyflex'] } else { '0' }
+                        $lfxMode = if ($fn.Contains('latencyflex_mode')) { [string]$fn['latencyflex_mode'] } else { '0' }
+                        $llTag = if ($lfxForce -eq '1') {
+                            switch ($lfxMode) {
+                                '1' { 'lfx1' }
+                                '2' { 'lfx2' }
+                                default { 'lfx0' }
+                            }
+                        }
+                        else { 'auto' }
+                        & $t.SelectItem $ctrl['cmbOsLowLatencyOut'] $llTag
+                        if ($fn.Contains('force_reflex') -and $fn['force_reflex'] -in @('0', '1', '2')) {
+                            & $t.SelectItem $ctrl['cmbOsForceReflex'] ([string]$fn['force_reflex'])
+                        }
+                    }
                 }
                 if ($parsed.Contains('V-Sync')) {
                     if ($parsed['V-Sync'].Contains('OverrideVsync')) { & $t.SelectItem $ctrl['cmbOsVsyncOverride'] $parsed['V-Sync']['OverrideVsync'] }
                     if ($parsed['V-Sync'].Contains('SyncInterval')) { & $t.SelectItem $ctrl['cmbOsVsyncInterval'] $parsed['V-Sync']['SyncInterval'] }
-                    if ($parsed['V-Sync'].Contains('VulkanPresentMode')) { & $t.SelectItem $ctrl['cmbOsVkPresentMode'] $parsed['V-Sync']['VulkanPresentMode'] }
+                    if ($parsed['V-Sync'].Contains('ForceVsync')) { & $t.SelectItem $ctrl['cmbOsForceVsync'] $parsed['V-Sync']['ForceVsync'] }
+                }
+                else {
+                    & $t.SelectItem $ctrl['cmbOsForceVsync'] 'auto'
                 }
                 if ($parsed.Contains('Anisotropy') -and $parsed['Anisotropy'].Contains('AnisotropyOverride')) {
                     & $t.SelectItem $ctrl['cmbOsAniso'] $parsed['Anisotropy']['AnisotropyOverride']
@@ -1465,7 +1571,7 @@ namespace DXVKManager.Native {
                     if ($parsed['Menu'].Contains('ShowFps')) { $ctrl['chkOsShowFps'].IsChecked = ($parsed['Menu']['ShowFps'] -eq 'true') }
                     if ($parsed['Menu'].Contains('DisableSplash')) { $ctrl['chkOsDisableSplash'].IsChecked = ($parsed['Menu']['DisableSplash'] -eq 'true') }
                     if ($parsed['Menu'].Contains('FpsOverlayHorizontal')) { $ctrl['chkOsFpsHorizontal'].IsChecked = ($parsed['Menu']['FpsOverlayHorizontal'] -eq 'true') }
-                    if ($parsed['Menu'].Contains('FpsOverlayShowRatio')) { $ctrl['chkOsFpsShowRatio'].IsChecked = ($parsed['Menu']['FpsOverlayShowRatio'] -eq 'true') }
+                    $ctrl['chkOsExtendedLimits'].IsChecked = ($parsed['Menu'].Contains('ExtendedLimits') -and $parsed['Menu']['ExtendedLimits'] -eq 'true')
                     if ($parsed['Menu'].Contains('LightTheme')) { $ctrl['chkOsLightTheme'].IsChecked = ($parsed['Menu']['LightTheme'] -eq 'true') }
                 }
             }
@@ -1503,8 +1609,18 @@ namespace DXVKManager.Native {
             else {
                 New-CompatConfig -GamePath $gp -Component optiscaler -Settings $res.FlatSettings -Confirm:$false
             }
-            $c.Controls['lblStatus'].Text = ("Saved OptiScaler.ini -> {0}" -f $cfgRes.ConfigPath)
-            & $c.WriteLog $c ("[OK] Applied OptiScaler.ini at '{0}'." -f $cfgRes.ConfigPath) $false
+            $destDir = Split-Path -Path $cfgRes.ConfigPath -Parent
+            $fakeIniPath = Join-Path -Path $destDir -ChildPath 'fakenvapi.ini'
+            $fakeIniExists = Test-Path -LiteralPath $fakeIniPath -PathType Leaf
+            if ($res.FakeNvapiActive -or $fakeIniExists) {
+                $fnRes = Set-FakeNvapiConfig -GamePath $gp -TargetDir $destDir -Settings $res.FakeNvapi -Confirm:$false
+                $c.Controls['lblStatus'].Text = ("Saved OptiScaler.ini + fakenvapi.ini -> {0}" -f $destDir)
+                & $c.WriteLog $c ("[OK] Applied OptiScaler.ini at '{0}' and fakenvapi.ini at '{1}'." -f $cfgRes.ConfigPath, $fnRes.ConfigPath) $false
+            }
+            else {
+                $c.Controls['lblStatus'].Text = ("Saved OptiScaler.ini -> {0}" -f $cfgRes.ConfigPath)
+                & $c.WriteLog $c ("[OK] Applied OptiScaler.ini at '{0}'." -f $cfgRes.ConfigPath) $false
+            }
         }
         catch {
             & $c.WriteLog $c ("[ERROR] Failed to apply OptiScaler.ini: {0}" -f $_.Exception.Message) $true

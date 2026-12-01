@@ -97,6 +97,7 @@
         "Upscalers.VulkanUpscaler": "fsr31",
         "FSR.UpscalerIndex": "0",
         "FSR.FGIndex": "0",
+        "NvApi.OverrideNvapiDll": "true",
         "Menu.OverlayMenu": "true",
         "Menu.ShortcutKey": "0x24"
       },
@@ -117,6 +118,7 @@
         "Upscalers.VulkanUpscaler": "xess",
         "XeSS.BuildPipelines": "true",
         "XeSS.CreateHeaps": "true",
+        "NvApi.OverrideNvapiDll": "true",
         "Menu.OverlayMenu": "true",
         "Menu.ShortcutKey": "0x24"
       },
@@ -136,6 +138,8 @@
         "Upscalers.Dx11Upscaler": "dlss",
         "Upscalers.VulkanUpscaler": "dlss",
         "DLSS.Enabled": "true",
+        "NvApi.OverrideNvapiDll": "false",
+        "Spoofing.Dxgi": "false",
         "Menu.OverlayMenu": "true",
         "Menu.ShortcutKey": "0x24"
       },

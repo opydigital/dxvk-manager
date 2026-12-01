@@ -62,37 +62,99 @@ Describe 'OptiScaler Parser, Perfis por Marca e Configuracao (OptiScaler.ini)' {
             $nv.Sections['Upscalers']['Dx11Upscaler'] | Should -Be 'dlss'
             $nv.Sections['Upscalers']['VulkanUpscaler'] | Should -Be 'dlss'
             $nv.Sections['DLSS']['Enabled'] | Should -Be 'true'
+            $nv.Sections['NvApi']['OverrideNvapiDll'] | Should -Be 'false'
             $nv.Sections['Spoofing']['Dxgi'] | Should -Be 'false'
             $nv.Sections['Menu']['ShortcutKey'] | Should -Be '0x23'
             $nv.Sections['Menu']['FGShortcutKey'] | Should -Be '0x24'
+
+            $amdRec = Get-OptiScalerRecommendedPreset -PresetId 'rdna3-fsr4-fg-amd'
+            $amdRec.Sections['NvApi']['OverrideNvapiDll'] | Should -Be 'true'
+            $nvRec = Get-OptiScalerRecommendedPreset -PresetId 'nvidia-dlss-native'
+            $nvRec.Sections['NvApi']['OverrideNvapiDll'] | Should -Be 'false'
         }
     }
 
-    It 'valida opcoes oficiais v0.9.5 em todas as secoes e aponta components.json para OptiScaler/OptiScaler' {
+    It 'valida opcoes oficiais v0.9.5 em todas as secoes, rejeita chaves obsoletas e grava fakenvapi.ini preservando comentarios' {
         InModuleScope DXVKManager {
             $check = Test-OptiScalerConfigOption -Settings ([ordered]@{
-                'FrameGen.Enabled'              = 'true'
-                'FrameGen.FGInput'              = 'upscaler'
-                'FrameGen.FGOutput'             = 'fsrfg'
-                'OptiFG.HUDFix'                 = 'true'
-                'Framerate.FramerateLimit'      = '45'
-                'NvApi.OverrideNvapiDll'        = 'true'
-                'FSR.Fsr4Update'                = 'true'
-                'FSR.Fsr4ForceEnableInt8'       = '1'
-                'FSR.FsrAgilitySDKUpgrade'      = 'true'
-                'V-Sync.OverrideVsync'          = 'true'
-                'Anisotropy.AnisotropyOverride' = '16'
-                'Mipmap.MipmapBiasOverride'     = '-1.0'
-                'Sharpness.OverrideSharpness'   = 'true'
-                'OutputScaling.Enabled'         = 'true'
-                'CAS.Enabled'                   = 'true'
-                'Spoofing.SpoofHAGS'            = 'true'
-                'Inputs.EnableHotSwapping'      = 'true'
-                'Plugins.LoadAsiPlugins'        = 'true'
-                'Menu.FGShortcutKey'            = '0x24'
+                'FrameGen.Enabled'                    = 'true'
+                'FrameGen.FGInput'                    = 'nukems'
+                'FrameGen.FGOutput'                   = 'nukems'
+                'OptiFG.HUDFix'                       = 'true'
+                'Framerate.FramerateLimit'            = '45'
+                'NvApi.OverrideNvapiDll'              = 'true'
+                'NvApi.DisableFlipMetering'           = 'true'
+                'NvApi.DontUseFakenvapiForXeLLOnNvidia' = 'true'
+                'FSR.FGIndex'                         = '1'
+                'FSR.Fsr4Update'                      = 'true'
+                'FSR.Fsr4ForceEnableInt8'             = '1'
+                'FSR.FsrAgilitySDKUpgrade'            = 'true'
+                'V-Sync.OverrideVsync'                = 'true'
+                'V-Sync.ForceVsync'                   = 'true'
+                'Anisotropy.AnisotropyOverride'       = '16'
+                'Mipmap.MipmapBiasOverride'           = '-1.0'
+                'Sharpness.OverrideSharpness'         = 'true'
+                'OutputScaling.Enabled'               = 'true'
+                'CAS.Enabled'                         = 'true'
+                'CAS.UseDepthAwareSharpen'            = 'true'
+                'CAS.UseDASDepthAwareSharpen'         = 'true'
+                'CAS.MotionSharpnessEnabled'          = 'true'
+                'CAS.ContrastEnabled'                 = 'true'
+                'Spoofing.SpoofHAGS'                  = 'true'
+                'Inputs.EnableHotSwapping'            = 'true'
+                'Plugins.LoadAsiPlugins'              = 'true'
+                'Menu.FGShortcutKey'                  = '0x24'
+                'Menu.ExtendedLimits'                 = 'true'
             })
             $check.Rejected.Count | Should -Be 0
-            $check.Accepted.Count | Should -Be 19
+            $check.Accepted.Count | Should -Be 28
+
+            $obsolete = Test-OptiScalerConfigOption -Settings ([ordered]@{
+                'Sharpness.Shader'            = 'opti'
+                'FrameGen.FGNvngxReplacement' = 'Nukems'
+                'V-Sync.VulkanPresentMode'    = '2'
+                'Menu.FpsOverlayShowRatio'    = 'true'
+                'fakenvapi.LowLatencyOutput'  = '3'
+            })
+            $obsolete.Accepted.Count | Should -Be 0
+            $obsolete.Rejected.Count | Should -Be 5
+        }
+
+        $fakeGameDir = Join-Path -Path $TestDrive -ChildPath 'FakeNvapiGame'
+        New-Item -ItemType Directory -Path $fakeGameDir -Force | Out-Null
+        InModuleScope DXVKManager -Parameters @{ GameDir = $fakeGameDir } {
+            param($GameDir)
+            $r1 = Set-FakeNvapiConfig -GamePath $GameDir -TargetDir $GameDir -Settings ([ordered]@{
+                force_latencyflex = '0'
+                latencyflex_mode  = '0'
+                force_reflex      = '2'
+            }) -Confirm:$false
+            $raw1 = [System.IO.File]::ReadAllText($r1.ConfigPath, [System.Text.Encoding]::UTF8)
+            $raw1 | Should -Match 'enable_logs=1'
+            $raw1 | Should -Match 'force_latencyflex=0'
+            $raw1 | Should -Match 'force_reflex=2'
+
+            $customFake = @(
+                '; Custom fakenvapi comment',
+                '[fakenvapi]',
+                'enable_logs=0',
+                'force_latencyflex=0',
+                'latencyflex_mode=0',
+                'force_reflex=0'
+            ) -join "`r`n"
+            [System.IO.File]::WriteAllText($r1.ConfigPath, $customFake, (New-Object System.Text.UTF8Encoding($false)))
+
+            [void](Set-FakeNvapiConfig -GamePath $GameDir -TargetDir $GameDir -Settings ([ordered]@{
+                force_latencyflex = '1'
+                latencyflex_mode  = '2'
+                force_reflex      = '1'
+            }) -Confirm:$false)
+            $raw2 = [System.IO.File]::ReadAllText($r1.ConfigPath, [System.Text.Encoding]::UTF8)
+            $raw2 | Should -Match '; Custom fakenvapi comment'
+            $raw2 | Should -Match 'enable_logs=0'
+            $raw2 | Should -Match 'force_latencyflex=1'
+            $raw2 | Should -Match 'latencyflex_mode=2'
+            $raw2 | Should -Match 'force_reflex=1'
         }
 
         $comp = Get-CompatComponent | Where-Object { $_.id -eq 'optiscaler' } | Select-Object -First 1
