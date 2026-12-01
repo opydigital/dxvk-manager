@@ -2,10 +2,10 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="DXVKManager v0.0.3"
         WindowState="Normal"
-        Width="1180" Height="740"
+        Width="1220" Height="740"
         WindowStartupLocation="CenterScreen"
         ShowInTaskbar="True"
-        MinWidth="980" MinHeight="640"
+        MinWidth="1000" MinHeight="640"
         Background="#0F1117" Foreground="#E6EAF2"
         FontFamily="Segoe UI" FontSize="13">
     <Window.Resources>
@@ -198,6 +198,61 @@
         <Style TargetType="CheckBox">
             <Setter Property="Foreground" Value="#CBD5E1"/>
             <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="ContentTemplate">
+                <Setter.Value>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding}" TextWrapping="Wrap"/>
+                    </DataTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="ToolTip">
+            <Setter Property="Background" Value="#1E2433"/>
+            <Setter Property="Foreground" Value="#E2E8F0"/>
+            <Setter Property="BorderBrush" Value="#3B82F6"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="10,7"/>
+            <Setter Property="ContentTemplate">
+                <Setter.Value>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding}" TextWrapping="Wrap" MaxWidth="360"/>
+                    </DataTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="OsTabBanner" TargetType="Border">
+            <Setter Property="Background" Value="#121620"/>
+            <Setter Property="BorderBrush" Value="#242B3D"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="Padding" Value="10,8"/>
+            <Setter Property="Margin" Value="0,0,0,12"/>
+        </Style>
+
+        <Style x:Key="OsFieldLabel" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#E2E8F0"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="Margin" Value="0,0,0,4"/>
+        </Style>
+
+        <Style x:Key="OsFieldDesc" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#94A3B8"/>
+            <Setter Property="FontSize" Value="11.5"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="LineHeight" Value="16"/>
+            <Setter Property="Margin" Value="0,3,0,10"/>
+        </Style>
+
+        <Style x:Key="OsCheckDesc" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#94A3B8"/>
+            <Setter Property="FontSize" Value="11.5"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="LineHeight" Value="16"/>
+            <Setter Property="Margin" Value="22,2,0,10"/>
         </Style>
 
         <Style TargetType="DataGrid">
@@ -355,12 +410,12 @@
                                 </Border>
                             </Grid>
 
-                            <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
-                                <Button x:Name="btnInstallLayer" Content="Install Layer" Style="{StaticResource PrimaryButton}" MinWidth="145" Margin="0,0,10,0"/>
-                                <Button x:Name="btnQuickLaunch" Content="Launch Game" Style="{StaticResource SuccessButton}" MinWidth="135" Margin="0,0,10,0"/>
-                                <Button x:Name="btnUninstallLayer" Content="Uninstall Layers" Style="{StaticResource DangerButton}" MinWidth="145"/>
-                                <Button x:Name="btnPurgeAll" Content="Full Cleanup" Style="{StaticResource DangerOutlineButton}" MinWidth="155" Margin="10,0,0,0" ToolTip="Remove all layers, restore backups, and delete wrapper configs, logs, caches, and .compat"/>
-                            </StackPanel>
+                            <WrapPanel Margin="0,8,0,0">
+                                <Button x:Name="btnInstallLayer" Content="Install Layer" Style="{StaticResource PrimaryButton}" MinWidth="145" Margin="0,0,10,6"/>
+                                <Button x:Name="btnQuickLaunch" Content="Launch Game" Style="{StaticResource SuccessButton}" MinWidth="135" Margin="0,0,10,6"/>
+                                <Button x:Name="btnUninstallLayer" Content="Uninstall Layers" Style="{StaticResource DangerButton}" MinWidth="145" Margin="0,0,10,6"/>
+                                <Button x:Name="btnPurgeAll" Content="Full Cleanup" Style="{StaticResource DangerOutlineButton}" MinWidth="155" Margin="0,0,0,6" ToolTip="Remove all layers, restore backups, and delete wrapper configs, logs, caches, and .compat"/>
+                            </WrapPanel>
                         </StackPanel>
                     </Border>
                 </StackPanel>
@@ -405,10 +460,10 @@
 
                         <CheckBox x:Name="chkDeepScan" Grid.Row="0" Grid.Column="2" Content="Deep Scan" VerticalAlignment="Bottom" Margin="0,0,0,14"/>
 
-                        <StackPanel Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3" Orientation="Horizontal" Margin="0,4,0,0">
-                            <CheckBox x:Name="chkReplaceSlots" Content="Replace conflicting DLL slots (with backup)" Margin="0,0,20,0"/>
-                            <CheckBox x:Name="chkAcceptBanRisk" Content="I accept anti-cheat ban risk (-IAcceptBanRisk)"/>
-                        </StackPanel>
+                        <WrapPanel Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3" Margin="0,4,0,0">
+                            <CheckBox x:Name="chkReplaceSlots" Content="Replace conflicting DLL slots (with backup)" Margin="0,0,20,4"/>
+                            <CheckBox x:Name="chkAcceptBanRisk" Content="I accept anti-cheat ban risk (-IAcceptBanRisk)" Margin="0,0,0,4"/>
+                        </WrapPanel>
                     </Grid>
                 </Border>
 
@@ -479,11 +534,11 @@
                         <TextBlock x:Name="lblEnvVars" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Text="Custom Environment Variables (KEY=VALUE, one per line)" Foreground="#94A3B8" FontWeight="SemiBold" Margin="0,4,0,4"/>
                         <TextBox x:Name="txtCustomEnv" Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" FontFamily="Consolas"/>
 
-                        <StackPanel Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal" Margin="0,10,0,0">
-                            <Button x:Name="btnGenLauncher" Content="Generate Launcher" Style="{StaticResource PrimaryButton}" Margin="0,0,10,0"/>
-                            <Button x:Name="btnPreviewEnv" Content="Preview Isolated Env" Margin="0,0,10,0"/>
-                            <Button x:Name="btnLaunchGame" Content="Launch Game" Style="{StaticResource SuccessButton}"/>
-                        </StackPanel>
+                        <WrapPanel Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,10,0,0">
+                            <Button x:Name="btnGenLauncher" Content="Generate Launcher" Style="{StaticResource PrimaryButton}" Margin="0,0,10,6"/>
+                            <Button x:Name="btnPreviewEnv" Content="Preview Isolated Env" Margin="0,0,10,6"/>
+                            <Button x:Name="btnLaunchGame" Content="Launch Game" Style="{StaticResource SuccessButton}" Margin="0,0,0,6"/>
+                        </WrapPanel>
                     </Grid>
                 </Border>
 
@@ -493,17 +548,17 @@
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="*"/>
                         </Grid.RowDefinitions>
-                        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
-                            <TextBlock Text="Duration (s):" Foreground="#94A3B8" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                            <TextBox x:Name="txtBenchDuration" Width="68" Text="60" Margin="0,0,14,0"/>
-                            <TextBlock Text="Mode:" Foreground="#94A3B8" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                            <ComboBox x:Name="cmbBenchMode" Width="120" Height="30" VerticalContentAlignment="Center" Margin="0,0,14,0">
+                        <WrapPanel Grid.Row="0" Margin="0,0,0,10">
+                            <TextBlock Text="Duration (s):" Foreground="#94A3B8" VerticalAlignment="Center" Margin="0,0,8,6"/>
+                            <TextBox x:Name="txtBenchDuration" Width="68" Text="60" Margin="0,0,14,6"/>
+                            <TextBlock Text="Mode:" Foreground="#94A3B8" VerticalAlignment="Center" Margin="0,0,8,6"/>
+                            <ComboBox x:Name="cmbBenchMode" Width="120" Height="30" VerticalContentAlignment="Center" Margin="0,0,14,6">
                                 <ComboBoxItem Content="compare" IsSelected="True"/>
                                 <ComboBoxItem Content="baseline"/>
                                 <ComboBoxItem Content="layered"/>
                             </ComboBox>
-                            <Button x:Name="btnRunBench" Content="Run A/B Benchmark" Style="{StaticResource PrimaryButton}"/>
-                        </StackPanel>
+                            <Button x:Name="btnRunBench" Content="Run A/B Benchmark" Style="{StaticResource PrimaryButton}" Margin="0,0,0,6"/>
+                        </WrapPanel>
                         <TextBox x:Name="txtBenchResult" Grid.Row="1" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" FontFamily="Consolas"/>
                     </Grid>
                 </Border>
@@ -582,62 +637,44 @@
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="340"/>
+                                <ColumnDefinition Width="305"/>
                             </Grid.ColumnDefinitions>
 
                             <StackPanel Grid.Column="0" Margin="0,0,16,0">
                                 <TextBlock x:Name="lblOptCustomTitle" Text="Fine-Tuning &amp; dxvk.conf Preview" FontSize="14" FontWeight="Bold" Foreground="#F8FAFC" Margin="0,0,0,10"/>
 
-                                <Grid Margin="0,0,0,8">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="295"/>
-                                        <ColumnDefinition Width="*"/>
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock x:Name="lblOptFpsCap" Grid.Column="0" Text="Max Framerate (dxvk.maxFrameRate):" Foreground="#94A3B8" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                    <ComboBox x:Name="cmbOptFpsCap" Grid.Column="1" Height="30" VerticalContentAlignment="Center">
-                                        <ComboBoxItem Content="0" IsSelected="True"/>
-                                        <ComboBoxItem Content="30"/>
-                                        <ComboBoxItem Content="37"/>
-                                        <ComboBoxItem Content="45"/>
-                                        <ComboBoxItem Content="50"/>
-                                        <ComboBoxItem Content="60"/>
-                                        <ComboBoxItem Content="72"/>
-                                        <ComboBoxItem Content="75"/>
-                                        <ComboBoxItem Content="82"/>
-                                        <ComboBoxItem Content="90"/>
-                                        <ComboBoxItem Content="100"/>
-                                        <ComboBoxItem Content="120"/>
-                                        <ComboBoxItem Content="144"/>
-                                        <ComboBoxItem Content="165"/>
-                                    </ComboBox>
-                                </Grid>
+                                <TextBlock x:Name="lblOptFpsCap" Style="{StaticResource OsFieldLabel}" Text="Max Framerate (dxvk.maxFrameRate):"/>
+                                <ComboBox x:Name="cmbOptFpsCap" Height="30" VerticalContentAlignment="Center" Margin="0,0,0,10">
+                                    <ComboBoxItem Content="0" IsSelected="True"/>
+                                    <ComboBoxItem Content="30"/>
+                                    <ComboBoxItem Content="37"/>
+                                    <ComboBoxItem Content="45"/>
+                                    <ComboBoxItem Content="50"/>
+                                    <ComboBoxItem Content="60"/>
+                                    <ComboBoxItem Content="72"/>
+                                    <ComboBoxItem Content="75"/>
+                                    <ComboBoxItem Content="82"/>
+                                    <ComboBoxItem Content="90"/>
+                                    <ComboBoxItem Content="100"/>
+                                    <ComboBoxItem Content="120"/>
+                                    <ComboBoxItem Content="144"/>
+                                    <ComboBoxItem Content="165"/>
+                                </ComboBox>
 
-                                <Grid Margin="0,0,0,8">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="295"/>
-                                        <ColumnDefinition Width="*"/>
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock x:Name="lblOptThreads" Grid.Column="0" Text="Compiler Threads (dxvk.numCompilerThreads):" Foreground="#94A3B8" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                    <ComboBox x:Name="cmbOptThreads" Grid.Column="1" Height="30" VerticalContentAlignment="Center">
-                                        <ComboBoxItem Content="0" IsSelected="True"/>
-                                        <ComboBoxItem Content="2"/>
-                                        <ComboBoxItem Content="4"/>
-                                        <ComboBoxItem Content="8"/>
-                                    </ComboBox>
-                                </Grid>
+                                <TextBlock x:Name="lblOptThreads" Style="{StaticResource OsFieldLabel}" Text="Compiler Threads (dxvk.numCompilerThreads):"/>
+                                <ComboBox x:Name="cmbOptThreads" Height="30" VerticalContentAlignment="Center" Margin="0,0,0,10">
+                                    <ComboBoxItem Content="0" IsSelected="True"/>
+                                    <ComboBoxItem Content="2"/>
+                                    <ComboBoxItem Content="4"/>
+                                    <ComboBoxItem Content="8"/>
+                                </ComboBox>
 
-                                <Grid Margin="0,0,0,10">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="295"/>
-                                        <ColumnDefinition Width="*"/>
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock x:Name="lblOptGpl" Grid.Column="0" Text="Graphics Pipeline Library:" Foreground="#94A3B8" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                    <ComboBox x:Name="cmbOptGpl" Grid.Column="1" Height="30" VerticalContentAlignment="Center">
-                                        <ComboBoxItem Content="Auto" IsSelected="True"/>
-                                        <ComboBoxItem Content="True"/>
-                                        <ComboBoxItem Content="False"/>
-                                    </ComboBox>
-                                </Grid>
+                                <TextBlock x:Name="lblOptGpl" Style="{StaticResource OsFieldLabel}" Text="Graphics Pipeline Library:"/>
+                                <ComboBox x:Name="cmbOptGpl" Height="30" VerticalContentAlignment="Center" Margin="0,0,0,12">
+                                    <ComboBoxItem Content="Auto" IsSelected="True"/>
+                                    <ComboBoxItem Content="True"/>
+                                    <ComboBoxItem Content="False"/>
+                                </ComboBox>
 
                                 <CheckBox x:Name="chkOptLowLatency" Content="Reduce frame queue latency (maxFrameLatency = 1)" Margin="0,0,0,6"/>
                                 <CheckBox x:Name="chkOptMemoryDefrag" Content="Enable memory defrag (dxvk.enableMemoryDefrag = Auto)" Margin="0,0,0,6"/>
@@ -819,7 +856,7 @@
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="340"/>
+                                <ColumnDefinition Width="305"/>
                             </Grid.ColumnDefinitions>
 
                             <StackPanel Grid.Column="0" Margin="0,0,16,0">
@@ -837,449 +874,395 @@
 
                                 <!-- TAB 1: UPSCALING -->
                                 <StackPanel x:Name="pnlOsTabUpscaling" Visibility="Visible">
-                                    <Grid Margin="0,0,0,8">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="265"/>
-                                            <ColumnDefinition Width="*"/>
-                                        </Grid.ColumnDefinitions>
-                                        <TextBlock x:Name="lblOsAmdTier" Grid.Column="0" Text="AMD GPU Tier (Latest FSR Target):" Foreground="#94A3B8" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                        <ComboBox x:Name="cmbOsAmdTier" Grid.Column="1" Height="30" VerticalContentAlignment="Center">
-                                            <ComboBoxItem Content="Auto (Latest FSR per GPU)" Tag="Auto" IsSelected="True"/>
-                                            <ComboBoxItem Content="RDNA 4 - RX 9000 (FSR 4.0.2)" Tag="RDNA4"/>
-                                            <ComboBoxItem Content="RDNA 3 - RX 7000 (FSR 4 INT8)" Tag="RDNA3"/>
-                                            <ComboBoxItem Content="RDNA 2 - RX 6000 (FSR 4 INT8 RDNA2)" Tag="RDNA2_FSR4"/>
-                                            <ComboBoxItem Content="RDNA 2 - RX 6000 (FSR 3.1.5)" Tag="RDNA2"/>
-                                            <ComboBoxItem Content="RDNA 1 / GCN - RX 5000/500/Vega (FSR 3.1.5 / 2.2)" Tag="GCN"/>
-                                        </ComboBox>
-                                    </Grid>
-                                    <Grid Margin="0,0,0,8">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="265"/>
-                                            <ColumnDefinition Width="*"/>
-                                        </Grid.ColumnDefinitions>
-                                        <TextBlock x:Name="lblOsDx12" Grid.Column="0" Text="DX12 Upscaler (Dx12Upscaler):" Foreground="#94A3B8" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                        <ComboBox x:Name="cmbOsDx12" Grid.Column="1" Height="30" VerticalContentAlignment="Center">
-                                            <ComboBoxItem Content="auto"/>
-                                            <ComboBoxItem Content="fsr31" IsSelected="True"/>
-                                            <ComboBoxItem Content="xess"/>
-                                            <ComboBoxItem Content="dlss"/>
-                                            <ComboBoxItem Content="fsr22"/>
-                                            <ComboBoxItem Content="fsr21"/>
-                                        </ComboBox>
-                                    </Grid>
-                                    <Grid Margin="0,0,0,8">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="265"/>
-                                            <ColumnDefinition Width="*"/>
-                                        </Grid.ColumnDefinitions>
-                                        <TextBlock x:Name="lblOsDx11" Grid.Column="0" Text="DX11 Upscaler (Dx11Upscaler):" Foreground="#94A3B8" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                        <ComboBox x:Name="cmbOsDx11" Grid.Column="1" Height="30" VerticalContentAlignment="Center">
-                                            <ComboBoxItem Content="auto"/>
-                                            <ComboBoxItem Content="fsr31_12"/>
-                                            <ComboBoxItem Content="fsr31" IsSelected="True"/>
-                                            <ComboBoxItem Content="fsr22"/>
-                                            <ComboBoxItem Content="xess"/>
-                                            <ComboBoxItem Content="xess_12"/>
-                                            <ComboBoxItem Content="dlss"/>
-                                        </ComboBox>
-                                    </Grid>
-                                    <Grid Margin="0,0,0,8">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="265"/>
-                                            <ColumnDefinition Width="*"/>
-                                        </Grid.ColumnDefinitions>
-                                        <TextBlock x:Name="lblOsVulkan" Grid.Column="0" Text="Vulkan Upscaler (VulkanUpscaler):" Foreground="#94A3B8" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                        <ComboBox x:Name="cmbOsVulkan" Grid.Column="1" Height="30" VerticalContentAlignment="Center">
-                                            <ComboBoxItem Content="auto"/>
-                                            <ComboBoxItem Content="fsr31_12"/>
-                                            <ComboBoxItem Content="fsr31" IsSelected="True"/>
-                                            <ComboBoxItem Content="xess"/>
-                                            <ComboBoxItem Content="dlss"/>
-                                            <ComboBoxItem Content="fsr22"/>
-                                            <ComboBoxItem Content="fsr21"/>
-                                        </ComboBox>
-                                    </Grid>
-                                    <Grid Margin="0,0,0,8">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="265"/>
-                                            <ColumnDefinition Width="*"/>
-                                        </Grid.ColumnDefinitions>
-                                        <TextBlock x:Name="lblOsSharpShader" Grid.Column="0" Text="CAS Sharpening Mode (CAS.*):" Foreground="#94A3B8" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                        <ComboBox x:Name="cmbOsSharpShader" Grid.Column="1" Height="30" VerticalContentAlignment="Center">
-                                            <ComboBoxItem Content="auto" Tag="auto" IsSelected="True"/>
-                                            <ComboBoxItem Content="RCAS (CAS.Enabled=true)" Tag="rcas"/>
-                                            <ComboBoxItem Content="Depth-Aware (UseDepthAwareSharpen)" Tag="da"/>
-                                            <ComboBoxItem Content="DAS Depth-Aware (UseDASDepthAwareSharpen)" Tag="das"/>
-                                            <ComboBoxItem Content="Motion Sharpness (MotionSharpnessEnabled)" Tag="motion"/>
-                                            <ComboBoxItem Content="Contrast Adaptive (ContrastEnabled)" Tag="contrast"/>
-                                        </ComboBox>
-                                    </Grid>
-                                    <Grid Margin="0,0,0,8">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="265"/>
-                                            <ColumnDefinition Width="*"/>
-                                        </Grid.ColumnDefinitions>
-                                        <TextBlock x:Name="lblOsSharpStrength" Grid.Column="0" Text="Sharpness Strength (0.0 - 1.0):" Foreground="#94A3B8" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                        <ComboBox x:Name="cmbOsSharpStrength" Grid.Column="1" Height="30" VerticalContentAlignment="Center">
-                                            <ComboBoxItem Content="auto" IsSelected="True"/>
-                                            <ComboBoxItem Content="0.3"/>
-                                            <ComboBoxItem Content="0.4"/>
-                                            <ComboBoxItem Content="0.5"/>
-                                            <ComboBoxItem Content="0.7"/>
-                                            <ComboBoxItem Content="1.0"/>
-                                        </ComboBox>
-                                    </Grid>
-                                    <Grid Margin="0,0,0,8">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="265"/>
-                                            <ColumnDefinition Width="*"/>
-                                        </Grid.ColumnDefinitions>
-                                        <TextBlock x:Name="lblOsOutputMult" Grid.Column="0" Text="Output Scaling Multiplier:" Foreground="#94A3B8" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                        <ComboBox x:Name="cmbOsOutputMult" Grid.Column="1" Height="30" VerticalContentAlignment="Center">
-                                            <ComboBoxItem Content="auto" IsSelected="True"/>
-                                            <ComboBoxItem Content="1.0"/>
-                                            <ComboBoxItem Content="1.25"/>
-                                            <ComboBoxItem Content="1.5"/>
-                                            <ComboBoxItem Content="2.0"/>
-                                        </ComboBox>
-                                    </Grid>
-                                    <Grid Margin="0,0,0,10">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="265"/>
-                                            <ColumnDefinition Width="*"/>
-                                        </Grid.ColumnDefinitions>
-                                        <TextBlock x:Name="lblOsDownscaler" Grid.Column="0" Text="Output Scaling Downscaler:" Foreground="#94A3B8" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                        <ComboBox x:Name="cmbOsDownscaler" Grid.Column="1" Height="30" VerticalContentAlignment="Center">
-                                            <ComboBoxItem Content="auto" Tag="auto" IsSelected="True"/>
-                                            <ComboBoxItem Content="0 - FSR1" Tag="0"/>
-                                            <ComboBoxItem Content="1 - Bicubic" Tag="1"/>
-                                            <ComboBoxItem Content="2 - Catmull-Rom" Tag="2"/>
-                                            <ComboBoxItem Content="3 - Lanczos2" Tag="3"/>
-                                            <ComboBoxItem Content="4 - Lanczos3" Tag="4"/>
-                                            <ComboBoxItem Content="5 - Kaiser2" Tag="5"/>
-                                            <ComboBoxItem Content="6 - Kaiser3" Tag="6"/>
-                                            <ComboBoxItem Content="7 - MAGIC" Tag="7"/>
-                                        </ComboBox>
-                                    </Grid>
-                                    <CheckBox x:Name="chkOsOverrideSharpness" Content="Override game sharpness (OverrideSharpness=true)" Margin="0,0,0,6"/>
-                                    <CheckBox x:Name="chkOsCasEnabled" Content="Enable RCAS sharpening (CAS.Enabled=true)" Margin="0,0,0,6"/>
-                                    <CheckBox x:Name="chkOsOutputScaling" Content="Enable Output Scaling (OutputScaling.Enabled=true)" Margin="0,0,0,10"/>
+                                    <Border Style="{StaticResource OsTabBanner}">
+                                        <TextBlock x:Name="descOsTabUpscaling" Foreground="#CBD5E1" FontSize="12" TextWrapping="Wrap" LineHeight="17"/>
+                                    </Border>
+
+                                    <TextBlock x:Name="lblOsAmdTier" Style="{StaticResource OsFieldLabel}" Text="AMD GPU Tier (Latest FSR Target):"/>
+                                    <ComboBox x:Name="cmbOsAmdTier" Height="30" VerticalContentAlignment="Center">
+                                        <ComboBoxItem Content="Auto (Latest FSR per GPU)" Tag="Auto" IsSelected="True"/>
+                                        <ComboBoxItem Content="RDNA 4 - RX 9000 (FSR 4.0.2)" Tag="RDNA4"/>
+                                        <ComboBoxItem Content="RDNA 3 - RX 7000 (FSR 4 INT8)" Tag="RDNA3"/>
+                                        <ComboBoxItem Content="RDNA 2 - RX 6000 (FSR 4 INT8 RDNA2)" Tag="RDNA2_FSR4"/>
+                                        <ComboBoxItem Content="RDNA 2 - RX 6000 (FSR 3.1.5)" Tag="RDNA2"/>
+                                        <ComboBoxItem Content="RDNA 1 / GCN - RX 5000/500/Vega (FSR 3.1.5 / 2.2)" Tag="GCN"/>
+                                    </ComboBox>
+                                    <TextBlock x:Name="descOsAmdTier" Style="{StaticResource OsFieldDesc}"/>
+
+                                    <TextBlock x:Name="lblOsDx12" Style="{StaticResource OsFieldLabel}" Text="DX12 Upscaler (Dx12Upscaler):"/>
+                                    <ComboBox x:Name="cmbOsDx12" Height="30" VerticalContentAlignment="Center">
+                                        <ComboBoxItem Content="auto"/>
+                                        <ComboBoxItem Content="fsr31" IsSelected="True"/>
+                                        <ComboBoxItem Content="xess"/>
+                                        <ComboBoxItem Content="dlss"/>
+                                        <ComboBoxItem Content="fsr22"/>
+                                        <ComboBoxItem Content="fsr21"/>
+                                    </ComboBox>
+                                    <TextBlock x:Name="descOsDx12" Style="{StaticResource OsFieldDesc}"/>
+
+                                    <TextBlock x:Name="lblOsDx11" Style="{StaticResource OsFieldLabel}" Text="DX11 Upscaler (Dx11Upscaler):"/>
+                                    <ComboBox x:Name="cmbOsDx11" Height="30" VerticalContentAlignment="Center">
+                                        <ComboBoxItem Content="auto"/>
+                                        <ComboBoxItem Content="fsr31_12"/>
+                                        <ComboBoxItem Content="fsr31" IsSelected="True"/>
+                                        <ComboBoxItem Content="fsr22"/>
+                                        <ComboBoxItem Content="xess"/>
+                                        <ComboBoxItem Content="xess_12"/>
+                                        <ComboBoxItem Content="dlss"/>
+                                    </ComboBox>
+                                    <TextBlock x:Name="descOsDx11" Style="{StaticResource OsFieldDesc}"/>
+
+                                    <TextBlock x:Name="lblOsVulkan" Style="{StaticResource OsFieldLabel}" Text="Vulkan Upscaler (VulkanUpscaler):"/>
+                                    <ComboBox x:Name="cmbOsVulkan" Height="30" VerticalContentAlignment="Center">
+                                        <ComboBoxItem Content="auto"/>
+                                        <ComboBoxItem Content="fsr31_12"/>
+                                        <ComboBoxItem Content="fsr31" IsSelected="True"/>
+                                        <ComboBoxItem Content="xess"/>
+                                        <ComboBoxItem Content="dlss"/>
+                                        <ComboBoxItem Content="fsr22"/>
+                                        <ComboBoxItem Content="fsr21"/>
+                                    </ComboBox>
+                                    <TextBlock x:Name="descOsVulkan" Style="{StaticResource OsFieldDesc}"/>
+
+                                    <TextBlock x:Name="lblOsSharpShader" Style="{StaticResource OsFieldLabel}" Text="CAS Sharpening Mode (CAS.*):"/>
+                                    <ComboBox x:Name="cmbOsSharpShader" Height="30" VerticalContentAlignment="Center">
+                                        <ComboBoxItem Content="auto" Tag="auto" IsSelected="True"/>
+                                        <ComboBoxItem Content="RCAS (CAS.Enabled=true)" Tag="rcas"/>
+                                        <ComboBoxItem Content="Depth-Aware (UseDepthAwareSharpen)" Tag="da"/>
+                                        <ComboBoxItem Content="DAS Depth-Aware (UseDASDepthAwareSharpen)" Tag="das"/>
+                                        <ComboBoxItem Content="Motion Sharpness (MotionSharpnessEnabled)" Tag="motion"/>
+                                        <ComboBoxItem Content="Contrast Adaptive (ContrastEnabled)" Tag="contrast"/>
+                                    </ComboBox>
+                                    <TextBlock x:Name="descOsSharpShader" Style="{StaticResource OsFieldDesc}"/>
+
+                                    <TextBlock x:Name="lblOsSharpStrength" Style="{StaticResource OsFieldLabel}" Text="Sharpness Strength (0.0 - 1.0):"/>
+                                    <ComboBox x:Name="cmbOsSharpStrength" Height="30" VerticalContentAlignment="Center">
+                                        <ComboBoxItem Content="auto" IsSelected="True"/>
+                                        <ComboBoxItem Content="0.3"/>
+                                        <ComboBoxItem Content="0.4"/>
+                                        <ComboBoxItem Content="0.5"/>
+                                        <ComboBoxItem Content="0.7"/>
+                                        <ComboBoxItem Content="1.0"/>
+                                    </ComboBox>
+                                    <TextBlock x:Name="descOsSharpStrength" Style="{StaticResource OsFieldDesc}"/>
+
+                                    <TextBlock x:Name="lblOsOutputMult" Style="{StaticResource OsFieldLabel}" Text="Output Scaling Multiplier:"/>
+                                    <ComboBox x:Name="cmbOsOutputMult" Height="30" VerticalContentAlignment="Center">
+                                        <ComboBoxItem Content="auto" IsSelected="True"/>
+                                        <ComboBoxItem Content="1.0"/>
+                                        <ComboBoxItem Content="1.25"/>
+                                        <ComboBoxItem Content="1.5"/>
+                                        <ComboBoxItem Content="2.0"/>
+                                    </ComboBox>
+                                    <TextBlock x:Name="descOsOutputMult" Style="{StaticResource OsFieldDesc}"/>
+
+                                    <TextBlock x:Name="lblOsDownscaler" Style="{StaticResource OsFieldLabel}" Text="Output Scaling Downscaler:"/>
+                                    <ComboBox x:Name="cmbOsDownscaler" Height="30" VerticalContentAlignment="Center">
+                                        <ComboBoxItem Content="auto" Tag="auto" IsSelected="True"/>
+                                        <ComboBoxItem Content="0 - FSR1" Tag="0"/>
+                                        <ComboBoxItem Content="1 - Bicubic" Tag="1"/>
+                                        <ComboBoxItem Content="2 - Catmull-Rom" Tag="2"/>
+                                        <ComboBoxItem Content="3 - Lanczos2" Tag="3"/>
+                                        <ComboBoxItem Content="4 - Lanczos3" Tag="4"/>
+                                        <ComboBoxItem Content="5 - Kaiser2" Tag="5"/>
+                                        <ComboBoxItem Content="6 - Kaiser3" Tag="6"/>
+                                        <ComboBoxItem Content="7 - MAGIC" Tag="7"/>
+                                    </ComboBox>
+                                    <TextBlock x:Name="descOsDownscaler" Style="{StaticResource OsFieldDesc}"/>
+
+                                    <CheckBox x:Name="chkOsOverrideSharpness" Content="Override game sharpness (OverrideSharpness=true)" Margin="0,4,0,0"/>
+                                    <TextBlock x:Name="descOsOverrideSharpness" Style="{StaticResource OsCheckDesc}"/>
+                                    <CheckBox x:Name="chkOsCasEnabled" Content="Enable RCAS sharpening (CAS.Enabled=true)" Margin="0,2,0,0"/>
+                                    <TextBlock x:Name="descOsCasEnabled" Style="{StaticResource OsCheckDesc}"/>
+                                    <CheckBox x:Name="chkOsOutputScaling" Content="Enable Output Scaling (OutputScaling.Enabled=true)" Margin="0,2,0,0"/>
+                                    <TextBlock x:Name="descOsOutputScaling" Style="{StaticResource OsCheckDesc}"/>
                                 </StackPanel>
 
                                 <!-- TAB 2: FRAME GEN -->
                                 <StackPanel x:Name="pnlOsTabFrameGen" Visibility="Collapsed">
-                                    <Grid Margin="0,0,0,8">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="265"/>
-                                            <ColumnDefinition Width="*"/>
-                                        </Grid.ColumnDefinitions>
-                                        <TextBlock x:Name="lblOsFgEnabled" Grid.Column="0" Text="Frame Generation (FrameGen.Enabled):" Foreground="#94A3B8" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                        <ComboBox x:Name="cmbOsFgEnabled" Grid.Column="1" Height="30" VerticalContentAlignment="Center">
-                                            <ComboBoxItem Content="auto" IsSelected="True"/>
-                                            <ComboBoxItem Content="true"/>
-                                            <ComboBoxItem Content="false"/>
-                                        </ComboBox>
-                                    </Grid>
-                                    <Grid Margin="0,0,0,8">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="265"/>
-                                            <ColumnDefinition Width="*"/>
-                                        </Grid.ColumnDefinitions>
-                                        <TextBlock x:Name="lblOsFgInput" Grid.Column="0" Text="FG Input Source (FGInput):" Foreground="#94A3B8" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                        <ComboBox x:Name="cmbOsFgInput" Grid.Column="1" Height="30" VerticalContentAlignment="Center">
-                                            <ComboBoxItem Content="auto" IsSelected="True"/>
-                                            <ComboBoxItem Content="nofg"/>
-                                            <ComboBoxItem Content="upscaler"/>
-                                            <ComboBoxItem Content="dlssg"/>
-                                            <ComboBoxItem Content="fsrfg"/>
-                                            <ComboBoxItem Content="fsrfg30"/>
-                                            <ComboBoxItem Content="nukems"/>
-                                        </ComboBox>
-                                    </Grid>
-                                    <Grid Margin="0,0,0,8">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="265"/>
-                                            <ColumnDefinition Width="*"/>
-                                        </Grid.ColumnDefinitions>
-                                        <TextBlock x:Name="lblOsFgOutput" Grid.Column="0" Text="FG Output Backend (FGOutput):" Foreground="#94A3B8" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                        <ComboBox x:Name="cmbOsFgOutput" Grid.Column="1" Height="30" VerticalContentAlignment="Center">
-                                            <ComboBoxItem Content="auto" IsSelected="True"/>
-                                            <ComboBoxItem Content="nofg"/>
-                                            <ComboBoxItem Content="fsrfg"/>
-                                            <ComboBoxItem Content="xefg"/>
-                                            <ComboBoxItem Content="nukems"/>
-                                        </ComboBox>
-                                    </Grid>
-                                    <Grid Margin="0,0,0,10">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="265"/>
-                                            <ColumnDefinition Width="*"/>
-                                        </Grid.ColumnDefinitions>
-                                        <TextBlock x:Name="lblOsFgModel" Grid.Column="0" Text="FSR FG Model (FSR.FGIndex):" Foreground="#94A3B8" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                        <ComboBox x:Name="cmbOsFgModel" Grid.Column="1" Height="30" VerticalContentAlignment="Center">
-                                            <ComboBoxItem Content="auto" Tag="auto" IsSelected="True"/>
-                                            <ComboBoxItem Content="0 - FSR 4.0.0" Tag="0"/>
-                                            <ComboBoxItem Content="1 - FSR 3.1.6" Tag="1"/>
-                                        </ComboBox>
-                                    </Grid>
-                                    <CheckBox x:Name="chkOsFgAllowAsync" Content="Allow Async FSR FG (FSRFG.AllowAsync=true)" Margin="0,0,0,6"/>
-                                    <CheckBox x:Name="chkOsFgDrawUi" Content="Draw UI over FG (FrameGen.DrawUIOverFG=true)" Margin="0,0,0,6"/>
-                                    <CheckBox x:Name="chkOsOptiFgHudFix" Content="Enable OptiFG HUDFix (OptiFG.HUDFix=true)" Margin="0,0,0,6"/>
-                                    <CheckBox x:Name="chkOsOptiFgDisableHudFix" Content="Disable HUDFix tracking (OptiFG.DisableHUDFix=true)" Margin="0,0,0,10"/>
+                                    <Border Style="{StaticResource OsTabBanner}">
+                                        <TextBlock x:Name="descOsTabFrameGen" Foreground="#CBD5E1" FontSize="12" TextWrapping="Wrap" LineHeight="17"/>
+                                    </Border>
+
+                                    <TextBlock x:Name="lblOsFgEnabled" Style="{StaticResource OsFieldLabel}" Text="Frame Generation (FrameGen.Enabled):"/>
+                                    <ComboBox x:Name="cmbOsFgEnabled" Height="30" VerticalContentAlignment="Center">
+                                        <ComboBoxItem Content="auto" IsSelected="True"/>
+                                        <ComboBoxItem Content="true"/>
+                                        <ComboBoxItem Content="false"/>
+                                    </ComboBox>
+                                    <TextBlock x:Name="descOsFgEnabled" Style="{StaticResource OsFieldDesc}"/>
+
+                                    <TextBlock x:Name="lblOsFgInput" Style="{StaticResource OsFieldLabel}" Text="FG Input Source (FGInput):"/>
+                                    <ComboBox x:Name="cmbOsFgInput" Height="30" VerticalContentAlignment="Center">
+                                        <ComboBoxItem Content="auto" IsSelected="True"/>
+                                        <ComboBoxItem Content="nofg"/>
+                                        <ComboBoxItem Content="upscaler"/>
+                                        <ComboBoxItem Content="dlssg"/>
+                                        <ComboBoxItem Content="fsrfg"/>
+                                        <ComboBoxItem Content="fsrfg30"/>
+                                        <ComboBoxItem Content="nukems"/>
+                                    </ComboBox>
+                                    <TextBlock x:Name="descOsFgInput" Style="{StaticResource OsFieldDesc}"/>
+
+                                    <TextBlock x:Name="lblOsFgOutput" Style="{StaticResource OsFieldLabel}" Text="FG Output Backend (FGOutput):"/>
+                                    <ComboBox x:Name="cmbOsFgOutput" Height="30" VerticalContentAlignment="Center">
+                                        <ComboBoxItem Content="auto" IsSelected="True"/>
+                                        <ComboBoxItem Content="nofg"/>
+                                        <ComboBoxItem Content="fsrfg"/>
+                                        <ComboBoxItem Content="xefg"/>
+                                        <ComboBoxItem Content="nukems"/>
+                                    </ComboBox>
+                                    <TextBlock x:Name="descOsFgOutput" Style="{StaticResource OsFieldDesc}"/>
+
+                                    <TextBlock x:Name="lblOsFgModel" Style="{StaticResource OsFieldLabel}" Text="FSR FG Model (FSR.FGIndex):"/>
+                                    <ComboBox x:Name="cmbOsFgModel" Height="30" VerticalContentAlignment="Center">
+                                        <ComboBoxItem Content="auto" Tag="auto" IsSelected="True"/>
+                                        <ComboBoxItem Content="0 - FSR 4.0.0" Tag="0"/>
+                                        <ComboBoxItem Content="1 - FSR 3.1.6" Tag="1"/>
+                                    </ComboBox>
+                                    <TextBlock x:Name="descOsFgModel" Style="{StaticResource OsFieldDesc}"/>
+
+                                    <CheckBox x:Name="chkOsFgAllowAsync" Content="Allow Async FSR FG (FSRFG.AllowAsync=true)" Margin="0,4,0,0"/>
+                                    <TextBlock x:Name="descOsFgAllowAsync" Style="{StaticResource OsCheckDesc}"/>
+                                    <CheckBox x:Name="chkOsFgDrawUi" Content="Draw UI over FG (FrameGen.DrawUIOverFG=true)" Margin="0,2,0,0"/>
+                                    <TextBlock x:Name="descOsFgDrawUi" Style="{StaticResource OsCheckDesc}"/>
+                                    <CheckBox x:Name="chkOsOptiFgHudFix" Content="Enable OptiFG HUDFix (OptiFG.HUDFix=true)" Margin="0,2,0,0"/>
+                                    <TextBlock x:Name="descOsOptiFgHudFix" Style="{StaticResource OsCheckDesc}"/>
+                                    <CheckBox x:Name="chkOsOptiFgDisableHudFix" Content="Disable HUDFix tracking (OptiFG.DisableHUDFix=true)" Margin="0,2,0,0"/>
+                                    <TextBlock x:Name="descOsOptiFgDisableHudFix" Style="{StaticResource OsCheckDesc}"/>
                                 </StackPanel>
 
                                 <!-- TAB 3: LATENCY & FRAMERATE -->
                                 <StackPanel x:Name="pnlOsTabLatency" Visibility="Collapsed">
-                                    <Grid Margin="0,0,0,8">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="265"/>
-                                            <ColumnDefinition Width="*"/>
-                                        </Grid.ColumnDefinitions>
-                                        <TextBlock x:Name="lblOsFpsLimit" Grid.Column="0" Text="Reflex / Low-Latency FPS Limit:" Foreground="#94A3B8" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                        <ComboBox x:Name="cmbOsFpsLimit" Grid.Column="1" Height="30" VerticalContentAlignment="Center">
-                                            <ComboBoxItem Content="auto" IsSelected="True"/>
-                                            <ComboBoxItem Content="0"/>
-                                            <ComboBoxItem Content="30"/>
-                                            <ComboBoxItem Content="37"/>
-                                            <ComboBoxItem Content="45"/>
-                                            <ComboBoxItem Content="50"/>
-                                            <ComboBoxItem Content="60"/>
-                                            <ComboBoxItem Content="72"/>
-                                            <ComboBoxItem Content="75"/>
-                                            <ComboBoxItem Content="82"/>
-                                            <ComboBoxItem Content="90"/>
-                                            <ComboBoxItem Content="100"/>
-                                            <ComboBoxItem Content="120"/>
-                                            <ComboBoxItem Content="144"/>
-                                            <ComboBoxItem Content="165"/>
-                                        </ComboBox>
-                                    </Grid>
-                                    <Grid Margin="0,0,0,8">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="265"/>
-                                            <ColumnDefinition Width="*"/>
-                                        </Grid.ColumnDefinitions>
-                                        <TextBlock x:Name="lblOsLowLatencyOut" Grid.Column="0" Text="Low Latency Mode (fakenvapi.ini):" Foreground="#94A3B8" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                        <ComboBox x:Name="cmbOsLowLatencyOut" Grid.Column="1" Height="30" VerticalContentAlignment="Center">
-                                            <ComboBoxItem Content="Auto (AMD Anti-Lag 2 / Intel XeLL / NVIDIA Reflex)" Tag="auto" IsSelected="True"/>
-                                            <ComboBoxItem Content="Force LatencyFlex: Conservative (mode=0)" Tag="lfx0"/>
-                                            <ComboBoxItem Content="Force LatencyFlex: Aggressive (mode=1)" Tag="lfx1"/>
-                                            <ComboBoxItem Content="Force LatencyFlex: Reflex Frame IDs (mode=2)" Tag="lfx2"/>
-                                        </ComboBox>
-                                    </Grid>
-                                    <Grid Margin="0,0,0,8">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="265"/>
-                                            <ColumnDefinition Width="*"/>
-                                        </Grid.ColumnDefinitions>
-                                        <TextBlock x:Name="lblOsForceReflex" Grid.Column="0" Text="Force Reflex State (fakenvapi.ini):" Foreground="#94A3B8" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                        <ComboBox x:Name="cmbOsForceReflex" Grid.Column="1" Height="30" VerticalContentAlignment="Center">
-                                            <ComboBoxItem Content="auto (Follow Game = 0)" Tag="auto" IsSelected="True"/>
-                                            <ComboBoxItem Content="0 - Follow Game" Tag="0"/>
-                                            <ComboBoxItem Content="1 - Force Disable" Tag="1"/>
-                                            <ComboBoxItem Content="2 - Force Enable (Anti-Lag 2 / XeLL / LFX)" Tag="2"/>
-                                        </ComboBox>
-                                    </Grid>
-                                    <Grid Margin="0,0,0,8">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="265"/>
-                                            <ColumnDefinition Width="*"/>
-                                        </Grid.ColumnDefinitions>
-                                        <TextBlock x:Name="lblOsVsyncOverride" Grid.Column="0" Text="Override V-Sync (OverrideVsync):" Foreground="#94A3B8" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                        <ComboBox x:Name="cmbOsVsyncOverride" Grid.Column="1" Height="30" VerticalContentAlignment="Center">
-                                            <ComboBoxItem Content="auto" IsSelected="True"/>
-                                            <ComboBoxItem Content="true"/>
-                                            <ComboBoxItem Content="false"/>
-                                        </ComboBox>
-                                    </Grid>
-                                    <Grid Margin="0,0,0,8">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="265"/>
-                                            <ColumnDefinition Width="*"/>
-                                        </Grid.ColumnDefinitions>
-                                        <TextBlock x:Name="lblOsVsyncInterval" Grid.Column="0" Text="V-Sync Interval (SyncInterval):" Foreground="#94A3B8" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                        <ComboBox x:Name="cmbOsVsyncInterval" Grid.Column="1" Height="30" VerticalContentAlignment="Center">
-                                            <ComboBoxItem Content="auto" IsSelected="True"/>
-                                            <ComboBoxItem Content="0"/>
-                                            <ComboBoxItem Content="1"/>
-                                            <ComboBoxItem Content="2"/>
-                                            <ComboBoxItem Content="3"/>
-                                        </ComboBox>
-                                    </Grid>
-                                    <Grid Margin="0,0,0,10">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="265"/>
-                                            <ColumnDefinition Width="*"/>
-                                        </Grid.ColumnDefinitions>
-                                        <TextBlock x:Name="lblOsForceVsync" Grid.Column="0" Text="Force V-Sync (V-Sync.ForceVsync):" Foreground="#94A3B8" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                        <ComboBox x:Name="cmbOsForceVsync" Grid.Column="1" Height="30" VerticalContentAlignment="Center">
-                                            <ComboBoxItem Content="auto" IsSelected="True"/>
-                                            <ComboBoxItem Content="true"/>
-                                            <ComboBoxItem Content="false"/>
-                                        </ComboBox>
-                                    </Grid>
-                                    <CheckBox x:Name="chkOsUseFakenvapi" Content="Enable fakenvapi: AMD Anti-Lag 2 / Intel XeLL (OverrideNvapiDll=true)" IsChecked="True" Margin="0,0,0,6"/>
-                                    <CheckBox x:Name="chkOsDisableFlipMetering" Content="Disable NVAPI Flip Metering (NvApi.DisableFlipMetering=true)" Margin="0,0,0,6"/>
-                                    <CheckBox x:Name="chkOsNoXellOnNvidia" Content="Skip fakenvapi XeLL on NVIDIA (DontUseFakenvapiForXeLLOnNvidia=true)" Margin="0,0,0,10"/>
+                                    <Border Style="{StaticResource OsTabBanner}">
+                                        <TextBlock x:Name="descOsTabLatency" Foreground="#CBD5E1" FontSize="12" TextWrapping="Wrap" LineHeight="17"/>
+                                    </Border>
+
+                                    <TextBlock x:Name="lblOsFpsLimit" Style="{StaticResource OsFieldLabel}" Text="Reflex / Low-Latency FPS Limit:"/>
+                                    <ComboBox x:Name="cmbOsFpsLimit" Height="30" VerticalContentAlignment="Center">
+                                        <ComboBoxItem Content="auto" IsSelected="True"/>
+                                        <ComboBoxItem Content="0"/>
+                                        <ComboBoxItem Content="30"/>
+                                        <ComboBoxItem Content="37"/>
+                                        <ComboBoxItem Content="45"/>
+                                        <ComboBoxItem Content="50"/>
+                                        <ComboBoxItem Content="60"/>
+                                        <ComboBoxItem Content="72"/>
+                                        <ComboBoxItem Content="75"/>
+                                        <ComboBoxItem Content="82"/>
+                                        <ComboBoxItem Content="90"/>
+                                        <ComboBoxItem Content="100"/>
+                                        <ComboBoxItem Content="120"/>
+                                        <ComboBoxItem Content="144"/>
+                                        <ComboBoxItem Content="165"/>
+                                    </ComboBox>
+                                    <TextBlock x:Name="descOsFpsLimit" Style="{StaticResource OsFieldDesc}"/>
+
+                                    <TextBlock x:Name="lblOsLowLatencyOut" Style="{StaticResource OsFieldLabel}" Text="Low Latency Mode (fakenvapi.ini):"/>
+                                    <ComboBox x:Name="cmbOsLowLatencyOut" Height="30" VerticalContentAlignment="Center">
+                                        <ComboBoxItem Content="Auto (AMD Anti-Lag 2 / Intel XeLL / NVIDIA Reflex)" Tag="auto" IsSelected="True"/>
+                                        <ComboBoxItem Content="Force LatencyFlex: Conservative (mode=0)" Tag="lfx0"/>
+                                        <ComboBoxItem Content="Force LatencyFlex: Aggressive (mode=1)" Tag="lfx1"/>
+                                        <ComboBoxItem Content="Force LatencyFlex: Reflex Frame IDs (mode=2)" Tag="lfx2"/>
+                                    </ComboBox>
+                                    <TextBlock x:Name="descOsLowLatencyOut" Style="{StaticResource OsFieldDesc}"/>
+
+                                    <TextBlock x:Name="lblOsForceReflex" Style="{StaticResource OsFieldLabel}" Text="Force Reflex State (fakenvapi.ini):"/>
+                                    <ComboBox x:Name="cmbOsForceReflex" Height="30" VerticalContentAlignment="Center">
+                                        <ComboBoxItem Content="auto (Follow Game = 0)" Tag="auto" IsSelected="True"/>
+                                        <ComboBoxItem Content="0 - Follow Game" Tag="0"/>
+                                        <ComboBoxItem Content="1 - Force Disable" Tag="1"/>
+                                        <ComboBoxItem Content="2 - Force Enable (Anti-Lag 2 / XeLL / LFX)" Tag="2"/>
+                                    </ComboBox>
+                                    <TextBlock x:Name="descOsForceReflex" Style="{StaticResource OsFieldDesc}"/>
+
+                                    <TextBlock x:Name="lblOsVsyncOverride" Style="{StaticResource OsFieldLabel}" Text="Override V-Sync (OverrideVsync):"/>
+                                    <ComboBox x:Name="cmbOsVsyncOverride" Height="30" VerticalContentAlignment="Center">
+                                        <ComboBoxItem Content="auto" IsSelected="True"/>
+                                        <ComboBoxItem Content="true"/>
+                                        <ComboBoxItem Content="false"/>
+                                    </ComboBox>
+                                    <TextBlock x:Name="descOsVsyncOverride" Style="{StaticResource OsFieldDesc}"/>
+
+                                    <TextBlock x:Name="lblOsVsyncInterval" Style="{StaticResource OsFieldLabel}" Text="V-Sync Interval (SyncInterval):"/>
+                                    <ComboBox x:Name="cmbOsVsyncInterval" Height="30" VerticalContentAlignment="Center">
+                                        <ComboBoxItem Content="auto" IsSelected="True"/>
+                                        <ComboBoxItem Content="0"/>
+                                        <ComboBoxItem Content="1"/>
+                                        <ComboBoxItem Content="2"/>
+                                        <ComboBoxItem Content="3"/>
+                                    </ComboBox>
+                                    <TextBlock x:Name="descOsVsyncInterval" Style="{StaticResource OsFieldDesc}"/>
+
+                                    <TextBlock x:Name="lblOsForceVsync" Style="{StaticResource OsFieldLabel}" Text="Force V-Sync (V-Sync.ForceVsync):"/>
+                                    <ComboBox x:Name="cmbOsForceVsync" Height="30" VerticalContentAlignment="Center">
+                                        <ComboBoxItem Content="auto" IsSelected="True"/>
+                                        <ComboBoxItem Content="true"/>
+                                        <ComboBoxItem Content="false"/>
+                                    </ComboBox>
+                                    <TextBlock x:Name="descOsForceVsync" Style="{StaticResource OsFieldDesc}"/>
+
+                                    <CheckBox x:Name="chkOsUseFakenvapi" Content="Enable fakenvapi: AMD Anti-Lag 2 / Intel XeLL (OverrideNvapiDll=true)" IsChecked="True" Margin="0,4,0,0"/>
+                                    <TextBlock x:Name="descOsUseFakenvapi" Style="{StaticResource OsCheckDesc}"/>
+                                    <CheckBox x:Name="chkOsDisableFlipMetering" Content="Disable NVAPI Flip Metering (NvApi.DisableFlipMetering=true)" Margin="0,2,0,0"/>
+                                    <TextBlock x:Name="descOsDisableFlipMetering" Style="{StaticResource OsCheckDesc}"/>
+                                    <CheckBox x:Name="chkOsNoXellOnNvidia" Content="Skip fakenvapi XeLL on NVIDIA (DontUseFakenvapiForXeLLOnNvidia=true)" Margin="0,2,0,0"/>
+                                    <TextBlock x:Name="descOsNoXellOnNvidia" Style="{StaticResource OsCheckDesc}"/>
                                 </StackPanel>
 
                                 <!-- TAB 4: TEXTURES -->
                                 <StackPanel x:Name="pnlOsTabTextures" Visibility="Collapsed">
-                                    <Grid Margin="0,0,0,8">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="265"/>
-                                            <ColumnDefinition Width="*"/>
-                                        </Grid.ColumnDefinitions>
-                                        <TextBlock x:Name="lblOsAniso" Grid.Column="0" Text="Anisotropic Filtering (AnisotropyOverride):" Foreground="#94A3B8" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                        <ComboBox x:Name="cmbOsAniso" Grid.Column="1" Height="30" VerticalContentAlignment="Center">
-                                            <ComboBoxItem Content="auto" IsSelected="True"/>
-                                            <ComboBoxItem Content="2"/>
-                                            <ComboBoxItem Content="4"/>
-                                            <ComboBoxItem Content="8"/>
-                                            <ComboBoxItem Content="16"/>
-                                        </ComboBox>
-                                    </Grid>
-                                    <Grid Margin="0,0,0,10">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="265"/>
-                                            <ColumnDefinition Width="*"/>
-                                        </Grid.ColumnDefinitions>
-                                        <TextBlock x:Name="lblOsMipmapBias" Grid.Column="0" Text="Mipmap LOD Bias (MipmapBiasOverride):" Foreground="#94A3B8" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                        <ComboBox x:Name="cmbOsMipmapBias" Grid.Column="1" Height="30" VerticalContentAlignment="Center">
-                                            <ComboBoxItem Content="auto" IsSelected="True"/>
-                                            <ComboBoxItem Content="-0.5"/>
-                                            <ComboBoxItem Content="-1.0"/>
-                                            <ComboBoxItem Content="-1.5"/>
-                                            <ComboBoxItem Content="-2.0"/>
-                                            <ComboBoxItem Content="-3.0"/>
-                                        </ComboBox>
-                                    </Grid>
-                                    <CheckBox x:Name="chkOsMipmapFixed" Content="Use fixed LOD bias (MipmapBiasFixedOverride=true)" Margin="0,0,0,6"/>
-                                    <CheckBox x:Name="chkOsMipmapAll" Content="Override all textures LOD bias (MipmapBiasOverrideAll=true)" Margin="0,0,0,10"/>
+                                    <Border Style="{StaticResource OsTabBanner}">
+                                        <TextBlock x:Name="descOsTabTextures" Foreground="#CBD5E1" FontSize="12" TextWrapping="Wrap" LineHeight="17"/>
+                                    </Border>
+
+                                    <TextBlock x:Name="lblOsAniso" Style="{StaticResource OsFieldLabel}" Text="Anisotropic Filtering (AnisotropyOverride):"/>
+                                    <ComboBox x:Name="cmbOsAniso" Height="30" VerticalContentAlignment="Center">
+                                        <ComboBoxItem Content="auto" IsSelected="True"/>
+                                        <ComboBoxItem Content="2"/>
+                                        <ComboBoxItem Content="4"/>
+                                        <ComboBoxItem Content="8"/>
+                                        <ComboBoxItem Content="16"/>
+                                    </ComboBox>
+                                    <TextBlock x:Name="descOsAniso" Style="{StaticResource OsFieldDesc}"/>
+
+                                    <TextBlock x:Name="lblOsMipmapBias" Style="{StaticResource OsFieldLabel}" Text="Mipmap LOD Bias (MipmapBiasOverride):"/>
+                                    <ComboBox x:Name="cmbOsMipmapBias" Height="30" VerticalContentAlignment="Center">
+                                        <ComboBoxItem Content="auto" IsSelected="True"/>
+                                        <ComboBoxItem Content="-0.5"/>
+                                        <ComboBoxItem Content="-1.0"/>
+                                        <ComboBoxItem Content="-1.5"/>
+                                        <ComboBoxItem Content="-2.0"/>
+                                        <ComboBoxItem Content="-3.0"/>
+                                    </ComboBox>
+                                    <TextBlock x:Name="descOsMipmapBias" Style="{StaticResource OsFieldDesc}"/>
+
+                                    <CheckBox x:Name="chkOsMipmapFixed" Content="Use fixed LOD bias (MipmapBiasFixedOverride=true)" Margin="0,4,0,0"/>
+                                    <TextBlock x:Name="descOsMipmapFixed" Style="{StaticResource OsCheckDesc}"/>
+                                    <CheckBox x:Name="chkOsMipmapAll" Content="Override all textures LOD bias (MipmapBiasOverrideAll=true)" Margin="0,2,0,0"/>
+                                    <TextBlock x:Name="descOsMipmapAll" Style="{StaticResource OsCheckDesc}"/>
                                 </StackPanel>
 
                                 <!-- TAB 5: COMPATIBILITY (SPOOFING / PLUGINS / INPUTS) -->
                                 <StackPanel x:Name="pnlOsTabCompat" Visibility="Collapsed">
-                                    <Grid Margin="0,0,0,10">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="265"/>
-                                            <ColumnDefinition Width="*"/>
-                                        </Grid.ColumnDefinitions>
-                                        <TextBlock x:Name="lblOsSpoofDxgi" Grid.Column="0" Text="Spoof NVIDIA GPU in DXGI (Spoofing.Dxgi):" Foreground="#94A3B8" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                        <ComboBox x:Name="cmbOsSpoofDxgi" Grid.Column="1" Height="30" VerticalContentAlignment="Center">
-                                            <ComboBoxItem Content="auto" IsSelected="True"/>
-                                            <ComboBoxItem Content="true"/>
-                                            <ComboBoxItem Content="false"/>
-                                        </ComboBox>
-                                    </Grid>
-                                    <CheckBox x:Name="chkOsSpoofStreamline" Content="Streamline spoofing (StreamlineSpoofing=true)" Margin="0,0,0,6"/>
-                                    <CheckBox x:Name="chkOsSpoofHags" Content="Spoof HAGS for DLSSG/Nukem (SpoofHAGS=true)" Margin="0,0,0,6"/>
-                                    <CheckBox x:Name="chkOsSpoofVulkan" Content="Spoof NVIDIA GPU in Vulkan (Spoofing.Vulkan=true)" Margin="0,0,0,6"/>
-                                    <CheckBox x:Name="chkOsUeIntelAtomics" Content="UE Intel Atomics workaround (UEIntelAtomics=true)" Margin="0,0,0,6"/>
-                                    <CheckBox x:Name="chkOsHotSwap" Content="Enable FSR3.1 hot swapping (EnableHotSwapping=true)" Margin="0,0,0,6"/>
-                                    <CheckBox x:Name="chkOsLoadAsi" Content="Load ASI plugins (Plugins.LoadAsiPlugins=true)" Margin="0,0,0,6"/>
-                                    <CheckBox x:Name="chkOsLoadReshade" Content="Load ReShade64.dll (Plugins.LoadReshade=true)" Margin="0,0,0,6"/>
-                                    <CheckBox x:Name="chkOsLoadSpecialK" Content="Load SpecialK64.dll (Plugins.LoadSpecialK=true)" Margin="0,0,0,10"/>
+                                    <Border Style="{StaticResource OsTabBanner}">
+                                        <TextBlock x:Name="descOsTabCompat" Foreground="#CBD5E1" FontSize="12" TextWrapping="Wrap" LineHeight="17"/>
+                                    </Border>
+
+                                    <TextBlock x:Name="lblOsSpoofDxgi" Style="{StaticResource OsFieldLabel}" Text="Spoof NVIDIA GPU in DXGI (Spoofing.Dxgi):"/>
+                                    <ComboBox x:Name="cmbOsSpoofDxgi" Height="30" VerticalContentAlignment="Center">
+                                        <ComboBoxItem Content="auto" IsSelected="True"/>
+                                        <ComboBoxItem Content="true"/>
+                                        <ComboBoxItem Content="false"/>
+                                    </ComboBox>
+                                    <TextBlock x:Name="descOsSpoofDxgi" Style="{StaticResource OsFieldDesc}"/>
+
+                                    <CheckBox x:Name="chkOsSpoofStreamline" Content="Streamline spoofing (StreamlineSpoofing=true)" Margin="0,4,0,0"/>
+                                    <TextBlock x:Name="descOsSpoofStreamline" Style="{StaticResource OsCheckDesc}"/>
+                                    <CheckBox x:Name="chkOsSpoofHags" Content="Spoof HAGS for DLSSG/Nukem (SpoofHAGS=true)" Margin="0,2,0,0"/>
+                                    <TextBlock x:Name="descOsSpoofHags" Style="{StaticResource OsCheckDesc}"/>
+                                    <CheckBox x:Name="chkOsSpoofVulkan" Content="Spoof NVIDIA GPU in Vulkan (Spoofing.Vulkan=true)" Margin="0,2,0,0"/>
+                                    <TextBlock x:Name="descOsSpoofVulkan" Style="{StaticResource OsCheckDesc}"/>
+                                    <CheckBox x:Name="chkOsUeIntelAtomics" Content="UE Intel Atomics workaround (UEIntelAtomics=true)" Margin="0,2,0,0"/>
+                                    <TextBlock x:Name="descOsUeIntelAtomics" Style="{StaticResource OsCheckDesc}"/>
+                                    <CheckBox x:Name="chkOsHotSwap" Content="Enable FSR3.1 hot swapping (EnableHotSwapping=true)" Margin="0,2,0,0"/>
+                                    <TextBlock x:Name="descOsHotSwap" Style="{StaticResource OsCheckDesc}"/>
+                                    <CheckBox x:Name="chkOsLoadAsi" Content="Load ASI plugins (Plugins.LoadAsiPlugins=true)" Margin="0,2,0,0"/>
+                                    <TextBlock x:Name="descOsLoadAsi" Style="{StaticResource OsCheckDesc}"/>
+                                    <CheckBox x:Name="chkOsLoadReshade" Content="Load ReShade64.dll (Plugins.LoadReshade=true)" Margin="0,2,0,0"/>
+                                    <TextBlock x:Name="descOsLoadReshade" Style="{StaticResource OsCheckDesc}"/>
+                                    <CheckBox x:Name="chkOsLoadSpecialK" Content="Load SpecialK64.dll (Plugins.LoadSpecialK=true)" Margin="0,2,0,0"/>
+                                    <TextBlock x:Name="descOsLoadSpecialK" Style="{StaticResource OsCheckDesc}"/>
                                 </StackPanel>
 
                                 <!-- TAB 6: MENU & KEYBINDS -->
                                 <StackPanel x:Name="pnlOsTabMenu" Visibility="Collapsed">
-                                    <Grid Margin="0,0,0,8">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="265"/>
-                                            <ColumnDefinition Width="*"/>
-                                        </Grid.ColumnDefinitions>
-                                        <TextBlock x:Name="lblOsShortcut" Grid.Column="0" Text="Overlay Shortcut Key (Laptop Friendly):" Foreground="#94A3B8" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                        <ComboBox x:Name="cmbOsShortcutKey" Grid.Column="1" Height="30" VerticalContentAlignment="Center">
-                                            <ComboBoxItem Content="Home (0x24) - Laptop Default" Tag="0x24" IsSelected="True"/>
-                                            <ComboBoxItem Content="End (0x23) - Laptop Alt" Tag="0x23"/>
-                                            <ComboBoxItem Content="Insert (0x2D) - Upstream Default" Tag="0x2D"/>
-                                            <ComboBoxItem Content="F11 (0x7A)" Tag="0x7A"/>
-                                            <ComboBoxItem Content="F12 (0x7B)" Tag="0x7B"/>
-                                            <ComboBoxItem Content="Backspace (0x08)" Tag="0x08"/>
-                                            <ComboBoxItem Content="Disabled (-1)" Tag="-1"/>
-                                        </ComboBox>
-                                    </Grid>
-                                    <Grid Margin="0,0,0,8">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="265"/>
-                                            <ColumnDefinition Width="*"/>
-                                        </Grid.ColumnDefinitions>
-                                        <TextBlock x:Name="lblOsFgShortcut" Grid.Column="0" Text="FG Toggle Shortcut (FGShortcutKey):" Foreground="#94A3B8" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                        <ComboBox x:Name="cmbOsFgShortcutKey" Grid.Column="1" Height="30" VerticalContentAlignment="Center">
-                                            <ComboBoxItem Content="auto (End 0x23)" Tag="auto" IsSelected="True"/>
-                                            <ComboBoxItem Content="End (0x23)" Tag="0x23"/>
-                                            <ComboBoxItem Content="Home (0x24)" Tag="0x24"/>
-                                            <ComboBoxItem Content="F10 (0x79)" Tag="0x79"/>
-                                            <ComboBoxItem Content="Disabled (-1)" Tag="-1"/>
-                                        </ComboBox>
-                                    </Grid>
-                                    <Grid Margin="0,0,0,8">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="265"/>
-                                            <ColumnDefinition Width="*"/>
-                                        </Grid.ColumnDefinitions>
-                                        <TextBlock x:Name="lblOsFpsShortcut" Grid.Column="0" Text="FPS Overlay Shortcut (FpsShortcutKey):" Foreground="#94A3B8" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                        <ComboBox x:Name="cmbOsFpsShortcutKey" Grid.Column="1" Height="30" VerticalContentAlignment="Center">
-                                            <ComboBoxItem Content="auto (PageUp 0x21)" Tag="auto" IsSelected="True"/>
-                                            <ComboBoxItem Content="PageUp (0x21)" Tag="0x21"/>
-                                            <ComboBoxItem Content="F9 (0x78)" Tag="0x78"/>
-                                            <ComboBoxItem Content="F10 (0x79)" Tag="0x79"/>
-                                            <ComboBoxItem Content="Disabled (-1)" Tag="-1"/>
-                                        </ComboBox>
-                                    </Grid>
-                                    <Grid Margin="0,0,0,8">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="265"/>
-                                            <ColumnDefinition Width="*"/>
-                                        </Grid.ColumnDefinitions>
-                                        <TextBlock x:Name="lblOsFpsOverlayType" Grid.Column="0" Text="FPS Overlay Type (FpsOverlayType):" Foreground="#94A3B8" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                        <ComboBox x:Name="cmbOsFpsOverlayType" Grid.Column="1" Height="30" VerticalContentAlignment="Center">
-                                            <ComboBoxItem Content="auto" Tag="auto" IsSelected="True"/>
-                                            <ComboBoxItem Content="0 - Just FPS" Tag="0"/>
-                                            <ComboBoxItem Content="1 - Simple" Tag="1"/>
-                                            <ComboBoxItem Content="2 - Detailed" Tag="2"/>
-                                            <ComboBoxItem Content="3 - Detailed + Graph" Tag="3"/>
-                                            <ComboBoxItem Content="4 - Full" Tag="4"/>
-                                            <ComboBoxItem Content="5 - Full + Graph" Tag="5"/>
-                                            <ComboBoxItem Content="6 - Low Latency" Tag="6"/>
-                                        </ComboBox>
-                                    </Grid>
-                                    <Grid Margin="0,0,0,10">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="265"/>
-                                            <ColumnDefinition Width="*"/>
-                                        </Grid.ColumnDefinitions>
-                                        <TextBlock x:Name="lblOsMenuScale" Grid.Column="0" Text="Menu UI Scale (Menu.Scale):" Foreground="#94A3B8" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                        <ComboBox x:Name="cmbOsMenuScale" Grid.Column="1" Height="30" VerticalContentAlignment="Center">
-                                            <ComboBoxItem Content="auto" IsSelected="True"/>
-                                            <ComboBoxItem Content="0.75"/>
-                                            <ComboBoxItem Content="1.0"/>
-                                            <ComboBoxItem Content="1.25"/>
-                                            <ComboBoxItem Content="1.5"/>
-                                        </ComboBox>
-                                    </Grid>
-                                    <CheckBox x:Name="chkOsOverlayMenu" Content="Enable in-game ImGui overlay (OverlayMenu=true)" IsChecked="True" Margin="0,0,0,6"/>
-                                    <CheckBox x:Name="chkOsShowFps" Content="Show in-game FPS overlay (ShowFps=true)" Margin="0,0,0,6"/>
-                                    <CheckBox x:Name="chkOsDisableSplash" Content="Disable startup splash banner (DisableSplash=true)" Margin="0,0,0,6"/>
-                                    <CheckBox x:Name="chkOsFpsHorizontal" Content="Horizontal FPS overlay (FpsOverlayHorizontal=true)" Margin="0,0,0,6"/>
-                                    <CheckBox x:Name="chkOsExtendedLimits" Content="Enable extended slider limits (Menu.ExtendedLimits=true)" Margin="0,0,0,6"/>
-                                    <CheckBox x:Name="chkOsLightTheme" Content="Use Light Theme for OptiScaler menu (LightTheme=true)" Margin="0,0,0,10"/>
+                                    <Border Style="{StaticResource OsTabBanner}">
+                                        <TextBlock x:Name="descOsTabMenu" Foreground="#CBD5E1" FontSize="12" TextWrapping="Wrap" LineHeight="17"/>
+                                    </Border>
+
+                                    <TextBlock x:Name="lblOsShortcut" Style="{StaticResource OsFieldLabel}" Text="Overlay Shortcut Key (Laptop Friendly):"/>
+                                    <ComboBox x:Name="cmbOsShortcutKey" Height="30" VerticalContentAlignment="Center">
+                                        <ComboBoxItem Content="Home (0x24) - Laptop Default" Tag="0x24" IsSelected="True"/>
+                                        <ComboBoxItem Content="End (0x23) - Laptop Alt" Tag="0x23"/>
+                                        <ComboBoxItem Content="Insert (0x2D) - Upstream Default" Tag="0x2D"/>
+                                        <ComboBoxItem Content="F11 (0x7A)" Tag="0x7A"/>
+                                        <ComboBoxItem Content="F12 (0x7B)" Tag="0x7B"/>
+                                        <ComboBoxItem Content="Backspace (0x08)" Tag="0x08"/>
+                                        <ComboBoxItem Content="Disabled (-1)" Tag="-1"/>
+                                    </ComboBox>
+                                    <TextBlock x:Name="descOsShortcut" Style="{StaticResource OsFieldDesc}"/>
+
+                                    <TextBlock x:Name="lblOsFgShortcut" Style="{StaticResource OsFieldLabel}" Text="FG Toggle Shortcut (FGShortcutKey):"/>
+                                    <ComboBox x:Name="cmbOsFgShortcutKey" Height="30" VerticalContentAlignment="Center">
+                                        <ComboBoxItem Content="auto (End 0x23)" Tag="auto" IsSelected="True"/>
+                                        <ComboBoxItem Content="End (0x23)" Tag="0x23"/>
+                                        <ComboBoxItem Content="Home (0x24)" Tag="0x24"/>
+                                        <ComboBoxItem Content="F10 (0x79)" Tag="0x79"/>
+                                        <ComboBoxItem Content="Disabled (-1)" Tag="-1"/>
+                                    </ComboBox>
+                                    <TextBlock x:Name="descOsFgShortcut" Style="{StaticResource OsFieldDesc}"/>
+
+                                    <TextBlock x:Name="lblOsFpsShortcut" Style="{StaticResource OsFieldLabel}" Text="FPS Overlay Shortcut (FpsShortcutKey):"/>
+                                    <ComboBox x:Name="cmbOsFpsShortcutKey" Height="30" VerticalContentAlignment="Center">
+                                        <ComboBoxItem Content="auto (PageUp 0x21)" Tag="auto" IsSelected="True"/>
+                                        <ComboBoxItem Content="PageUp (0x21)" Tag="0x21"/>
+                                        <ComboBoxItem Content="F9 (0x78)" Tag="0x78"/>
+                                        <ComboBoxItem Content="F10 (0x79)" Tag="0x79"/>
+                                        <ComboBoxItem Content="Disabled (-1)" Tag="-1"/>
+                                    </ComboBox>
+                                    <TextBlock x:Name="descOsFpsShortcut" Style="{StaticResource OsFieldDesc}"/>
+
+                                    <TextBlock x:Name="lblOsFpsOverlayType" Style="{StaticResource OsFieldLabel}" Text="FPS Overlay Type (FpsOverlayType):"/>
+                                    <ComboBox x:Name="cmbOsFpsOverlayType" Height="30" VerticalContentAlignment="Center">
+                                        <ComboBoxItem Content="auto" Tag="auto" IsSelected="True"/>
+                                        <ComboBoxItem Content="0 - Just FPS" Tag="0"/>
+                                        <ComboBoxItem Content="1 - Simple" Tag="1"/>
+                                        <ComboBoxItem Content="2 - Detailed" Tag="2"/>
+                                        <ComboBoxItem Content="3 - Detailed + Graph" Tag="3"/>
+                                        <ComboBoxItem Content="4 - Full" Tag="4"/>
+                                        <ComboBoxItem Content="5 - Full + Graph" Tag="5"/>
+                                        <ComboBoxItem Content="6 - Low Latency" Tag="6"/>
+                                    </ComboBox>
+                                    <TextBlock x:Name="descOsFpsOverlayType" Style="{StaticResource OsFieldDesc}"/>
+
+                                    <TextBlock x:Name="lblOsMenuScale" Style="{StaticResource OsFieldLabel}" Text="Menu UI Scale (Menu.Scale):"/>
+                                    <ComboBox x:Name="cmbOsMenuScale" Height="30" VerticalContentAlignment="Center">
+                                        <ComboBoxItem Content="auto" IsSelected="True"/>
+                                        <ComboBoxItem Content="0.75"/>
+                                        <ComboBoxItem Content="1.0"/>
+                                        <ComboBoxItem Content="1.25"/>
+                                        <ComboBoxItem Content="1.5"/>
+                                    </ComboBox>
+                                    <TextBlock x:Name="descOsMenuScale" Style="{StaticResource OsFieldDesc}"/>
+
+                                    <CheckBox x:Name="chkOsOverlayMenu" Content="Enable in-game ImGui overlay (OverlayMenu=true)" IsChecked="True" Margin="0,4,0,0"/>
+                                    <TextBlock x:Name="descOsOverlayMenu" Style="{StaticResource OsCheckDesc}"/>
+                                    <CheckBox x:Name="chkOsShowFps" Content="Show in-game FPS overlay (ShowFps=true)" Margin="0,2,0,0"/>
+                                    <TextBlock x:Name="descOsShowFps" Style="{StaticResource OsCheckDesc}"/>
+                                    <CheckBox x:Name="chkOsDisableSplash" Content="Disable startup splash banner (DisableSplash=true)" Margin="0,2,0,0"/>
+                                    <TextBlock x:Name="descOsDisableSplash" Style="{StaticResource OsCheckDesc}"/>
+                                    <CheckBox x:Name="chkOsFpsHorizontal" Content="Horizontal FPS overlay (FpsOverlayHorizontal=true)" Margin="0,2,0,0"/>
+                                    <TextBlock x:Name="descOsFpsHorizontal" Style="{StaticResource OsCheckDesc}"/>
+                                    <CheckBox x:Name="chkOsExtendedLimits" Content="Enable extended slider limits (Menu.ExtendedLimits=true)" Margin="0,2,0,0"/>
+                                    <TextBlock x:Name="descOsExtendedLimits" Style="{StaticResource OsCheckDesc}"/>
+                                    <CheckBox x:Name="chkOsLightTheme" Content="Use Light Theme for OptiScaler menu (LightTheme=true)" Margin="0,2,0,0"/>
+                                    <TextBlock x:Name="descOsLightTheme" Style="{StaticResource OsCheckDesc}"/>
                                 </StackPanel>
 
-                                <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
-                                    <Button x:Name="btnOsApply" Content="Apply OptiScaler.ini to Game" Style="{StaticResource PrimaryButton}" MinWidth="190" Margin="0,0,10,0"/>
-                                    <Button x:Name="btnOsLoadExisting" Content="Load Existing OptiScaler.ini" MinWidth="170"/>
-                                </StackPanel>
+                                <WrapPanel Margin="0,6,0,0">
+                                    <Button x:Name="btnOsApply" Content="Apply OptiScaler.ini to Game" Style="{StaticResource PrimaryButton}" MinWidth="190" Margin="0,0,10,6"/>
+                                    <Button x:Name="btnOsLoadExisting" Content="Load Existing OptiScaler.ini" MinWidth="170" Margin="0,0,0,6"/>
+                                </WrapPanel>
                             </StackPanel>
 
-                            <Grid Grid.Column="1">
+                            <Grid Grid.Column="1" VerticalAlignment="Top">
                                 <Grid.RowDefinitions>
                                     <RowDefinition Height="Auto"/>
-                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="Auto"/>
                                 </Grid.RowDefinitions>
                                 <TextBlock x:Name="lblOsPreview" Grid.Row="0" Text="Generated OptiScaler.ini Preview:" Foreground="#94A3B8" FontWeight="SemiBold" Margin="0,0,0,6"/>
-                                <TextBox x:Name="txtOsPreview" Grid.Row="1" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" FontFamily="Consolas" FontSize="12" MinHeight="250"/>
+                                <TextBox x:Name="txtOsPreview" Grid.Row="1" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" FontFamily="Consolas" FontSize="12" MinHeight="340" MaxHeight="520"/>
                             </Grid>
                         </Grid>
                     </Border>

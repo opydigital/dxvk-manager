@@ -343,6 +343,114 @@ Describe 'WPF GUI (Show-CompatGui) e Console Maximizer Seguro' {
         }
     }
 
+    It 'exibe descricoes e tooltips amigaveis nos 3 idiomas e layout sem cortes em 1220x740 e 1000x640' {
+        if ([System.Threading.Thread]::CurrentThread.ApartmentState -ne [System.Threading.ApartmentState]::STA) {
+            Set-ItResult -Skipped -Because 'WPF requer thread STA'
+            return
+        }
+
+        $tabInfos = @(
+            @{ Btn = 'btnOsTabUpscaling'; Banner = 'descOsTabUpscaling'; Combos = @('cmbOsAmdTier', 'cmbOsDx12', 'cmbOsDx11', 'cmbOsVulkan', 'cmbOsSharpShader', 'cmbOsSharpStrength', 'cmbOsOutputMult', 'cmbOsDownscaler'); Descs = @('descOsAmdTier', 'descOsDx12', 'descOsDx11', 'descOsVulkan', 'descOsSharpShader', 'descOsSharpStrength', 'descOsOutputMult', 'descOsDownscaler', 'descOsOverrideSharpness', 'descOsCasEnabled', 'descOsOutputScaling') },
+            @{ Btn = 'btnOsTabFrameGen';  Banner = 'descOsTabFrameGen';  Combos = @('cmbOsFgEnabled', 'cmbOsFgInput', 'cmbOsFgOutput', 'cmbOsFgModel'); Descs = @('descOsFgEnabled', 'descOsFgInput', 'descOsFgOutput', 'descOsFgModel', 'descOsFgAllowAsync', 'descOsFgDrawUi', 'descOsOptiFgHudFix', 'descOsOptiFgDisableHudFix') },
+            @{ Btn = 'btnOsTabLatency';   Banner = 'descOsTabLatency';   Combos = @('cmbOsFpsLimit', 'cmbOsLowLatencyOut', 'cmbOsForceReflex', 'cmbOsVsyncOverride', 'cmbOsVsyncInterval', 'cmbOsForceVsync'); Descs = @('descOsFpsLimit', 'descOsLowLatencyOut', 'descOsForceReflex', 'descOsVsyncOverride', 'descOsVsyncInterval', 'descOsForceVsync', 'descOsUseFakenvapi', 'descOsDisableFlipMetering', 'descOsNoXellOnNvidia') },
+            @{ Btn = 'btnOsTabTextures';  Banner = 'descOsTabTextures';  Combos = @('cmbOsAniso', 'cmbOsMipmapBias'); Descs = @('descOsAniso', 'descOsMipmapBias', 'descOsMipmapFixed', 'descOsMipmapAll') },
+            @{ Btn = 'btnOsTabCompat';    Banner = 'descOsTabCompat';    Combos = @('cmbOsSpoofDxgi'); Descs = @('descOsSpoofDxgi', 'descOsSpoofStreamline', 'descOsSpoofHags', 'descOsSpoofVulkan', 'descOsUeIntelAtomics', 'descOsHotSwap', 'descOsLoadAsi', 'descOsLoadReshade', 'descOsLoadSpecialK') },
+            @{ Btn = 'btnOsTabMenu';      Banner = 'descOsTabMenu';      Combos = @('cmbOsShortcutKey', 'cmbOsFgShortcutKey', 'cmbOsFpsShortcutKey', 'cmbOsFpsOverlayType', 'cmbOsMenuScale'); Descs = @('descOsShortcut', 'descOsFgShortcut', 'descOsFpsShortcut', 'descOsFpsOverlayType', 'descOsMenuScale', 'descOsOverlayMenu', 'descOsShowFps', 'descOsDisableSplash', 'descOsFpsHorizontal', 'descOsExtendedLimits', 'descOsLightTheme') }
+        )
+
+        $allCtrlPairs = @(
+            @{ C = 'cmbOsAmdTier'; D = 'descOsAmdTier' }, @{ C = 'cmbOsDx12'; D = 'descOsDx12' },
+            @{ C = 'cmbOsDx11'; D = 'descOsDx11' }, @{ C = 'cmbOsVulkan'; D = 'descOsVulkan' },
+            @{ C = 'cmbOsSharpShader'; D = 'descOsSharpShader' }, @{ C = 'cmbOsSharpStrength'; D = 'descOsSharpStrength' },
+            @{ C = 'cmbOsOutputMult'; D = 'descOsOutputMult' }, @{ C = 'cmbOsDownscaler'; D = 'descOsDownscaler' },
+            @{ C = 'chkOsOverrideSharpness'; D = 'descOsOverrideSharpness' }, @{ C = 'chkOsCasEnabled'; D = 'descOsCasEnabled' },
+            @{ C = 'chkOsOutputScaling'; D = 'descOsOutputScaling' },
+            @{ C = 'cmbOsFgEnabled'; D = 'descOsFgEnabled' }, @{ C = 'cmbOsFgInput'; D = 'descOsFgInput' },
+            @{ C = 'cmbOsFgOutput'; D = 'descOsFgOutput' }, @{ C = 'cmbOsFgModel'; D = 'descOsFgModel' },
+            @{ C = 'chkOsFgAllowAsync'; D = 'descOsFgAllowAsync' }, @{ C = 'chkOsFgDrawUi'; D = 'descOsFgDrawUi' },
+            @{ C = 'chkOsOptiFgHudFix'; D = 'descOsOptiFgHudFix' }, @{ C = 'chkOsOptiFgDisableHudFix'; D = 'descOsOptiFgDisableHudFix' },
+            @{ C = 'cmbOsFpsLimit'; D = 'descOsFpsLimit' }, @{ C = 'cmbOsLowLatencyOut'; D = 'descOsLowLatencyOut' },
+            @{ C = 'cmbOsForceReflex'; D = 'descOsForceReflex' }, @{ C = 'cmbOsVsyncOverride'; D = 'descOsVsyncOverride' },
+            @{ C = 'cmbOsVsyncInterval'; D = 'descOsVsyncInterval' }, @{ C = 'cmbOsForceVsync'; D = 'descOsForceVsync' },
+            @{ C = 'chkOsUseFakenvapi'; D = 'descOsUseFakenvapi' }, @{ C = 'chkOsDisableFlipMetering'; D = 'descOsDisableFlipMetering' },
+            @{ C = 'chkOsNoXellOnNvidia'; D = 'descOsNoXellOnNvidia' },
+            @{ C = 'cmbOsAniso'; D = 'descOsAniso' }, @{ C = 'cmbOsMipmapBias'; D = 'descOsMipmapBias' },
+            @{ C = 'chkOsMipmapFixed'; D = 'descOsMipmapFixed' }, @{ C = 'chkOsMipmapAll'; D = 'descOsMipmapAll' },
+            @{ C = 'cmbOsSpoofDxgi'; D = 'descOsSpoofDxgi' }, @{ C = 'chkOsSpoofStreamline'; D = 'descOsSpoofStreamline' },
+            @{ C = 'chkOsSpoofHags'; D = 'descOsSpoofHags' }, @{ C = 'chkOsSpoofVulkan'; D = 'descOsSpoofVulkan' },
+            @{ C = 'chkOsUeIntelAtomics'; D = 'descOsUeIntelAtomics' }, @{ C = 'chkOsHotSwap'; D = 'descOsHotSwap' },
+            @{ C = 'chkOsLoadAsi'; D = 'descOsLoadAsi' }, @{ C = 'chkOsLoadReshade'; D = 'descOsLoadReshade' },
+            @{ C = 'chkOsLoadSpecialK'; D = 'descOsLoadSpecialK' },
+            @{ C = 'cmbOsShortcutKey'; D = 'descOsShortcut' }, @{ C = 'cmbOsFgShortcutKey'; D = 'descOsFgShortcut' },
+            @{ C = 'cmbOsFpsShortcutKey'; D = 'descOsFpsShortcut' }, @{ C = 'cmbOsFpsOverlayType'; D = 'descOsFpsOverlayType' },
+            @{ C = 'cmbOsMenuScale'; D = 'descOsMenuScale' }, @{ C = 'chkOsOverlayMenu'; D = 'descOsOverlayMenu' },
+            @{ C = 'chkOsShowFps'; D = 'descOsShowFps' }, @{ C = 'chkOsDisableSplash'; D = 'descOsDisableSplash' },
+            @{ C = 'chkOsFpsHorizontal'; D = 'descOsFpsHorizontal' }, @{ C = 'chkOsExtendedLimits'; D = 'descOsExtendedLimits' },
+            @{ C = 'chkOsLightTheme'; D = 'descOsLightTheme' }
+        )
+
+        $gui = Show-CompatGui -Language 'en-us' -NoShow
+        try {
+            $c = $gui.Controls
+            foreach ($langIdx in @(0, 1, 2)) {
+                $c['cmbLanguage'].SelectedIndex = $langIdx
+                foreach ($ti in $tabInfos) {
+                    $bTxt = [string]$c[$ti.Banner].Text
+                    $bTxt | Should -Not -BeNullOrEmpty
+                    $bTxt | Should -Not -Match '^gui_os_'
+                }
+                foreach ($pair in $allCtrlPairs) {
+                    $dTxt = [string]$c[$pair.D].Text
+                    $tTxt = [string]$c[$pair.C].ToolTip
+                    $dTxt | Should -Not -BeNullOrEmpty
+                    $dTxt | Should -Not -Match '^gui_os_'
+                    $tTxt | Should -Be $dTxt
+                }
+            }
+
+            # Render off-screen para validar ActualWidth/ActualHeight sem cortes em 1220x740 e 1000x640
+            $c['cmbLanguage'].SelectedIndex = 1
+            $w = $gui.Window
+            $w.WindowStartupLocation = [System.Windows.WindowStartupLocation]::Manual
+            $w.Left = -20000
+            $w.Top = -20000
+            $w.ShowActivated = $false
+            $w.Show()
+
+            $clickEvt = New-Object System.Windows.RoutedEventArgs ([System.Windows.Controls.Primitives.ButtonBase]::ClickEvent)
+            $c['btnNavOptiScaler'].RaiseEvent($clickEvt)
+            $c['btnOsToggleAdvanced'].RaiseEvent($clickEvt)
+
+            foreach ($sz in @(@{ W = 1220; H = 740 }, @{ W = 1000; H = 640 })) {
+                $w.Width = $sz.W
+                $w.Height = $sz.H
+                $c['btnNavOptiScaler'].RaiseEvent($clickEvt)
+                foreach ($ti in $tabInfos) {
+                    $c[$ti.Btn].RaiseEvent($clickEvt)
+                    $w.UpdateLayout()
+                    $c[$ti.Banner].ActualWidth | Should -BeGreaterThan 100
+                    $c[$ti.Banner].ActualHeight | Should -BeGreaterThan 14
+                    foreach ($cmbName in $ti.Combos) {
+                        $c[$cmbName].ActualWidth | Should -BeGreaterThan 200
+                        $c[$cmbName].ActualHeight | Should -BeGreaterOrEqual 28
+                    }
+                    foreach ($dName in $ti.Descs) {
+                        $c[$dName].ActualWidth | Should -BeGreaterThan 100
+                        $c[$dName].ActualHeight | Should -BeGreaterThan 10
+                    }
+                }
+                $c['btnNavOptimize'].RaiseEvent($clickEvt)
+                $w.UpdateLayout()
+                $c['cmbOptFpsCap'].ActualWidth | Should -BeGreaterThan 150
+            }
+        }
+        finally {
+            if ($gui -and $gui.Window) {
+                $gui.Window.Close()
+            }
+        }
+    }
+
     It 'executa probe assincrono ao abrir (SoftwareOnly, nao-modal), reabilita botoes e oculta pbBusy' {
         if ([System.Threading.Thread]::CurrentThread.ApartmentState -ne [System.Threading.ApartmentState]::STA) {
             Set-ItResult -Skipped -Because 'WPF requer thread STA'
