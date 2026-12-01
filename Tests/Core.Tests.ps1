@@ -173,4 +173,24 @@ Describe 'Nucleo Privado (Caminhos, PE, Hash, Rede, Extracao)' {
             $script:apiCalls | Should -Be 2
         }
     }
+
+    It 'Get-CompatComponentRelease resolve tagFilter (dxvk-legacy) diretamente via releases/tags' {
+        Mock -ModuleName DXVKManager Invoke-DownloadWithRetry {
+            param($Uri, [switch]$AsJson)
+            $null = $AsJson
+            $Uri | Should -Match 'releases/tags/v1\.10\.3$'
+            return [PSCustomObject]@{
+                tag_name     = 'v1.10.3'
+                name         = 'Version 1.10.3'
+                prerelease   = $false
+                published_at = '2022-08-13T00:00:00Z'
+                html_url     = 'https://github.com/doitsujin/dxvk/releases/tag/v1.10.3'
+                assets       = @([PSCustomObject]@{ name = 'dxvk-1.10.3.tar.gz' })
+            }
+        }
+
+        $rels = Get-CompatComponentRelease -Component 'dxvk-legacy'
+        $rels.Count | Should -Be 1
+        $rels[0].TagName | Should -Be 'v1.10.3'
+    }
 }

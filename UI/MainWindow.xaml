@@ -472,7 +472,7 @@
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="*"/>
                     </Grid.RowDefinitions>
-                    <TextBlock Text="Discovered Executables" FontWeight="SemiBold" Foreground="#CBD5E1" Margin="0,0,0,5"/>
+                    <TextBlock x:Name="lblDiscoveredExes" Text="Discovered Executables" FontWeight="SemiBold" Foreground="#CBD5E1" Margin="0,0,0,5"/>
                     <DataGrid x:Name="dgCandidates" Grid.Row="1">
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="Score" Binding="{Binding Score}" Width="65"/>
@@ -549,9 +549,9 @@
                             <RowDefinition Height="*"/>
                         </Grid.RowDefinitions>
                         <WrapPanel Grid.Row="0" Margin="0,0,0,10">
-                            <TextBlock Text="Duration (s):" Foreground="#94A3B8" VerticalAlignment="Center" Margin="0,0,8,6"/>
+                            <TextBlock x:Name="lblBenchDuration" Text="Duration (s):" Foreground="#94A3B8" VerticalAlignment="Center" Margin="0,0,8,6"/>
                             <TextBox x:Name="txtBenchDuration" Width="68" Text="60" Margin="0,0,14,6"/>
-                            <TextBlock Text="Mode:" Foreground="#94A3B8" VerticalAlignment="Center" Margin="0,0,8,6"/>
+                            <TextBlock x:Name="lblBenchMode" Text="Mode:" Foreground="#94A3B8" VerticalAlignment="Center" Margin="0,0,8,6"/>
                             <ComboBox x:Name="cmbBenchMode" Width="120" Height="30" VerticalContentAlignment="Center" Margin="0,0,14,6">
                                 <ComboBoxItem Content="compare" IsSelected="True"/>
                                 <ComboBoxItem Content="baseline"/>

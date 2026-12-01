@@ -310,6 +310,9 @@
     "gui_os_desc_disable_splash": "Oculta o banner inicial rapido do OptiScaler quando o jogo inicia.",
     "gui_os_desc_fps_horizontal": "Mostra o contador de FPS em uma barra horizontal compacta em vez de caixa vertical.",
     "gui_os_desc_extended_limits": "Libera limites minimo/maximo estendidos nos controles deslizantes do menu in-game para ajustes extremos.",
-    "gui_os_desc_light_theme": "Muda o menu do OptiScaler dentro do jogo do tema escuro padrao para tema claro."
+    "gui_os_desc_light_theme": "Muda o menu do OptiScaler dentro do jogo do tema escuro padrao para tema claro.",
+    "gui_lbl_discovered_exes": "Executaveis Descobertos",
+    "gui_lbl_bench_duration": "Duracao (s):",
+    "gui_lbl_bench_mode": "Modo:"
   }
 }

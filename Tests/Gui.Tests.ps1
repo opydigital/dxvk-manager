@@ -443,6 +443,23 @@ Describe 'WPF GUI (Show-CompatGui) e Console Maximizer Seguro' {
                 $w.UpdateLayout()
                 $c['cmbOptFpsCap'].ActualWidth | Should -BeGreaterThan 150
             }
+
+            # Verificar traducao das labels da aba Avancado/Launcher e reset ao carregar INI minimo
+            $c['cmbLanguage'].SelectedIndex = 1
+            $c['lblDiscoveredExes'].Text | Should -Be 'Executaveis Descobertos'
+            $c['lblBenchDuration'].Text | Should -Be 'Duracao (s):'
+            $c['lblBenchMode'].Text | Should -Be 'Modo:'
+
+            $minDir = Join-Path -Path $TestDrive -ChildPath 'MinimalIniReset'
+            New-Item -ItemType Directory -Path $minDir -Force | Out-Null
+            Set-Content -LiteralPath (Join-Path $minDir 'OptiScaler.ini') -Value "[Upscalers]`r`nDx12Upscaler=fsr31`r`n" -Encoding UTF8
+            $c['chkOsLoadReshade'].IsChecked = $true
+            $c['chkOsSpoofHags'].IsChecked = $true
+            $c['txtGamePath'].Text = $minDir
+            $c['cmbTargetExe'].Items.Clear()
+            $c['btnOsLoadExisting'].RaiseEvent($clickEvt)
+            $c['chkOsLoadReshade'].IsChecked | Should -Be $false
+            $c['chkOsSpoofHags'].IsChecked | Should -Be $false
         }
         finally {
             if ($gui -and $gui.Window) {

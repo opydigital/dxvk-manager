@@ -47,6 +47,8 @@ Describe 'OptiScaler Parser, Perfis por Marca e Configuracao (OptiScaler.ini)' {
         InModuleScope DXVKManager {
             $arc = Get-OptiScalerVendorProfile -Vendor Intel -GpuName 'Intel(R) Arc(TM) A770 Graphics' -Generation 'Xe-HPG'
             $arc.Tier | Should -Be 'Arc'
+            (Resolve-OptiScalerGpuTier -Vendor Intel -GpuName 'Intel Graphics' -Generation 'Xe2-HPG') | Should -Be 'Arc'
+            (Resolve-OptiScalerGpuTier -Vendor Intel -GpuName 'Intel Graphics' -Generation 'Xe3') | Should -Be 'Arc'
             $arc.Sections['Upscalers']['Dx12Upscaler'] | Should -Be 'xess'
             $arc.Sections['Upscalers']['Dx11Upscaler'] | Should -Be 'xess'
             $arc.Sections['Upscalers']['VulkanUpscaler'] | Should -Be 'xess'

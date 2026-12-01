@@ -2,7 +2,7 @@
     [CmdletBinding()]
     param(
         [Parameter(Mandatory = $true)]
-        [hashtable]$Settings,
+        [System.Collections.IDictionary]$Settings,
 
         [Parameter()]
         [string]$ReleaseConfPath

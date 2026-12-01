@@ -35,7 +35,7 @@
             return 'Auto'
         }
         '^Intel$' {
-            if ($gen -match 'Xe-HPG|Battlemage|Alchemist' -or $g -match 'Arc') {
+            if ($gen -match 'Xe-HPG|Xe2|Xe3|Battlemage|Alchemist|Celestial' -or $g -match 'Arc') {
                 return 'Arc'
             }
             return 'IntelStandard'

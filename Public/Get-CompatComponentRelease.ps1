@@ -44,8 +44,15 @@
     if ($ProxyCredential) { $netParams['ProxyCredential'] = $ProxyCredential }
     if ($ProxyUseDefaultCredentials) { $netParams['ProxyUseDefaultCredentials'] = $true }
 
-    $uri = "https://api.github.com/repos/$($raw.repo)/releases?per_page=10"
-    $releases = Invoke-DownloadWithRetry -Uri $uri -AsJson -CacheKey ("releases_" + $Component) @netParams
+    if (-not [string]::IsNullOrWhiteSpace($raw.tagFilter)) {
+        $tagUri = "https://api.github.com/repos/$($raw.repo)/releases/tags/$($raw.tagFilter)"
+        $single = Invoke-DownloadWithRetry -Uri $tagUri -AsJson -CacheKey ("release_" + $Component + "_" + $raw.tagFilter) @netParams
+        $releases = if ($single) { @($single) } else { @() }
+    }
+    else {
+        $uri = "https://api.github.com/repos/$($raw.repo)/releases?per_page=10"
+        $releases = Invoke-DownloadWithRetry -Uri $uri -AsJson -CacheKey ("releases_" + $Component) @netParams
+    }
 
     $filtered = @($releases | Where-Object {
         ($IncludePrerelease -or $raw.allowPrereleaseFallback -or -not $_.prerelease) -and
@@ -65,5 +72,5 @@
         }
     }
 
-    return @($out)
+    return , @($out)
 }

@@ -16,7 +16,8 @@
         'fakenvapi.ini', 'fakenvapi.log',
         'dxwrapper.ini', 'dxwrapper.log',
         'DDrawCompat.ini', 'ddraw.ini', 'cnc-ddraw.log',
-        'dgVoodoo.conf',
+        'dgVoodoo.conf', 'dgVoodoo.log',
+        'alsoft.ini', 'dsound.ini', 'dinputto8.log',
         'vkd3d-proton.cache', 'vkd3d-proton.cache.write'
     )
     $patterns = @(

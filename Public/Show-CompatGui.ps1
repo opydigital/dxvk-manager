@@ -164,10 +164,10 @@ namespace DXVKManager.Native {
         'btnInstallLayer', 'btnQuickLaunch', 'btnUninstallLayer', 'btnPurgeAll',
         'lblPreset', 'cmbPreset', 'lblLocalPackage', 'txtLocalPackage', 'btnBrowsePackage',
         'chkDeepScan', 'chkReplaceSlots', 'chkAcceptBanRisk',
-        'dgCandidates', 'lblInstalledStack', 'dgSlots',
+        'dgCandidates', 'lblDiscoveredExes', 'lblInstalledStack', 'dgSlots',
         'txtDxvkHud', 'txtCompatLayer', 'lblEnvVars', 'txtCustomEnv',
         'btnGenLauncher', 'btnPreviewEnv', 'btnLaunchGame',
-        'txtBenchDuration', 'cmbBenchMode', 'btnRunBench', 'txtBenchResult',
+        'lblBenchDuration', 'txtBenchDuration', 'lblBenchMode', 'cmbBenchMode', 'btnRunBench', 'txtBenchResult',
         'btnRefreshCap', 'lblGpuList', 'dgGpus', 'lblWarnings', 'txtCapWarnings',
         'pbBusy', 'lblStatus', 'btnToggleLog', 'btnClearLog', 'txtLog'
     )
@@ -518,6 +518,9 @@ namespace DXVKManager.Native {
         $c['btnCheckUpdates'].Content = Get-CompatText -Key 'gui_check_updates' -Language $Lang
         $c['btnClearLog'].Content = Get-CompatText -Key 'gui_clear_log' -Language $Lang
         $c['lblInstalledStack'].Text = Get-CompatText -Key 'gui_lbl_installed_stack' -Language $Lang
+        $c['lblDiscoveredExes'].Text = Get-CompatText -Key 'gui_lbl_discovered_exes' -Language $Lang
+        $c['lblBenchDuration'].Text = Get-CompatText -Key 'gui_lbl_bench_duration' -Language $Lang
+        $c['lblBenchMode'].Text = Get-CompatText -Key 'gui_lbl_bench_mode' -Language $Lang
         $c['lblGpuList'].Text = Get-CompatText -Key 'gui_lbl_gpu_list' -Language $Lang
         $c['lblWarnings'].Text = Get-CompatText -Key 'gui_lbl_warnings' -Language $Lang
         $c['lblEnvVars'].Text = Get-CompatText -Key 'gui_lbl_env_vars' -Language $Lang
@@ -1553,6 +1556,33 @@ namespace DXVKManager.Native {
             $ctrl = $c.Controls
             $c.IsUpdatingOsUi = $true
             try {
+                & $t.SelectItem $ctrl['cmbOsAmdTier'] 'Auto'
+                foreach ($rstCmb in @(
+                    'cmbOsDx12', 'cmbOsDx11', 'cmbOsVulkan',
+                    'cmbOsSharpShader', 'cmbOsSharpStrength', 'cmbOsOutputMult', 'cmbOsDownscaler',
+                    'cmbOsFgEnabled', 'cmbOsFgInput', 'cmbOsFgOutput', 'cmbOsFgModel',
+                    'cmbOsFpsLimit', 'cmbOsLowLatencyOut', 'cmbOsForceReflex',
+                    'cmbOsVsyncOverride', 'cmbOsVsyncInterval', 'cmbOsForceVsync',
+                    'cmbOsAniso', 'cmbOsMipmapBias', 'cmbOsSpoofDxgi',
+                    'cmbOsFgShortcutKey', 'cmbOsFpsShortcutKey', 'cmbOsFpsOverlayType', 'cmbOsMenuScale'
+                )) {
+                    & $t.SelectItem $ctrl[$rstCmb] 'auto'
+                }
+                & $t.SelectItem $ctrl['cmbOsShortcutKey'] '0x24'
+                foreach ($rstChk in @(
+                    'chkOsOverrideSharpness', 'chkOsCasEnabled', 'chkOsOutputScaling',
+                    'chkOsFgAllowAsync', 'chkOsFgDrawUi', 'chkOsOptiFgHudFix', 'chkOsOptiFgDisableHudFix',
+                    'chkOsDisableFlipMetering', 'chkOsNoXellOnNvidia',
+                    'chkOsMipmapFixed', 'chkOsMipmapAll',
+                    'chkOsSpoofStreamline', 'chkOsSpoofHags', 'chkOsSpoofVulkan', 'chkOsUeIntelAtomics',
+                    'chkOsHotSwap', 'chkOsLoadAsi', 'chkOsLoadReshade', 'chkOsLoadSpecialK',
+                    'chkOsShowFps', 'chkOsDisableSplash', 'chkOsFpsHorizontal', 'chkOsExtendedLimits', 'chkOsLightTheme'
+                )) {
+                    $ctrl[$rstChk].IsChecked = $false
+                }
+                $ctrl['chkOsOverlayMenu'].IsChecked = $true
+                $ctrl['chkOsUseFakenvapi'].IsChecked = $true
+
                 if ($parsed.Contains('Upscalers')) {
                     if ($parsed['Upscalers'].Contains('Dx12Upscaler')) { & $t.SelectItem $ctrl['cmbOsDx12'] $parsed['Upscalers']['Dx12Upscaler'] }
                     if ($parsed['Upscalers'].Contains('Dx11Upscaler')) { & $t.SelectItem $ctrl['cmbOsDx11'] $parsed['Upscalers']['Dx11Upscaler'] }
@@ -1872,6 +1902,12 @@ namespace DXVKManager.Native {
         }
         elseif ($compSel -and $compSel -ne '(auto)') {
             $installParams['Component'] = @($compSel)
+            if ($compSel -eq 'optiscaler') {
+                $osProxy = if ($ctrl['cmbOsProxyDll'].SelectedItem) { [string]$ctrl['cmbOsProxyDll'].SelectedItem.Content } else { '' }
+                if ($osProxy) {
+                    $installParams['OptiScalerProxyDll'] = $osProxy
+                }
+            }
         }
         if ($presetSel -and $presetSel -ne '(none)') { $installParams['Preset'] = $presetSel }
         if (-not [string]::IsNullOrWhiteSpace($localPkg)) { $installParams['LocalPackage'] = $localPkg }
